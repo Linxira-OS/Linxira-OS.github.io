@@ -11,7 +11,7 @@ type LangText = { title: string; desc: string };
 export async function getAllPosts(): Promise<BlogPost[]> {
   const bySlug = new Map<
     string,
-    { date?: string; tag?: BlogPost['tag']; zh?: LangText; en?: LangText }
+    { date?: string; tag?: BlogPost['tag']; welcome?: boolean; zh?: LangText; en?: LangText }
   >();
   for (const [path, mod] of Object.entries(mdModules) as [string, any][]) {
     const fname = path.split('/').pop()!;
@@ -20,6 +20,9 @@ export async function getAllPosts(): Promise<BlogPost[]> {
     const e = bySlug.get(slug) ?? {};
     e.date = new Date(mod.frontmatter.date).toISOString().slice(0, 10);
     e.tag = mod.frontmatter.tag ?? 'technical';
+    if (typeof mod.frontmatter.welcome === 'boolean') {
+      e.welcome = mod.frontmatter.welcome;
+    }
     e[lang] = { title: mod.frontmatter.title, desc: mod.frontmatter.desc };
     bySlug.set(slug, e);
   }
@@ -28,12 +31,15 @@ export async function getAllPosts(): Promise<BlogPost[]> {
     slug,
     date: e.date!,
     tag: e.tag ?? 'technical',
+    welcome: e.welcome ?? ((e.tag ?? 'technical') === 'announcement'),
     zh: e.zh ?? e.en!,
     en: e.en ?? e.zh!,
   }));
 
   // 旧手写文章仍走注册表；若某篇已迁为 md，则注册表条目让位
-  const legacy = blogPosts.filter((p) => !bySlug.has(p.slug));
+  const legacy = blogPosts
+    .filter((p) => !bySlug.has(p.slug))
+    .map((p) => ({ ...p, welcome: p.welcome ?? p.tag === 'announcement' }));
 
   return [...fromMd, ...legacy].sort((a, b) => b.date.localeCompare(a.date));
 }

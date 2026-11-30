@@ -34,6 +34,8 @@ const description = Astro.props.description?.trim() || siteDefault;
 <meta property="og:locale" content={zh ? "zh_CN" : "en_US"}>
 <meta name="twitter:card" content="summary_large_image">
 {canonical && <link rel="canonical" href={canonical} />}
+<link rel="alternate" type="application/rss+xml" title="Linxira OS Blog (中文)" href="/rss.xml" />
+<link rel="alternate" type="application/rss+xml" title="Linxira OS Blog (English)" href="/en/rss.xml" />
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <script is:inline>
   /* 首帧前应用主题，避免刷新闪白。默认深色；用户手动切换后记住选择。 */

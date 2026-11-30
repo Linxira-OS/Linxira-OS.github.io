@@ -9,6 +9,8 @@ export interface BlogPost {
   slug: string;
   date: string;
   tag: BlogTag;
+  /** Push to the in-system Welcome news page. Defaults to tag === announcement. */
+  welcome?: boolean;
   zh: { title: string; desc: string };
   en: { title: string; desc: string };
 }
