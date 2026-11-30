@@ -26,6 +26,15 @@ order: 5
 </div>
 <p>终端组件为 <code>cosmic-term</code>。自 config-hub 2.6.2、linxira-update 0.1.10、crash-watch 0.1.3 起，Linxira 的终端派发链已兼容 <code>cosmic-term</code>，不再因 <code>-e</code> 参数不兼容而闪退。</p>
 
+<h2>默认外观与透明度</h2>
+<p>两个图形桌面都默认深色，壁纸为 <strong>Origin Deep</strong>。透明度只作用于桌面壳层，终端和普通应用窗口默认不透明，避免文字对比度下降。</p>
+<table>
+<tr><th>桌面</th><th>默认</th></tr>
+<tr><td>KDE Plasma</td><td>Breeze Dark；面板半透明（<code>panelOpacity=2</code>）；KWin blur 开启，强度 8、噪点 2</td></tr>
+<tr><td>COSMIC</td><td>深色模式固定开启；面板透明度 <code>0.78</code>、Dock <code>0.82</code>；使用主题的 frosted panel 与合成器 blur</td></tr>
+</table>
+<p>如果机器 GPU 较弱或觉得文字发虚，可在桌面设置里关闭模糊/提高面板不透明度；这不会影响终端和应用的默认不透明背景。</p>
+
 <h2>无桌面的两个档位</h2>
 <p>两者都不安装桌面环境、显示管理器与图形界面，启动后进入 <strong>纯终端</strong>（tty 登录），区别在于保留的工具量：</p>
 <ul>

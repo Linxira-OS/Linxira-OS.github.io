@@ -26,6 +26,15 @@ order: 5
 </div>
 <p>Its terminal is <code>cosmic-term</code>. Since config-hub 2.6.2, linxira-update 0.1.10 and crash-watch 0.1.3, Linxira's terminal dispatch chain is compatible with <code>cosmic-term</code> and no longer crashes on the unsupported <code>-e</code> flag.</p>
 
+<h2>Default appearance and transparency</h2>
+<p>Both graphical desktops default to dark, with the <strong>Origin Deep</strong> wallpaper. Transparency applies to the shell only; terminals and normal application windows stay opaque by default so text contrast does not drop.</p>
+<table>
+<tr><th>Desktop</th><th>Defaults</th></tr>
+<tr><td>KDE Plasma</td><td>Breeze Dark; translucent panel (<code>panelOpacity=2</code>); KWin blur enabled at strength 8, noise 2</td></tr>
+<tr><td>COSMIC</td><td>Dark mode pinned; panel opacity <code>0.78</code>, dock <code>0.82</code>; the theme's frosted panel and compositor blur</td></tr>
+</table>
+<p>On a weak GPU, or if text looks soft, disable blur or raise panel opacity in desktop settings. Terminal and application backgrounds remain opaque unless you change them.</p>
+
 <h2>The two headless profiles</h2>
 <p>Neither installs a desktop, display manager or graphical stack; both boot to a <strong>plain terminal</strong> (tty login). They differ in how many tools they keep:</p>
 <ul>
