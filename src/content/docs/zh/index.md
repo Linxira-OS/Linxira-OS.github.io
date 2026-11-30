@@ -25,6 +25,11 @@ order: 0
 <p>安装后的第一步：配置源、安装工具、开始使用。</p>
 </a>
 
+<a href="/zh/docs/shell/" class="doc-card">
+<h3>终端与 Shell</h3>
+<p>bash / fish / zsh / nushell 的选择、登录 shell 切换，以及 Linxira 审查过的 Starship 深/浅主题。</p>
+</a>
+
 <a href="/zh/docs/ecosystem/" class="doc-card">
 <h3>软件生态</h3>
 <p>软件目录共 107 条（77 条已通过完整审核），按 14 个分类组织，经官方签名仓库安装。</p>
