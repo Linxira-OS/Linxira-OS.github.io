@@ -58,7 +58,25 @@ linxira-config mirror npm auto
 - `linxira-config mirror npm auto` — auto-pick fastest npm mirror (run this if npmjs.org is slow)
 
 
-<h2>5. Enable remote access (optional)</h2>
+<h2>5. Terminal and shell</h2>
+<p>bash is the default login shell; fish ships in the default offline image, while zsh / nushell are optional. All four profiles and the Starship dark/light themes come from the reviewed <a href="https://github.com/Linxira-OS/linxira-shell" target="_blank">linxira-shell</a> repository.</p>
+
+```
+# Install optional shells (or use Welcome's Terminal page)
+sudo pacman -S fish zsh nushell
+
+# Change only your user's login shell; log out and back in
+chsh -s /usr/bin/fish
+
+# Apply the reviewed profiles manually (existing files are backed up as *.linxira-backup)
+git clone https://github.com/Linxira-OS/linxira-shell.git
+cd linxira-shell
+./apply.sh fish linxira-dark
+```
+
+<p>Dark is the default theme; use <code>./apply.sh fish linxira-light</code> for the light variant. See <a href="/en/docs/shell/">Terminal &amp; Shell</a>.</p>
+
+<h2>6. Enable remote access (optional)</h2>
 <p>Turn the machine into a server:</p>
 
 ```
@@ -71,7 +89,7 @@ sudo linxira-config ssh harden
 
 <p>See <a href="/en/docs/remote-access/">Remote Access (SSH)</a>.</p>
 
-<h2>6. One-click AI CLI tools (optional)</h2>
+<h2>7. One-click AI CLI tools (optional)</h2>
 <p>Switch the npm mirror first for faster installs:</p>
 
 ```

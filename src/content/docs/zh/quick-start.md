@@ -58,7 +58,25 @@ linxira-config mirror npm auto
 - `linxira-config mirror npm auto` — 自动选最快的 npm 源（国内直连 npmjs.org 较慢，建议先执行）
 
 
-<h2>5. 开启远程访问（可选）</h2>
+<h2>5. 终端与 Shell</h2>
+<p>bash 是系统默认登录 shell；fish 随默认离线镜像安装，zsh / nushell 按需安装。四套配置与 Starship 深/浅主题由 <a href="https://github.com/Linxira-OS/linxira-shell" target="_blank">linxira-shell</a> 统一维护。</p>
+
+```
+# 安装可选 shell（也可从欢迎中心「终端」页操作）
+sudo pacman -S fish zsh nushell
+
+# 只切换当前用户的登录 shell，重新登录后生效
+chsh -s /usr/bin/fish
+
+# 已有用户手动套用审查过的配置（会先备份为 *.linxira-backup）
+git clone https://github.com/Linxira-OS/linxira-shell.git
+cd linxira-shell
+./apply.sh fish linxira-dark
+```
+
+<p>深色是默认主题；浅色用 <code>./apply.sh fish linxira-light</code>。详见 <a href="/zh/docs/shell/">终端与 Shell</a>。</p>
+
+<h2>6. 开启远程访问（可选）</h2>
 <p>把系统变成服务器：</p>
 
 ```
@@ -71,7 +89,7 @@ sudo linxira-config ssh harden
 
 <p>详见 <a href="/zh/docs/remote-access/">远程访问（SSH）</a>。</p>
 
-<h2>6. AI 工具一键安装（可选）</h2>
+<h2>7. AI 工具一键安装（可选）</h2>
 <p>先切换 npm 源再安装会快很多：</p>
 
 ```
