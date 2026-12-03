@@ -2,11 +2,14 @@ import sharp from "sharp";
 import fs from "fs";
 
 const svg = fs.readFileSync("zeta-logo.svg");
+const smallSvg = fs.readFileSync("zeta-mark-16.svg");
 const sizes = [16, 32, 48, 64, 128, 256];
 
 const frames = [];
 for (const s of sizes) {
-  const buf = await sharp(svg, { density: 384 }).resize(s, s).png().toBuffer();
+  // Brand rule: the two-tile Cluster is unreadable below 32px; use the single-tile LZ fallback.
+  const source = s < 32 ? smallSvg : svg;
+  const buf = await sharp(source, { density: 384 }).resize(s, s).png().toBuffer();
   frames.push({ size: s, buf });
 }
 

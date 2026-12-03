@@ -8,7 +8,7 @@ order: 2
 <h1>Linxira 品牌资产</h1>
 <p class="notice"><strong>版权所有 (c) 2026 Linxira OS 贡献者。以下 Linxira 品牌资产保留全部权利。</strong></p>
 <h2>受保护的资产</h2>
-<p>“Linxira”、“Linxira OS”、Scale L 标识、文字标识、Logo、图标、壁纸、终端字符画、Plymouth 美术、欢迎横幅及容易造成混淆的变体均属于 Linxira 品牌资产。</p>
+<p>“Linxira”、“Linxira OS”、Scale L 标识、Zeta Cluster 标识、文字标识、Logo、图标、壁纸、终端字符画、Plymouth 美术、欢迎横幅及容易造成混淆的变体均属于 Linxira 品牌资产。</p>
 <h2>标识下载</h2>
 <p>Scale L 标识提供 SVG（矢量，推荐）与 PNG（位图）两种格式：</p>
 <table style="width:100%; border-collapse:collapse; margin:1rem 0 1.5rem;">
@@ -25,15 +25,16 @@ order: 2
 <tr><td style="padding:0.6rem 0.8rem; border:1px solid var(--t-border-subtle); color:#94a3b8;">站点图标</td><td style="padding:0.6rem 0.8rem; border:1px solid var(--t-border-subtle);"><a href="/assets/favicon.svg">favicon.svg</a></td><td style="padding:0.6rem 0.8rem; border:1px solid var(--t-border-subtle);"><a href="/assets/favicon.png">favicon.png</a></td></tr>
 </table>
 <h2>Zeta 子品牌标识</h2>
-<p>Zeta 是 Linxira 旗下终端编码代理。LZ 双字母标识（L = Linxira，Z = Zeta）复用 Scale L 设计语言：深黑底、亮青绿笔画、珊瑚色块光标。采用双字母是为避免与单字母 Z 的其它产品（如 GLM 桌面 CLI）撞标。</p>
-<p><img src="/assets/zeta-logo.svg" alt="Zeta LZ 标识" style="height:5rem; width:auto;" /></p>
+<p>Zeta 是 Linxira 的 Agentic Development Environment（ADE）。Cluster 标识由两块圆角方块组成：青绿色块承 L，珊瑚色块承 Z，中间留透明断口；深黑底上保持平面填色，不使用渐变、阴影或立体效果。32px 以下改用单块 LZ 简化标，避免两块字母在 16px 下糊在一起。</p>
+<p><img src="/assets/zeta-logo.svg" alt="Zeta Cluster 标识" style="height:5rem; width:auto;" /></p>
 <table style="width:100%; border-collapse:collapse; margin:1rem 0 1.5rem;">
 <tr style="background:rgba(32,184,176,0.08);">
 <th style="padding:0.6rem 0.8rem; text-align:left; border:1px solid var(--t-border-subtle); color:#20B8B0;">资产</th>
 <th style="padding:0.6rem 0.8rem; text-align:left; border:1px solid var(--t-border-subtle); color:var(--t-text);">SVG</th>
 <th style="padding:0.6rem 0.8rem; text-align:left; border:1px solid var(--t-border-subtle); color:var(--t-text);">PNG / 图标</th>
 </tr>
-<tr><td style="padding:0.6rem 0.8rem; border:1px solid var(--t-border-subtle); color:#94a3b8;">Zeta LZ 标识（彩色）</td><td style="padding:0.6rem 0.8rem; border:1px solid var(--t-border-subtle);"><a href="/assets/zeta-logo.svg">zeta-logo.svg</a></td><td style="padding:0.6rem 0.8rem; border:1px solid var(--t-border-subtle);"><a href="/assets/zeta-logo.png">zeta-logo.png</a>（512px）· <a href="/assets/zeta-logo.ico">zeta-logo.ico</a></td></tr>
+<tr><td style="padding:0.6rem 0.8rem; border:1px solid var(--t-border-subtle); color:#94a3b8;">Zeta Cluster 标识（彩色）</td><td style="padding:0.6rem 0.8rem; border:1px solid var(--t-border-subtle);"><a href="/assets/zeta-logo.svg">zeta-logo.svg</a></td><td style="padding:0.6rem 0.8rem; border:1px solid var(--t-border-subtle);"><a href="/assets/zeta-logo.png">zeta-logo.png</a>（512px）· <a href="/assets/zeta-logo.ico">zeta-logo.ico</a></td></tr>
+<tr><td style="padding:0.6rem 0.8rem; border:1px solid var(--t-border-subtle); color:#94a3b8;">Zeta 16px 简化标</td><td style="padding:0.6rem 0.8rem; border:1px solid var(--t-border-subtle);"><a href="/assets/zeta-logo-16.svg">zeta-logo-16.svg</a></td><td style="padding:0.6rem 0.8rem; border:1px solid var(--t-border-subtle);">用于 favicon 与 24px 以下场景</td></tr>
 </table>
 <h2>终端字符画</h2>
 <p>官方终端字符画为基于 Scale L 标识生成的<strong>盲文点阵 60×16</strong> 版本(Chafa 生成)。随 <code>linxira-artwork</code> 软件包以 <code>/usr/share/linxira/linxira-logo-braille60.ansi</code> 安装,安装后的系统由 fastfetch 在终端显示。</p>

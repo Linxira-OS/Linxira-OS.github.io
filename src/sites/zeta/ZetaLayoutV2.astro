@@ -39,7 +39,7 @@ const base = zh ? "/zeta/zh" : "/zeta/en";
 	<meta property="og:url" content={"https://linxira-os.github.io/zeta/" + lang + "/"}>
 	<meta name="theme-color" content="#0A0E11" media="(prefers-color-scheme: dark)">
 	<meta name="theme-color" content="#F5F8F7" media="(prefers-color-scheme: light)">
-	<link rel="icon" type="image/svg+xml" href="/assets/zeta-logo.svg">
+	<link rel="icon" href="/assets/zeta-logo.ico" sizes="any">
 	<script is:inline>
 		/* 与主站共用同一个主题键，站间切换主题不会互相打脸 */
 		(function () {
@@ -112,7 +112,7 @@ const base = zh ? "/zeta/zh" : "/zeta/en";
 			font-weight: 800; letter-spacing: .1em; font-size: .95rem;
 			color: var(--ink); text-decoration: none;
 		}
-		.v2-brand img { height: 1.45rem; width: auto; }
+		.v2-brand img { height: 2rem; width: 2rem; border-radius: 7px; }
 		.v2-brand .zeta-word { background: linear-gradient(120deg, var(--brand-2), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 		.v2-links { display: flex; gap: .35rem; margin-left: .4rem; }
 		.v2-links a {

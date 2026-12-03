@@ -8,7 +8,7 @@ order: 2
 <h1>Linxira Brand Assets</h1>
 <p class="notice"><strong>Copyright (c) 2026 Linxira OS contributors. All rights reserved for the Linxira brand assets listed here.</strong></p>
 <h2>Protected assets</h2>
-<p>“Linxira”, “Linxira OS”, the Scale L mark, wordmarks, logos, icons, wallpapers, terminal character art, Plymouth artwork, welcome banners, and confusingly similar variations are Linxira brand assets.</p>
+<p>“Linxira”, “Linxira OS”, the Scale L mark, the Zeta Cluster mark, wordmarks, logos, icons, wallpapers, terminal character art, Plymouth artwork, welcome banners, and confusingly similar variations are Linxira brand assets.</p>
 <h2>Logo downloads</h2>
 <p>The Scale L mark is available in SVG (vector, recommended) and PNG (raster) formats:</p>
 <table style="width:100%; border-collapse:collapse; margin:1rem 0 1.5rem;">
@@ -25,15 +25,16 @@ order: 2
 <tr><td style="padding:0.6rem 0.8rem; border:1px solid var(--t-border-subtle); color:#94a3b8;">Favicon</td><td style="padding:0.6rem 0.8rem; border:1px solid var(--t-border-subtle);"><a href="/assets/favicon.svg">favicon.svg</a></td><td style="padding:0.6rem 0.8rem; border:1px solid var(--t-border-subtle);"><a href="/assets/favicon.png">favicon.png</a></td></tr>
 </table>
 <h2>Zeta sub-brand mark</h2>
-<p>Zeta is the Linxira terminal coding agent. The LZ two-letter mark (L = Linxira, Z = Zeta) reuses the Scale L design language: near-black field, brightened teal strokes, and a coral block cursor. The two-letter form avoids colliding with single-letter Z marks used by other products (e.g. the GLM desktop CLI).</p>
-<p><img src="/assets/zeta-logo.svg" alt="Zeta LZ mark" style="height:5rem; width:auto;" /></p>
+<p>Zeta is Linxira's Agentic Development Environment (ADE). The Cluster mark is two rounded tiles: teal carries L, coral carries Z, separated by a transparent knockout. It stays flat on the near-black field — no gradients, shadows, or depth. Below 32px it collapses to a single-tile LZ fallback so the two letter apertures do not blur together at 16px.</p>
+<p><img src="/assets/zeta-logo.svg" alt="Zeta Cluster mark" style="height:5rem; width:auto;" /></p>
 <table style="width:100%; border-collapse:collapse; margin:1rem 0 1.5rem;">
 <tr style="background:rgba(32,184,176,0.08);">
 <th style="padding:0.6rem 0.8rem; text-align:left; border:1px solid var(--t-border-subtle); color:#20B8B0;">Asset</th>
 <th style="padding:0.6rem 0.8rem; text-align:left; border:1px solid var(--t-border-subtle); color:var(--t-text);">SVG</th>
 <th style="padding:0.6rem 0.8rem; text-align:left; border:1px solid var(--t-border-subtle); color:var(--t-text);">PNG / Icon</th>
 </tr>
-<tr><td style="padding:0.6rem 0.8rem; border:1px solid var(--t-border-subtle); color:#94a3b8;">Zeta LZ mark (color)</td><td style="padding:0.6rem 0.8rem; border:1px solid var(--t-border-subtle);"><a href="/assets/zeta-logo.svg">zeta-logo.svg</a></td><td style="padding:0.6rem 0.8rem; border:1px solid var(--t-border-subtle);"><a href="/assets/zeta-logo.png">zeta-logo.png</a> (512px) · <a href="/assets/zeta-logo.ico">zeta-logo.ico</a></td></tr>
+<tr><td style="padding:0.6rem 0.8rem; border:1px solid var(--t-border-subtle); color:#94a3b8;">Zeta Cluster mark (color)</td><td style="padding:0.6rem 0.8rem; border:1px solid var(--t-border-subtle);"><a href="/assets/zeta-logo.svg">zeta-logo.svg</a></td><td style="padding:0.6rem 0.8rem; border:1px solid var(--t-border-subtle);"><a href="/assets/zeta-logo.png">zeta-logo.png</a> (512px) · <a href="/assets/zeta-logo.ico">zeta-logo.ico</a></td></tr>
+<tr><td style="padding:0.6rem 0.8rem; border:1px solid var(--t-border-subtle); color:#94a3b8;">Zeta 16px fallback</td><td style="padding:0.6rem 0.8rem; border:1px solid var(--t-border-subtle);"><a href="/assets/zeta-logo-16.svg">zeta-logo-16.svg</a></td><td style="padding:0.6rem 0.8rem; border:1px solid var(--t-border-subtle);">For favicons and sizes below 24px</td></tr>
 </table>
 <h2>Terminal character art</h2>
 <p>The official terminal character art is the <strong>Braille 60×16</strong> rendering of the Scale L mark, generated with Chafa. It ships in the <code>linxira-artwork</code> package as <code>/usr/share/linxira/linxira-logo-braille60.ansi</code> and is shown by fastfetch in the installed system.</p>
