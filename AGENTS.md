@@ -29,7 +29,7 @@ src/
                              zh/ en/ 下的页面仅 import 子站 layout，不写内容
   sites/
     bio-sdk/                 bio-sdk 子站：BioSDKLayout.astro + components/
-    zeta/                    zeta 子站：ZetaLayout.astro
+    zeta/                    zeta 子站：ZetaLayoutV2.astro（终端优先产品线）
   components/                主站共享组件：Navbar / PageLayout / DocsLayout / SiteShared
   data/blog.ts               旧手写文章注册表（2026-09 前；新文章不要加条目）
   posts/                     新博客 Markdown 唯一来源：<slug>.zh.md + <slug>.en.md

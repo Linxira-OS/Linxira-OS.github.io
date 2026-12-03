@@ -4,44 +4,69 @@ import ZetaLayoutV2 from "../../../sites/zeta/ZetaLayoutV2.astro";
 
 <ZetaLayoutV2
 	lang="zh"
-	title="Zeta — ADE，面向 Agent 的开发环境"
-	description="Zeta 是 Linxira 的 Agentic Development Environment（ADE）：工作单位是会话，不是单个文件。zetacode（Agent CLI 与 TUI）、zetaide（终端 IDE、ACP 客户端）与 Work Studio（浏览器工作台，也提供自包含桌面版）三个入口共享同一套运行时。Linux 主力，Windows 支持。"
+	title="Zeta — 终端优先的 Agent 开发环境"
+	description="Zeta 是 Linxira 的终端优先 ADE：zetacode（Agent CLI/TUI 与 machine-wide Host）、zetaide（终端 IDE）与 Zeta Terminal（PTY、分屏、内嵌 Chromium 与 TSP 呈现宿主）共享同一套会话与工具运行时。Linux 主力，Windows x64 支持。"
 	active="home"
 >
 	<section class="hero">
+		<div class="hero-watermark" aria-hidden="true">ZETA<span>/ADE</span></div>
+		<div class="hero-rail" aria-hidden="true">AGENTIC DEVELOPMENT ENVIRONMENT / 01</div>
 		<div class="container hero-grid">
 			<div class="hero-copy">
-				<div class="kicker">Agentic Development Environment · Linxira-OS 出品</div>
-				<h1>一个工作台,<br><span class="accent">三种入口。</span></h1>
+				<div class="kicker">Terminal-first ADE · Linxira-OS 出品</div>
+				<h1>终端，<br><span class="accent">就是工作台。</span></h1>
 				<p class="lede">
-					<strong>Zeta</strong> 是 <strong>ADE</strong>(Agentic Development Environment,面向 Agent 的开发环境):工作单位是会话,不是单个文件。三个入口共享同一套运行时——<strong>zetacode</strong>(编码 Agent CLI 与 TUI)、<strong>zetaide</strong>(终端 IDE,同时是外部 Agent 的 ACP 客户端)与 <strong>Work Studio</strong>(浏览器里的工作台,也可作为自包含桌面应用)。Linux 主力平台,Windows 同样支持。
+					<strong>Zeta</strong> 是终端优先的 <strong>ADE</strong>（Agentic Development Environment，面向 Agent 的开发环境）。
+					工作单位是会话，不是文件。<strong>zetacode</strong> 是 Agent CLI/TUI 与 machine-wide Host，
+					<strong>zetaide</strong> 是 Rust 终端 IDE，<strong>Zeta Terminal</strong> 把 PTY、分屏、内嵌 Chromium
+					与 TSP 呈现宿主放进同一个终端。Linux 主力，Windows x64 支持。
 				</p>
 				<div class="cta-row">
-					<a class="cta primary" href="#install">开始使用</a>
+					<a class="cta primary" href="https://github.com/Linxira-OS/linxira-zeta/releases" target="_blank" rel="noopener">获取 Zeta Terminal</a>
 					<a class="cta ghost" href="/zeta/zh/features/">查看特性 →</a>
-					<a class="cta ghost" href="https://github.com/Linxira-OS/linxira-zeta/releases/latest" target="_blank" rel="noopener">下载桌面版</a>
+					<a class="cta ghost" href="https://github.com/Linxira-OS/linxira-zeta" target="_blank" rel="noopener">GitHub 仓库</a>
+				</div>
+				<div class="hero-status" aria-hidden="true">
+					<span><i></i>HOST · LOCAL</span><span>SESSION · 01</span><span>TSP · OPT-IN</span><span>LINUX / WIN x64</span>
 				</div>
 			</div>
 
-			<!-- 纯 CSS 终端示意:一段 zetacode 会话,以及交给 Work Studio 的入口 -->
-			<div class="term" role="img" aria-label="zetacode 会话示意:启动后打开 Work Studio">
+			<!-- 纯 CSS 终端示意：Zeta Terminal 的 zetacode 窗格与 TSP 面板 -->
+			<div class="term" role="img" aria-label="Zeta Terminal 中的 zetacode 会话与 TSP 面板">
 				<div class="term-bar">
 					<span class="dot"></span><span class="dot"></span><span class="dot"></span>
-					<span class="title">zetacode — ~/projects/linxira</span>
+					<span class="title">Zeta Terminal — zetacode</span>
 				</div>
-				<div class="pane">
-					<div class="pane-h on"><span class="ph-t">● zetacode</span><span class="ctl">session · linxira</span></div>
-					<div class="out">
-						<div><span class="prompt">❯</span> zetacode</div>
-						<div><b>▸ planning</b> refactor: workbench layout</div>
-						<div><span class="ok">✓</span> 3 files patched, tests green</div>
-						<div><span class="prompt">❯</span> zetacode serve</div>
-						<div><span class="ok">→</span> Work Studio · http://127.0.0.1:4719</div>
-						<div><span class="prompt">❯</span> <span class="cur"></span></div>
+				<div class="term-tabs">
+					<span class="tt on">zetacode</span><span class="tt">tests</span><span class="tt">shell</span><span class="plus">+</span>
+				</div>
+				<div class="term-panes">
+					<div class="col">
+						<div class="pane">
+							<div class="pane-h on"><span class="ph-t">● zetacode</span><span class="ctl">session · linxira</span></div>
+							<div class="out">
+								<div><span class="prompt">❯</span> zetacode</div>
+								<div><b>▸ planning</b> refactor: TSP layout</div>
+								<div><span class="ok">✓</span> 3 files patched, tests green</div>
+								<div><span class="prompt">❯</span> zetacode serve</div>
+								<div><span class="ok">→</span> Host · 127.0.0.1:4719</div>
+								<div><span class="prompt">❯</span> <span class="cur"></span></div>
+							</div>
+						</div>
+					</div>
+					<div class="col">
+						<div class="pane">
+							<div class="pane-h"><span class="ph-t">TSP · session</span><span class="ctl">opt-in</span></div>
+							<div class="widget"><span class="big">3</span><span class="lbl">files changed</span></div>
+							<div class="clip"><span class="n">+</span> src/runtime/session.ts</div>
+							<div class="clip"><span class="n">+</span> src/terminal/panes.ts</div>
+							<div class="clip"><span class="n">+</span> tests/session.test.ts</div>
+							<div class="widget"><span class="big">1</span><span class="lbl">agent running</span></div>
+						</div>
 					</div>
 				</div>
 				<div class="term-status">
-					<span><span class="st-ok">●</span> shell: bash</span><span>session: linxira</span><span>zetacode 1.4</span>
+					<span><span class="st-ok">●</span> shell: nushell</span><span>panes: 2</span><span>renderer: TUI</span>
 				</div>
 			</div>
 		</div>
@@ -52,15 +77,15 @@ import ZetaLayoutV2 from "../../../sites/zeta/ZetaLayoutV2.astro";
 			<div class="section-head">
 				<div class="num">00</div>
 				<div>
-					<h2>ADE,不是 IDE</h2>
-					<div class="sub">Zeta 的定位是 <b>ADE</b>(Agentic Development Environment,面向 Agent 的开发环境)。传统 IDE 围着「人写代码」转:编辑器、补全、调试器都是给人的;ADE 围着「Agent 干活」转——工作台是 Agent 的作业面,人负责定目标、审阅、必要时接手改。</div>
+					<h2>ADE，不是 IDE</h2>
+					<div class="sub">传统 IDE 围着「人写代码」转；ADE 围着「Agent 干活」转。Zeta 把工作台放回终端：Agent、IDE 与终端是同一套 Host 上的三个客户端。</div>
 				</div>
 			</div>
 			<div class="grid-table">
-				<div class="grid-item"><div class="idx">01</div><h3>Agent 优先</h3><p><code>zetacode</code> 直接读写文件、跑命令、跑测试、开子代理;不是「IDE 里塞一个聊天框」那种外挂。</p></div>
-				<div class="grid-item"><div class="idx">02</div><h3>仍然给你 IDE 入口</h3><p>要亲手改的时候就开 <code>zetaide</code>:内置编辑器、LSP、工程视图,还有自己的 PTY 终端。它同时是 ACP 客户端,外部 Agent 可以作为它的面板后端运行。</p></div>
-				<div class="grid-item"><div class="idx">03</div><h3>一个工作台,两个版本</h3><p><strong>Work Studio</strong> 由 <code>zetacode serve</code> 跑在浏览器里,也有自带 Chromium 的自包含桌面版。同一套运行时、同一份会话,不经过云端。</p></div>
-				<div class="grid-item"><div class="idx">04</div><h3>三个入口,一套运行时</h3><p><code>zetacode</code>、<code>zetaide</code> 与 Work Studio 读写同一份持久会话,遵循同一套 host 契约;编码与编辑是交接出去的能力,不在每个界面里各写一遍。</p></div>
+				<div class="grid-item"><div class="idx">01</div><h3>Agent 优先</h3><p><code>zetacode</code> 直接读写文件、跑命令、跑测试、开子代理；不是「IDE 里塞一个聊天框」。</p></div>
+				<div class="grid-item"><div class="idx">02</div><h3>终端就是工作台</h3><p><strong>Zeta Terminal</strong> 把 panes、真实 PTY、内嵌 Chromium 与 TSP 页面放在同一个终端里；不默认启动第二个浏览器进程。</p></div>
+				<div class="grid-item"><div class="idx">03</div><h3>IDE 是平级客户端</h3><p><code>zetaide</code> 是 Rust 终端 IDE：编辑器、LSP、git diff 与工程视图；作为 ACP 客户端，也能把外部 Agent 接进面板。</p></div>
+				<div class="grid-item"><div class="idx">04</div><h3>一个 Host，多个客户端</h3><p><code>zetacode serve</code> 是机器级 Host：CLI、TUI、ACP 客户端与 Zeta Terminal 附着到同一份会话与工具运行时。</p></div>
 			</div>
 		</div>
 	</section>
@@ -70,86 +95,85 @@ import ZetaLayoutV2 from "../../../sites/zeta/ZetaLayoutV2.astro";
 			<div class="section-head">
 				<div class="num">01</div>
 				<div>
-					<h2>一套件,三个入口</h2>
-					<div class="sub">每个入口都能独立启动、各有自己的 <code>--help</code>;Work Studio 是 Agent 与 IDE 共同支撑的工作台。</div>
+					<h2>一套件，三个入口</h2>
+					<div class="sub">每个入口都能独立启动、各有自己的 <code>--help</code>；它们通过 Host 会合，而不是互相变成对方的一个面板。</div>
 				</div>
 			</div>
 			<div class="suite">
 				<a class="suite-card hero-card" href="#install">
 					<span class="pkg">@linxiraos/zeta</span>
-					<div><span class="cmd">zetacode</span><span class="alias">编码 Agent CLI + TUI</span></div>
-					<p>编码 Agent:子代理、计划模式、LSP/DAP、事后记忆、hashline 编辑、时间旅行规则开箱即用。<code>zetacode serve</code> 负责托管 Work Studio。</p>
-					<div class="foot">提供 <b>Linux x64</b> 与 <b>Windows x64</b> 构建</div>
+					<div><span class="cmd">zetacode</span><span class="alias">Agent CLI + TUI + Host</span></div>
+					<p>编码 Agent：子代理、计划模式、LSP/DAP、事后记忆、hashline 编辑与时间旅行规则开箱即用。<code>zetacode serve</code> 启动机器级 Host，供其他客户端附着。</p>
+					<div class="foot">Linux x64 / Windows x64 · <b>npm / Bun 安装</b></div>
 				</a>
 				<a class="suite-card" href="#install">
 					<span class="pkg">@linxiraos/ide</span>
-					<div><span class="cmd">zetaide</span><span class="alias">终端 IDE · ACP 客户端</span></div>
-					<p>TermIDE,vendored:自带 PTY 终端、编辑器、LSP 与工程视图。作为 ACP 客户端,它能启动外部 Agent 并把其会话渲染在面板里,权限、文件系统与终端请求都交回 IDE 处理。</p>
-					<div class="foot">也能在终端窗格里<b>直接跑 zetacode</b></div>
+					<div><span class="cmd">zetaide</span><span class="alias">Rust 终端 IDE · ACP</span></div>
+					<p>TermIDE 的终端 IDE：编辑器、LSP、git diff 与工程视图。自带 PTY，能直接跑 <code>zetacode</code>；也能作为 ACP 客户端接入外部 Agent。</p>
+					<div class="foot">一个终端里的 <b>IDE 与 Agent</b></div>
 				</a>
-				<a class="suite-card" href="#install">
-					<span class="pkg">desktop · web-app</span>
-					<div><span class="cmd">Work Studio</span><span class="alias">浏览器工作台 · 桌面应用</span></div>
-					<p>会话历史、PTY 终端面板、diff、产物与媒体、统计、插件注册表、用量面板与 Agent Hub——一个页面,由 <code>zetacode serve</code> 提供。</p>
-					<div class="foot">Electron 版与浏览器版都<b>自包含</b>:不需要机器上装 Bun 或 Node</div>
+				<a class="suite-card" href="https://github.com/Linxira-OS/linxira-zeta/releases" target="_blank" rel="noopener">
+					<span class="pkg">terminal · Apache-2.0</span>
+					<div><span class="cmd"><img class="mark" src="/assets/zeta-terminal-logo.svg" alt="" width="22" height="22" />Zeta Terminal</span><span class="alias">终端产品线</span></div>
+					<p>从 Wave Terminal 分叉的一等终端：panes、PTY、内嵌 Chromium 与 TSP 呈现宿主。TUI 仍是默认渲染器，原生 TSP 页面按需开启。</p>
+					<div class="foot">Linux x64 / Windows x64 · <b>从 Releases 安装</b></div>
 				</a>
 			</div>
-		</div>
-	</section>
-
-	<section class="block" id="workspace">
-		<div class="container">
-			<div class="section-head">
-				<div class="num">02</div>
-				<div>
-					<h2>Work Studio,就是工作台</h2>
-					<div class="sub">由 <code>zetacode serve</code> 提供的一个页面:渲染层读取同一套运行时、同一份设置和同一个 <code>/api/v1</code> host 契约。</div>
-				</div>
-			</div>
-			<div class="grid-table">
-				<div class="grid-item"><div class="idx">01</div><h3>会话历史</h3><p>每个会话都保留、可浏览;在工作台里从任意分支继续,不用翻终端缓冲。</p></div>
-				<div class="grid-item"><div class="idx">02</div><h3>真正的 PTY 终端面板</h3><p>是伪终端,不是日志回放:在对话旁边跑 <code>zetacode</code>、<code>zetaide</code>、测试、git,或任意 shell 命令。</p></div>
-				<div class="grid-item"><div class="idx">03</div><h3>diff、产物与媒体</h3><p>每次改动都以 diff 呈现;生成的文件、图片与其他产物留在产生它的会话里。</p></div>
-				<div class="grid-item"><div class="idx">04</div><h3>统计与用量</h3><p>本地统计面板与用量视图:会话、token 与花费,全在你自己的机器上计算,不需要遥测账号。</p></div>
-				<div class="grid-item"><div class="idx">05</div><h3>插件注册表</h3><p>第一方插件随源码发布,社区插件列入注册表;行为型插件在每个客户端里表现一致。</p></div>
-				<div class="grid-item"><div class="idx">06</div><h3>Agent Hub</h3><p>子代理与它们的会话集中在一处:跟进运行中的 Agent、回看结束的 Agent,主会话保持干净。</p></div>
-			</div>
-		</div>
-	</section>
-
-	<section class="block" id="desktop">
-		<div class="container">
-			<div class="section-head">
-				<div class="num">03</div>
-				<div>
-					<h2>Work Studio,搬到桌面</h2>
-					<div class="sub">同一套暂存运行时出两个版本——编译好的 <code>zeta</code> 内核、原生插件与 <code>web-app</code> 渲染层。两者都不需要机器上预装 Bun 或 Node。</div>
-				</div>
-			</div>
-			<div class="grid-table">
-				<div class="grid-item"><div class="idx">01</div><h3>Electron 版</h3><p>自带 Chromium 的桌面窗口:应用自己启动本地服务并承载 Work Studio,不弹终端,也不调用系统浏览器。</p></div>
-				<div class="grid-item"><div class="idx">02</div><h3>浏览器版</h3><p>不带浏览器内核:启动器拉起 <code>serve</code>,用系统默认浏览器打开 Work Studio。Windows 发 zip,Linux 发 tar.gz。</p></div>
-				<div class="grid-item"><div class="idx">03</div><h3>Windows 构建</h3><p>按用户安装的 NSIS 安装包,外加免安装 zip。支持 Windows x64;没有 macOS 构建。</p></div>
-				<div class="grid-item"><div class="idx">04</div><h3>Linux 构建</h3><p>AppImage、<code>.deb</code> 与 <code>tar.gz</code>。Linux 是主力平台,同一次发布也带着 CLI。</p></div>
-			</div>
-			<p class="install-note" style="margin-top: 1.4rem;">桌面版发布在 <a href="https://github.com/Linxira-OS/linxira-zeta/releases/latest" target="_blank" rel="noopener">GitHub Releases</a>。装上直接运行,不需要先准备别的环境。</p>
 		</div>
 	</section>
 
 	<section class="block" id="terminal">
 		<div class="container">
 			<div class="section-head">
-				<div class="num">04</div>
+				<div class="num">02</div>
 				<div>
-					<h2>终端仍然是一等公民</h2>
-					<div class="sub">工作台是一个页面;Agent 真正干活的地方,仍然是你的 shell。</div>
+					<h2>Zeta Terminal，终端产品线</h2>
+					<div class="sub">不是「在 IDE 里开一个终端」，而是把终端本身做成可承载 Agent 的工作区。Wave 的代码保留，云 AI 与遥测默认关闭。</div>
 				</div>
 			</div>
 			<div class="grid-table">
-				<div class="grid-item"><div class="idx">01</div><h3>zetacode 的 TUI</h3><p>完整的交互式 Agent:工具卡片、预览、计划审阅、子代理——和 Work Studio 在浏览器里看到的是同一个会话。</p></div>
-				<div class="grid-item"><div class="idx">02</div><h3>zetaide 作为终端 IDE</h3><p>TermIDE 的面板与终端,加上编辑器与 LSP:不离开终端、不离开 SSH 会话,也能有接近图形 IDE 的体验。</p></div>
-				<div class="grid-item"><div class="idx">03</div><h3>通过 ACP 接外部 Agent</h3><p>zetaide 以客户端身份实现 Agent Client Protocol:通过适配器接入的 Claude Code 等 Agent 作为面板后端运行,权限、文件系统访问与终端请求由 IDE 负责。</p></div>
-				<div class="grid-item"><div class="idx">04</div><h3>一个跑在另一个里面</h3><p>在 zetaide 的终端窗格里跑 <code>zetacode</code>,想要大视图时再开 Work Studio。换界面不换会话。</p></div>
+				<div class="grid-item"><div class="idx">01</div><h3>Panes 与真实 PTY</h3><p>水平/垂直分屏，每个 pane 都是真实伪终端；在同一个窗口里跑 Agent、测试、git 与普通 shell。</p></div>
+				<div class="grid-item"><div class="idx">02</div><h3>内嵌 Chromium</h3><p>浏览器是一个 block，不是系统浏览器的外挂；Agent 的浏览器工具默认走 Terminal 内的 Chromium，而不是再起一个进程。</p></div>
+				<div class="grid-item"><div class="idx">03</div><h3>TSP 呈现宿主</h3><p>Agent 描述类型化的界面树，Terminal 原生绘制；同一个程序在普通终端里自动退回纯文本。</p></div>
+				<div class="grid-item"><div class="idx">04</div><h3>Tabs 与 blocks</h3><p>终端、网页、文件与 Agent 会话都是可组合的 block；一个窗口承载整个任务，而不是一堆终端标签页。</p></div>
+				<div class="grid-item"><div class="idx">05</div><h3>Shell 按平台选</h3><p>Nushell 为推荐默认；Linux 支持 Bash/Zsh/Fish，Windows 支持 PowerShell 7+、WSL 与 Git Bash。不支持 PowerShell 5.1 与 cmd.exe。</p></div>
+				<div class="grid-item"><div class="idx">06</div><h3>开放与可审计</h3><p>Apache-2.0，Wave 的版权与 NOTICE 保留；Zeta 的改动在 <code>terminal/ZETA-FORK.md</code> 里逐条记录。</p></div>
+			</div>
+		</div>
+	</section>
+
+	<section class="block" id="tsp">
+		<div class="container">
+			<div class="section-head">
+				<div class="num">03</div>
+				<div>
+					<h2>TSP：界面是一种协议</h2>
+					<div class="sub">同一个 Agent 程序，面向 TSP 宿主时得到原生界面，面向普通终端时退回文本。没有隐藏的第二套 Web 渲染器。</div>
+				</div>
+			</div>
+			<div class="grid-table">
+				<div class="grid-item"><div class="idx">01</div><h3>类型化 surface tree</h3><p>Agent 只描述界面结构与状态，宿主负责绘制；布局、主题与输入由 Zeta Terminal 统一处理。</p></div>
+				<div class="grid-item"><div class="idx">02</div><h3>多语言 SDK</h3><p><a href="https://github.com/Linxira-OS/TSP-sdk" target="_blank" rel="noopener">TSP SDK</a> 提供 Rust、Python、Go 与 TypeScript 绑定；Zeta Terminal 是它的第一个宿主。</p></div>
+				<div class="grid-item"><div class="idx">03</div><h3>TUI 优先</h3><p>TSP 已覆盖会话、选择器、设置、Git 与对话框，但仍在打磨。Zeta Terminal 默认启动 TUI；原生页面是显式 opt-in。</p></div>
+				<div class="grid-item"><div class="idx">04</div><h3>可回退</h3><p>没有 TSP 宿主时，同一个程序以纯文本运行；不需要为终端和 GUI 各写一套业务逻辑。</p></div>
+			</div>
+		</div>
+	</section>
+
+	<section class="block" id="host">
+		<div class="container">
+			<div class="section-head">
+				<div class="num">04</div>
+				<div>
+					<h2>一个 Host，多个客户端</h2>
+					<div class="sub"><code>zetacode serve</code> 不是网页工作台，而是机器级的会话与工具后端；远程访问默认关闭，边界由 token 与 loopback 约束。</div>
+				</div>
+			</div>
+			<div class="grid-table">
+				<div class="grid-item"><div class="idx">01</div><h3>同一份会话</h3><p>CLI、TUI、ACP 客户端与 Zeta Terminal 附着到同一个 Host；任务在终端里开始，换客户端不丢上下文。</p></div>
+				<div class="grid-item"><div class="idx">02</div><h3>同一套工具运行时</h3><p>文件、shell、git、子代理与权限检查只实现一次；每个客户端拿到的是同一份能力。</p></div>
+				<div class="grid-item"><div class="idx">03</div><h3>远程访问可控</h3><p>Host 默认只绑定 loopback；远程访问需显式配置 <code class="keycap">remote.token</code>，并受 CSRF 与点击劫持防护约束。</p></div>
+				<div class="grid-item"><div class="idx">04</div><h3>跨进程 mesh</h3><p>同一台机器上的 Zeta 进程可以互相发现；会话不会被困在某一个终端窗口里。</p></div>
 			</div>
 		</div>
 	</section>
@@ -159,8 +183,8 @@ import ZetaLayoutV2 from "../../../sites/zeta/ZetaLayoutV2.astro";
 			<div class="section-head">
 				<div class="num">05</div>
 				<div>
-					<h2>一条命令进工作台</h2>
-					<div class="sub">装好 CLI,再 serve 起 Work Studio——或者直接装桌面版,跳过配置。</div>
+					<h2>先装 CLI，再选终端</h2>
+					<div class="sub">Agent 与 IDE 走 npm / Bun；Zeta Terminal 是独立桌面终端，从 GitHub Releases 下载。</div>
 				</div>
 			</div>
 			<div class="install">
@@ -188,31 +212,12 @@ import ZetaLayoutV2 from "../../../sites/zeta/ZetaLayoutV2.astro";
 					<button class="copy-btn" type="button" data-copy="irm https://linxira-os.github.io/install.ps1 | iex" data-done="已复制">复制</button>
 				</div>
 				<p class="install-note">
-					然后:<code>zetacode serve</code> 在浏览器里打开 Work Studio。
-					终端 IDE 单装:<code>npm install -g @linxiraos/ide</code>(<code>zetaide</code>)。
+					<code>zetacode</code> 装好后即可直接使用；<code>zetacode serve</code> 启动 Host，供 Zeta Terminal 与其他客户端附着。
+					终端 IDE 单装：<code>npm install -g @linxiraos/ide</code>。
+					Zeta Terminal 的 Linux / Windows 构建在
+					<a href="https://github.com/Linxira-OS/linxira-zeta/releases" target="_blank" rel="noopener">GitHub Releases</a>。
 					国内网络慢时可用腾讯镜像 <code>--registry=https://mirrors.cloud.tencent.com/npm/</code>。
-					升级:<code>zetacode update</code> 自更新 CLI;随时可用上面的脚本重装。
-					桌面版:Work Studio 提供 Electron 版(Windows NSIS/zip;Linux AppImage、<code>.deb</code>、<code>tar.gz</code>)与浏览器版(zip/tar.gz),见
-					<a href="https://github.com/Linxira-OS/linxira-zeta/releases/latest" target="_blank" rel="noopener">GitHub Releases</a>。
 				</p>
-			</div>
-		</div>
-	</section>
-
-	<section class="block" id="rooms">
-		<div class="container">
-			<div class="section-head">
-				<div class="num">06</div>
-				<div>
-					<h2>一个页面,而不是每个仓库一个终端</h2>
-					<div class="sub">Work Studio 存在的意义,是不需要为每个仓库、每个分支各开一个终端页。这是目标,而其中已经落地的部分就在工作台里。</div>
-				</div>
-			</div>
-			<div class="grid-table">
-				<div class="grid-item"><div class="idx">01</div><h3>要会话,不要标签页</h3><p>每个仓库与分支一个会话,都在同一个工作台里:开始、继续、切换,不用来回找窗口。</p></div>
-				<div class="grid-item"><div class="idx">02</div><h3>Agent Hub</h3><p>今天已发布:运行中与已结束的子代理集中在一个 Hub,各有自己的会话,可以继续追问。</p></div>
-				<div class="grid-item"><div class="idx">03</div><h3>跨进程 mesh</h3><p>今天已发布:同一台机器上的不同 Zeta 进程可以通过 mesh 互相发现,会话不再被困在某一个终端里。</p></div>
-				<div class="grid-item"><div class="idx">04</div><h3>Super-agent 与房间 <span class="tag">实验性</span></h3><p>方向是每个仓库/分支一个 Agent、子代理协作、在共享房间里跨仓库协作。这部分<b>尚未实现</b>——请把它当作路线图,而不是现有功能。</p></div>
 			</div>
 		</div>
 	</section>
@@ -220,55 +225,35 @@ import ZetaLayoutV2 from "../../../sites/zeta/ZetaLayoutV2.astro";
 	<section class="block" id="agent">
 		<div class="container">
 			<div class="section-head">
-				<div class="num">07</div>
+				<div class="num">06</div>
 				<div>
-					<h2>编码 Agent,开箱即用</h2>
-					<div class="sub">zetacode 基于 OMP 运行时:该有的能力都是内置默认,而非可选扩展。</div>
+					<h2>编码 Agent，开箱即用</h2>
+					<div class="sub">zetacode 基于 OMP 运行时；该有的能力是内置默认，而不是可选扩展。</div>
 				</div>
 			</div>
 			<div class="grid-table">
-				<div class="grid-item"><div class="idx">01</div><h3>完整工具面</h3><p>文件读写、搜索、补丁、shell、git、任务委派与结构化工具输出;重活跑在 Rust 原生引擎上。</p></div>
-				<div class="grid-item"><div class="idx">02</div><h3>会话是树</h3><p>分支式历史:回到任意节点继续;终端、浏览器、桌面读取同一份持久会话。</p></div>
-				<div class="grid-item"><div class="idx">03</div><h3>项目追踪</h3><p><span class="keycap">/tracking</span> 开启后,AI 在里程碑与关键决策时写入追踪文档,跨会话保留,可在 Work Studio 里浏览。</p></div>
-				<div class="grid-item"><div class="idx">04</div><h3>可扩展到骨头里</h3><p>TypeScript 自定义命令、命令市场、技能、MCP、完整 TUI 钩子——代理可以现场自定义自己。</p></div>
+				<div class="grid-item"><div class="idx">01</div><h3>完整工具面</h3><p>文件读写、搜索、补丁、shell、git、任务委派与结构化工具输出；重活跑在 Rust 原生引擎上。</p></div>
+				<div class="grid-item"><div class="idx">02</div><h3>会话是树</h3><p>分支式历史：回到任意节点继续；终端、IDE 与 Zeta Terminal 读的是同一份持久会话。</p></div>
+				<div class="grid-item"><div class="idx">03</div><h3>项目追踪</h3><p><span class="keycap">/tracking</span> 开启后，Agent 在里程碑与关键决策时写入追踪文档，跨会话保留。</p></div>
+				<div class="grid-item"><div class="idx">04</div><h3>可扩展到骨头里</h3><p>TypeScript 自定义命令、命令市场、技能、MCP 与 TUI 钩子——Agent 可以现场扩展自己。</p></div>
 			</div>
 		</div>
 	</section>
 
-	<section class="block" id="modes">
+	<section class="block" id="linux">
 		<div class="container">
 			<div class="section-head">
-				<div class="num">08</div>
+				<div class="num">07</div>
 				<div>
-					<h2>四种运行模式</h2>
-					<div class="sub">同一个代理,多种接口——从全功能 TUI 到脚本、事件流与程序化嵌入。</div>
+					<h2>Linux 原生，而非套壳</h2>
+					<div class="sub">Linux 是主力平台（Linxira OS，基于 Arch）；Windows x64 是第二平台。macOS 当前不构建、不发布。</div>
 				</div>
 			</div>
-			<div class="modes">
-				<div class="mode"><div class="mname"><span class="dot"></span>交互式</div><p>完整 TUI 体验:面板、预览、工具卡片。</p></div>
-				<div class="mode"><div class="mname"><span class="dot"></span>Print / JSON</div><p><code>zetacode -p "query"</code> 输出即用;<code>--mode json</code> 输出事件流。</p></div>
-				<div class="mode"><div class="mname"><span class="dot alt"></span>RPC</div><p>stdin/stdout 上的 JSON 协议,供非 Node 集成调用。</p></div>
-				<div class="mode"><div class="mname"><span class="dot alt"></span>SDK</div><p>以库的形式嵌入你的应用,控制代理生命周期。</p></div>
-			</div>
-		</div>
-	</section>
-
-	<section class="block" id="providers">
-		<div class="container">
-			<div class="section-head">
-				<div class="num">09</div>
-				<div>
-					<h2>15+ 提供商,数百个模型</h2>
-					<div class="sub">会话中用 <span class="keycap">/model</span> 随时切换。</div>
-				</div>
-			</div>
-			<div class="tag-row">
-				<span class="tag hot">Anthropic</span><span class="tag hot">OpenAI</span><span class="tag hot">Google</span>
-				<span class="tag">Azure</span><span class="tag">Bedrock</span><span class="tag">Mistral</span>
-				<span class="tag">Groq</span><span class="tag">Cerebras</span><span class="tag">xAI</span>
-				<span class="tag">Hugging Face</span><span class="tag">Kimi</span><span class="tag">MiniMax</span>
-				<span class="tag">NVIDIA</span><span class="tag">OpenRouter</span><span class="tag">Ollama</span>
-				<span class="tag">更多…</span>
+			<div class="grid-table">
+				<div class="grid-item"><div class="idx">01</div><h3>原生引擎</h3><p>文本、正则、grep 与 diff 的重活交给 Rust 原语；终端与 IDE 直接使用系统 PTY。</p></div>
+				<div class="grid-item"><div class="idx">02</div><h3>终端即主场</h3><p>OSC 8 超链接、PTY 原生进程管理；整套工具为终端而生，SSH 远程照常使用。</p></div>
+				<div class="grid-item"><div class="idx">03</div><h3>Host 在本机</h3><p>会话、工具与模型调用都在本机；没有强制云端账号，远程访问必须显式开启。</p></div>
+				<div class="grid-item"><div class="idx">04</div><h3>一条命令落地</h3><p>npm / Bun 全局安装，或一键脚本；Zeta Terminal 从 Releases 下载，不要求预装 Bun 或 Node。</p></div>
 			</div>
 		</div>
 	</section>
@@ -276,10 +261,10 @@ import ZetaLayoutV2 from "../../../sites/zeta/ZetaLayoutV2.astro";
 	<section class="block" id="bots">
 		<div class="container">
 			<div class="section-head">
-				<div class="num">10</div>
+				<div class="num">08</div>
 				<div>
 					<h2>在聊天平台里驱动 Zeta</h2>
-					<div class="sub">把 zetacode 接入微信、飞书与 Telegram——在熟悉的消息应用里提问、发起任务、接收结果。</div>
+					<div class="sub">把 zetacode 接入微信、飞书与 Telegram——在消息应用里提问、发起任务、接收结果；会话仍归 Host 管理。</div>
 				</div>
 			</div>
 			<div class="tag-row">
@@ -289,37 +274,19 @@ import ZetaLayoutV2 from "../../../sites/zeta/ZetaLayoutV2.astro";
 		</div>
 	</section>
 
-	<section class="block" id="linux">
-		<div class="container">
-			<div class="section-head">
-				<div class="num">11</div>
-				<div>
-					<h2>Linux 原生,而非套壳</h2>
-					<div class="sub">Linux 是主力平台(Linxira OS,基于 Arch);重活跑在原生引擎上,终端与桌面深度打通。</div>
-				</div>
-			</div>
-			<div class="grid-table">
-				<div class="grid-item"><div class="idx">01</div><h3>原生引擎</h3><p>文本、正则、grep 与 diff 的重活交给 Rust 原语;桌面版把原生插件与编译好的内核一起暂存发布。</p></div>
-				<div class="grid-item"><div class="idx">02</div><h3>终端即主场</h3><p>OSC 8 超链接、PTY 原生进程管理;整套工具为终端而生,SSH 远程照常用。</p></div>
-				<div class="grid-item"><div class="idx">03</div><h3>桌面桥接</h3><p>从 Work Studio 安全唤起本地编辑器与文件管理器:HMAC 网关令牌、目标白名单与工作区包含检查。</p></div>
-				<div class="grid-item"><div class="idx">04</div><h3>一条命令落地</h3><p>npm / Bun 全局安装,或 <code class="keycap">curl … install.sh | sh</code>;Work Studio 另有 AppImage、<code>.deb</code> 与 <code>tar.gz</code>。</p></div>
-			</div>
-		</div>
-	</section>
-
 	<section class="block" id="identity">
 		<div class="container">
 			<div class="section-head">
-				<div class="num">12</div>
+				<div class="num">09</div>
 				<div>
 					<h2>Linxira OS 中的一等公民</h2>
-					<div class="sub">Zeta 由 Linxira OS 团队打造——一个面向科研工作站的 Linux 发行版。在 Linxira OS 上,Zeta 不只是终端里的一个包。</div>
+					<div class="sub">Zeta 由 Linxira OS 团队打造——一个面向科研工作站的 Linux 发行版。在 Linxira OS 上，Zeta 不只是终端里的一个包。</div>
 				</div>
 			</div>
 			<div class="grid-table">
-				<div class="grid-item"><div class="idx">01</div><h3>一等公民身份</h3><p>Zeta 将在系统中获得自己的身份(独立 UID),作为系统级一等公民运行,而不是寄生在某个用户会话里的普通进程。</p></div>
-				<div class="grid-item"><div class="idx">02</div><h3>系统级权限约束</h3><p>权限边界由操作系统强制执行:策略由 Zeta 声明、系统执行、变更需人工批准——越权操作在系统层直接被拒绝。</p></div>
-				<div class="grid-item"><div class="idx">03</div><h3>隐私默认隔离</h3><p>默认无法访问用户的个人隐私信息:私人文件与其他用户的数据对 Zeta 不可见,所有操作留痕、可审计。</p></div>
+				<div class="grid-item"><div class="idx">01</div><h3>一等公民身份</h3><p>Zeta 将在系统中获得自己的身份（独立 UID），作为系统级一等公民运行，而不是寄生在某个用户会话里的普通进程。</p></div>
+				<div class="grid-item"><div class="idx">02</div><h3>系统级权限约束</h3><p>权限边界由操作系统强制执行：策略由 Zeta 声明、系统执行、变更需人工批准——越权操作在系统层直接被拒绝。</p></div>
+				<div class="grid-item"><div class="idx">03</div><h3>隐私默认隔离</h3><p>默认无法访问用户的个人隐私信息：私人文件与其他用户的数据对 Zeta 不可见，所有操作留痕、可审计。</p></div>
 			</div>
 			<div class="cta-row" style="margin-top: 1.8rem;">
 				<a class="cta ghost" href="/zh/">了解 Linxira OS →</a>

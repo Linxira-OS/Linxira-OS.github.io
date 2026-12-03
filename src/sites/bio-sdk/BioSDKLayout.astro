@@ -20,6 +20,7 @@ import BioSDKWorkbench from "./components/WorkbenchPage.astro";
 import BioSDKAI from "./components/AIPage.astro";
 import BioSDKStructure from "./components/StructurePage.astro";
 import BioSDKEnv from "./components/EnvironmentPage.astro";
+import BioSDKUsage from "./components/UsagePage.astro";
 import BioSDKDocs from "./components/DocsPage.astro";
 import BioSDKLicenses from "./components/LicensesPage.astro";
 import BioSDKModals from "./components/Modals.astro";
@@ -90,6 +91,7 @@ const langHref = Astro.url.pathname.replace(/^\/((?:zeta|bio-sdk)\/)?(?:zh|en)(\
     <BioSDKAI zh={zh} />
     <BioSDKStructure zh={zh} />
     <BioSDKEnv zh={zh} />
+    <BioSDKUsage zh={zh} />
     <BioSDKDocs zh={zh} />
     <BioSDKLicenses zh={zh} />
 

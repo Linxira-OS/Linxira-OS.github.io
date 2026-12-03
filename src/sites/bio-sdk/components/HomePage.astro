@@ -52,6 +52,17 @@ const { zh, lang } = Astro.props;
         <a class="bench-link" href={zh ? "/zh/blog/bio-sdk-reproducibility-benchmark/" : "/en/blog/bio-sdk-reproducibility-benchmark/"}>{zh ? "阅读完整基准报告 →" : "Read the full benchmark report →"}</a>
       </div>
 
+      <!-- Distribution -->
+      <div class="bench-strip animate-in" style="background:var(--bg-card)">
+        <div class="bench-title">{zh ? `Bioconda 已收录` : `Available on Bioconda`}</div>
+        <div class="bench-stats">
+          <div class="bench-stat"><span class="bench-num">linxira-bio {bioSdk.bioconda?.version ?? "—"}</span><span class="bench-cap">linux-64</span></div>
+          <div class="bench-stat"><span class="bench-num">PyPI {bioSdk.pypi?.version ?? "—"}</span><span class="bench-cap">{bioSdk.pypi?.package ?? "linxira-bio-sdk"}</span></div>
+          <div class="bench-stat"><span class="bench-num">conda</span><span class="bench-cap">-c conda-forge -c bioconda</span></div>
+        </div>
+        <a class="bench-link" href={bioSdk.bioconda?.url ?? "https://anaconda.org/bioconda/linxira-bio"} target="_blank" rel="noopener">{zh ? "查看 Bioconda 包 →" : "View Bioconda package →"}</a>
+      </div>
+
       <!-- Quick Start Steps -->
       <h2 class="section-title">{zh ? "快速开始" : "Quick Start"}</h2>
       <div class="steps">

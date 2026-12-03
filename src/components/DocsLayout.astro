@@ -65,7 +65,7 @@ const footer = zh
   ? "Linxira OS 直接基于 Arch Linux 构建，是与 Arch Linux 无隶属关系且未经其官方认可的独立项目。"
   : "Linxira OS is built directly on Arch Linux; an independent project with no affiliation to or endorsement by Arch Linux.";
 const footLinks = zh
-  ? [["/zh/docs/", "文档"], ["/wiki/", "手册"], ["/zh/blog/", "博客"], ["/zh/releases/", "发布日志"], ["/zh/security/", "安全中心"]]
+  ? [["/zh/docs/", "文档"], ["/wiki/", "WIKI"], ["/zh/blog/", "博客"], ["/zh/releases/", "发布日志"], ["/zh/security/", "安全中心"]]
   : [["/en/docs/", "Docs"], ["/wiki/", "Wiki"], ["/en/blog/", "Blog"], ["/en/releases/", "Release Log"], ["/en/security/", "Security"]];
 ---
 <!DOCTYPE html>
@@ -145,9 +145,10 @@ const footLinks = zh
     footer { text-align: center; padding: 3rem 2rem; color: var(--t-text-muted); font-size: 0.85rem; border-top: 1px solid var(--line); margin-left: 260px; }
     @media (max-width: 768px) { .sidebar { display: none; } .main { margin-left: 0; padding: 2rem; } footer { margin-left: 0; } }
   </style>
+
 </head>
-<body>
-  <Navbar lang={lang} active={active} themeToggle />
+<body class="docs-paper">
+  <Navbar lang={lang} active={active} />
   <div class="layout">
     <aside class="sidebar">
       <DocsSearch lang={lang} />
@@ -161,7 +162,25 @@ const footLinks = zh
       ))}
     </aside>
     <main class="main">
+      <div class="upstream-note">
+        <div>
+          <strong>{zh ? "UPSTREAM · ARCH LINUX WIKI" : "UPSTREAM · ARCH LINUX WIKI"}</strong>
+          {zh
+            ? "Linxira 特有的行为以此处文档为准；Arch Linux 的软件包、内核与系统管理问题，请直接查阅上游 Arch Wiki。"
+            : "Linxira-specific behavior is documented here; for Arch Linux packages, kernel, and system administration, use the upstream Arch Wiki."}
+        </div>
+        <a href="https://wiki.archlinux.org/title/Main_page" target="_blank" rel="noopener">{zh ? "打开 Arch Wiki ↗" : "Open Arch Wiki ↗"}</a>
+      </div>
       <slot />
+      <div class="upstream-note bottom">
+        <div>
+          <strong>{zh ? "UPSTREAM · ARCH LINUX WIKI" : "UPSTREAM · ARCH LINUX WIKI"}</strong>
+          {zh
+            ? "仍无法解决？先在 Arch Wiki 搜索：它是 Arch Linux 的一手通用文档，也是本页的默认上游。"
+            : "Still stuck? Search the Arch Wiki first: it is the canonical Arch Linux reference and the default upstream for this page."}
+        </div>
+        <a href="https://wiki.archlinux.org/title/Main_page" target="_blank" rel="noopener">{zh ? "前往 Arch Wiki ↗" : "Go to Arch Wiki ↗"}</a>
+      </div>
     </main>
   </div>
   <footer>
@@ -173,5 +192,6 @@ const footLinks = zh
     <p>{footer}</p>
     <DataStampLine lang={lang} />
   </footer>
+  <style is:inline>@import "/styles/signal-room.css";</style>
 </body>
 </html>

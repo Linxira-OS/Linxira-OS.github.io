@@ -10,6 +10,7 @@
 //   skills    —— git tree 里 skills/<name>/SKILL.md 的个数
 //   工作流    —— git tree 里 workflows/org.linxira.<name>/ 的一级目录数
 //   运行时    —— runtimes/catalog.json 的 providers 数
+//   分发渠道  —— Bioconda 最新版本（anaconda.org API）、PyPI SDK 最新版本（pypi.org API）
 //
 // 失败策略:任一步失败就保留已有 bio-sdk.json 并打印警告,构建继续 ——
 // 站点不能因为 GitHub API 限流而挂掉。想让它硬失败用 --strict。
@@ -86,6 +87,39 @@ async function main() {
   const providers = JSON.parse(await raw('runtimes/catalog.json'));
   const runtimeCount = Array.isArray(providers.providers) ? providers.providers.length : 0;
 
+  async function registry(url) {
+    const res = await fetch(url, { headers });
+    if (!res.ok) throw new Error(`${url} -> HTTP ${res.status}`);
+    return res.json();
+  }
+
+  let bioconda = null;
+  try {
+    const pkg = await registry('https://api.anaconda.org/package/bioconda/linxira-bio');
+    bioconda = {
+      channel: 'bioconda',
+      package: 'linxira-bio',
+      version: pkg.latest_version,
+      url: 'https://anaconda.org/bioconda/linxira-bio',
+      install: 'conda install -c conda-forge -c bioconda linxira-bio',
+    };
+  } catch (err) {
+    warnings.push(`Bioconda metadata: ${err.message}`);
+  }
+
+  let pypi = null;
+  try {
+    const pkg = await registry('https://pypi.org/pypi/linxira-bio-sdk/json');
+    pypi = {
+      package: 'linxira-bio-sdk',
+      version: pkg.info.version,
+      url: 'https://pypi.org/project/linxira-bio-sdk/',
+      install: 'python -m pip install linxira-bio-sdk',
+    };
+  } catch (err) {
+    warnings.push(`PyPI metadata: ${err.message}`);
+  }
+
   const data = {
     version,
     capabilities: {
@@ -99,6 +133,8 @@ async function main() {
     skills: paths.filter((p) => /^skills\/[^/]+\/SKILL\.md$/.test(p)).length,
     workflows: topLevelDirs(paths, 'workflows/org.linxira.', null),
     runtimes: runtimeCount,
+    ...(bioconda ? { bioconda } : {}),
+    ...(pypi ? { pypi } : {}),
     fetchedAt: new Date().toISOString(),
     source: `github.com/${REPO}@${BRANCH}`,
   };
@@ -106,7 +142,7 @@ async function main() {
   if (!data.docs || !data.skills) warnings.push('文档数或 skills 数为 0，tree 可能被截断');
 
   writeFileSync(OUT, JSON.stringify(data, null, 2) + '\n');
-  console.log(`bio-sdk: v${data.version} · ${data.capabilities.total} 能力(${data.capabilities.available} 可用) · ${data.docs} 文档 · ${data.capabilities.categories} 领域 · ${data.skills} skills · ${data.workflows} 工作流 · ${data.runtimes} 运行时`);
+  console.log(`bio-sdk: v${data.version} · Bioconda ${data.bioconda?.version ?? 'n/a'} · PyPI ${data.pypi?.version ?? 'n/a'} · ${data.capabilities.total} 能力(${data.capabilities.available} 可用) · ${data.docs} 文档 · ${data.capabilities.categories} 领域 · ${data.skills} skills · ${data.workflows} 工作流 · ${data.runtimes} 运行时`);
 }
 
 try {

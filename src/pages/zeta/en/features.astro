@@ -4,51 +4,51 @@ import ZetaLayoutV2 from "../../../sites/zeta/ZetaLayoutV2.astro";
 <ZetaLayoutV2
 	lang="en"
 	title="Features — Zeta"
-	description="Zeta features: the Work Studio workbench (session history, PTY terminal, diffs, artifacts, stats, plugins, agent hub), zetacode's subagents, plan mode, LSP, DAP, hindsight memory, hashline editing, time-travel rules, and zetaide's terminals plus ACP client."
+	description="Zeta features: Zeta Terminal panes, real PTYs and embedded Chromium; the TSP presentation host; zetacode subagents, plan mode, LSP/DAP, hindsight memory and time-travel rules; and zetaide's terminal editing plus ACP client."
 	active="features"
 >
 	<section class="page-hero">
 		<div class="container">
 		<div class="kicker">Features</div>
 		<h1>Everything it should have.<br>Nothing it shouldn't.</h1>
-		<p class="lede">Core capabilities are built-in defaults; Work Studio and project tracking are Zeta's signature. Extensions cover the rest — build it yourself, or install something ready-made.</p>
+		<p class="lede">Core capabilities are built-in defaults. The terminal is the workspace: Zeta Terminal hosts panes and TSP, zetacode does the agent work, and zetaide handles editing. Extensions cover the rest — build it yourself, or install something ready-made.</p>
 		</div>
 	</section>
 
-	<section class="block" id="workbench">
+		<section class="block" id="terminal-product">
 		<div class="container">
 			<div class="section-head">
 				<div class="num">01</div>
 				<div>
-					<h2>Work Studio</h2>
-					<div class="sub">The workbench: one page served by <code>zetacode serve</code>, sharing the CLI's runtime, settings and host contract.</div>
+					<h2>Zeta Terminal</h2>
+					<div class="sub">A first-party terminal forked from Wave Terminal: panes, real PTYs, an embedded Chromium, and the TSP presentation host. Cloud AI and telemetry are off by default.</div>
 				</div>
 			</div>
 			<div class="grid-table">
-				<div class="grid-item"><div class="idx">01</div><h3>Session history</h3><p>Every session is kept and browsable; branch and resume from the workbench instead of scrolling a terminal buffer.</p></div>
-				<div class="grid-item"><div class="idx">02</div><h3>PTY terminal panel</h3><p>Real pseudo-terminals beside the conversation: run zetacode, zetaide, tests, git, or a plain shell without leaving the page.</p></div>
-				<div class="grid-item"><div class="idx">03</div><h3>Diffs, artifacts, media</h3><p>Changes render as diffs; generated files, images, and artifacts stay attached to the session that produced them.</p></div>
-				<div class="grid-item"><div class="idx">04</div><h3>Stats &amp; usage</h3><p>A local stats dashboard and usage view — sessions, tokens, and cost, with no telemetry account.</p></div>
-				<div class="grid-item"><div class="idx">05</div><h3>Plugin registry</h3><p>First-party plugins in-tree, community plugins listed in the registry; behaviour plugins work the same in every client.</p></div>
-				<div class="grid-item"><div class="idx">06</div><h3>Agent hub</h3><p>Running and finished subagents with their own sessions in one hub — follow one live, or read its result later.</p></div>
+				<div class="grid-item"><div class="idx">01</div><h3>Panes and real PTYs</h3><p>Horizontal and vertical splits; every pane is a real pseudo-terminal. The agent, tests, git, and a plain shell share one window.</p></div>
+				<div class="grid-item"><div class="idx">02</div><h3>Embedded Chromium</h3><p>The browser is a Terminal block, not an external browser tab. The agent's browser tool defaults to this Chromium instead of starting another process.</p></div>
+				<div class="grid-item"><div class="idx">03</div><h3>TSP presentation host</h3><p>The agent describes a typed surface tree; Terminal draws it natively. In an ordinary terminal the same program falls back to plain text.</p></div>
+				<div class="grid-item"><div class="idx">04</div><h3>Tabs and blocks</h3><p>Terminals, web pages, files, and agent sessions are composable blocks; one window carries the whole task.</p></div>
+				<div class="grid-item"><div class="idx">05</div><h3>Shell per platform</h3><p>Nushell is recommended. Linux supports Bash/Zsh/Fish; Windows supports PowerShell 7+, WSL, and Git Bash. Windows PowerShell 5.1 and cmd.exe are unsupported.</p></div>
+				<div class="grid-item"><div class="idx">06</div><h3>Apache-2.0</h3><p>Wave's copyright and NOTICE are preserved; Zeta changes are recorded in <code>terminal/ZETA-FORK.md</code>. Linux and Windows builds ship on Releases.</p></div>
 			</div>
 		</div>
 	</section>
 
-	<section class="block" id="terminal">
+		<section class="block" id="terminal">
 		<div class="container">
 			<div class="section-head">
 				<div class="num">02</div>
 				<div>
-					<h2>The terminal surface</h2>
-					<div class="sub">Two entries that never left the shell — and that Work Studio hands coding and editing back to.</div>
+					<h2>Three roles in the terminal</h2>
+					<div class="sub">Agent, IDE, and Terminal launch independently and meet through the Host; no client swallows another.</div>
 				</div>
 			</div>
 			<div class="grid-table">
-				<div class="grid-item"><div class="idx">01</div><h3>zetacode, CLI &amp; TUI</h3><p>The agent itself: interactive TUI, print/JSON, RPC, and SDK modes; <code>zetacode serve</code> is what hosts Work Studio.</p></div>
-				<div class="grid-item"><div class="idx">02</div><h3>zetaide, terminal IDE</h3><p>TermIDE's editor, LSP, project views, and its own PTY terminals — a near-graphical engineering experience over SSH.</p></div>
-				<div class="grid-item"><div class="idx">03</div><h3>ACP client</h3><p>zetaide starts external agents over the Agent Client Protocol and renders their sessions in a panel; permission, filesystem, and terminal requests are handled by the IDE.</p></div>
-				<div class="grid-item"><div class="idx">04</div><h3>One inside the other</h3><p>Run <code>zetacode</code> inside a zetaide terminal pane; both read the same session Work Studio shows in the browser.</p></div>
+				<div class="grid-item"><div class="idx">01</div><h3>zetacode, CLI &amp; TUI</h3><p>The agent itself: interactive TUI, print/JSON, RPC, and SDK modes; <code>zetacode serve</code> starts the machine-wide Host.</p></div>
+				<div class="grid-item"><div class="idx">02</div><h3>zetaide, terminal IDE</h3><p>TermIDE's editor, LSP, git diff, and project views, with its own PTY; close to a graphical IDE over SSH.</p></div>
+				<div class="grid-item"><div class="idx">03</div><h3>Zeta Terminal</h3><p>The terminal product line: panes, PTY, embedded Chromium, and the TSP host. It does not depend on an IDE and runs standalone.</p></div>
+				<div class="grid-item"><div class="idx">04</div><h3>ACP and Host</h3><p>zetaide starts external agents through the Agent Client Protocol; Zeta Terminal and the CLI attach to the same Host, so sessions move between clients.</p></div>
 			</div>
 		</div>
 	</section>
@@ -63,7 +63,7 @@ import ZetaLayoutV2 from "../../../sites/zeta/ZetaLayoutV2.astro";
 				</div>
 			</div>
 			<div class="grid-table">
-				<div class="grid-item"><div class="idx">01</div><h3>Project tracking</h3><p>A long-term tracking system independent of memory: enable with <code class="keycap">/tracking</code> (off by default); the agent writes to <code class="keycap">.zeta/tracking/</code> at milestones and key decisions — kept across sessions, with compaction summaries persisted, browsable in Work Studio.</p></div>
+				<div class="grid-item"><div class="idx">01</div><h3>Project tracking</h3><p>A long-term tracking system independent of memory: enable with <code class="keycap">/tracking</code> (off by default); the agent writes to <code class="keycap">.zeta/tracking/</code> at milestones and key decisions — kept across sessions, with compaction summaries persisted and readable from the CLI/TUI.</p></div>
 				<div class="grid-item"><div class="idx">02</div><h3>Subagents</h3><p>Split tasks across parallel subagents, each with its own context and toolset; the main session collects results.</p></div>
 				<div class="grid-item"><div class="idx">03</div><h3>Plan mode</h3><p>Plan first, execute second: the agent produces a plan for review before touching the workspace.</p></div>
 				<div class="grid-item"><div class="idx">04</div><h3>LSP language services</h3><p>A built-in LSP client: go to definition, find references, diagnostics, completions — semantic awareness while editing.</p></div>
@@ -73,7 +73,7 @@ import ZetaLayoutV2 from "../../../sites/zeta/ZetaLayoutV2.astro";
 				<div class="grid-item"><div class="idx">08</div><h3>Time-travel rules</h3><p>Project rules on a timeline: conventions from old commits never leak onto new code.</p></div>
 				<div class="grid-item"><div class="idx">09</div><h3>Native Rust engine</h3><p>Text, regex, grep, and diff heavy lifting goes to Rust primitives — large files and repos don't drag.</p></div>
 				<div class="grid-item"><div class="idx">10</div><h3>Zh/En interface</h3><p><code class="keycap">/language zh</code> switches the CLI and command descriptions instantly; the choice persists.</p></div>
-				<div class="grid-item"><div class="idx">11</div><h3>Default workspace</h3><p>Work Studio and the backend anchor to a stable workspace (<code class="keycap">~/.zeta/workspace</code>) — usable before you pick a directory.</p></div>
+				<div class="grid-item"><div class="idx">11</div><h3>Default workspace</h3><p>The Host and backend anchor to a stable workspace (<code class="keycap">~/.zeta/workspace</code>) — usable before you pick a directory.</p></div>
 				<div class="grid-item"><div class="idx">12</div><h3>Clear config paths</h3><p>Project-level <code class="keycap">.zeta/</code> and user-level <code class="keycap">~/.zeta/</code> — config, memory, tracking, and logs each in their place.</p></div>
 			</div>
 		</div>
@@ -117,22 +117,22 @@ import ZetaLayoutV2 from "../../../sites/zeta/ZetaLayoutV2.astro";
 		</div>
 	</section>
 
-	<section class="block" id="webui">
+		<section class="block" id="tsp-host">
 		<div class="container">
 			<div class="section-head">
 				<div class="num">06</div>
 				<div>
-					<h2>Work Studio &amp; the desktop editions</h2>
-					<div class="sub">One persistent session, three entries: terminal, browser, desktop app.</div>
+					<h2>TSP and the Host</h2>
+					<div class="sub">TSP is the presentation layer; the Host is the session and tool backend. Neither is a web workbench.</div>
 				</div>
 			</div>
 			<div class="grid-table">
-				<div class="grid-item"><div class="idx">01</div><h3>One session, everywhere</h3><p>Desktop, browser, and CLI read and write the same persistent session — tasks started in the terminal continue in Work Studio.</p></div>
-				<div class="grid-item"><div class="idx">02</div><h3>Tracking panels</h3><p>Project tracking docs are browsable in the UI: milestones, decisions, and progress at a glance.</p></div>
-				<div class="grid-item"><div class="idx">03</div><h3>Trace view</h3><p>Step through thinking and tool calls with timing and token counts; raw records expand for inspection.</p></div>
-				<div class="grid-item"><div class="idx">04</div><h3>Media view</h3><p>Images and generated files open in the session's media view; messages still list the files they touched.</p></div>
-				<div class="grid-item"><div class="idx">05</div><h3>Two editions, one runtime</h3><p>Electron with a bundled Chromium, or a browser edition that starts <code>serve</code> and opens your default browser. Both stage the same kernel, native addons, and renderer; neither needs Bun or Node installed.</p></div>
-				<div class="grid-item"><div class="idx">06</div><h3>Safe remote access</h3><p><code class="keycap">zetacode serve</code> binds loopback only; remote access requires <code class="keycap">remote.token</code>, with CSRF and clickjacking protections.</p></div>
+				<div class="grid-item"><div class="idx">01</div><h3>One Host, every client</h3><p><code>zetacode serve</code> provides the machine-wide session and tool runtime; the CLI, TUI, ACP clients, and Zeta Terminal attach to the same session.</p></div>
+				<div class="grid-item"><div class="idx">02</div><h3>Native TSP rendering</h3><p>The agent describes a typed surface tree and Zeta Terminal draws it; the same program falls back to plain text elsewhere.</p></div>
+				<div class="grid-item"><div class="idx">03</div><h3>TUI is still the default</h3><p>TSP covers the transcript, pickers, settings, Git, and dialogs but is still being polished; Zeta Terminal launches the TUI and native pages are opt-in.</p></div>
+				<div class="grid-item"><div class="idx">04</div><h3>Remote access is bounded</h3><p>The Host binds loopback by default; remote access requires <code class="keycap">remote.token</code> and is protected by CSRF and clickjacking defenses.</p></div>
+				<div class="grid-item"><div class="idx">05</div><h3>No default web renderer</h3><p>The default path has no web workbench and no second web renderer; the browser appears only as a block inside Terminal.</p></div>
+				<div class="grid-item"><div class="idx">06</div><h3>An embeddable SDK</h3><p>The TSP SDK ships Rust, Python, Go, and TypeScript bindings; Zeta Terminal is the first host.</p></div>
 			</div>
 		</div>
 	</section>
@@ -165,7 +165,7 @@ import ZetaLayoutV2 from "../../../sites/zeta/ZetaLayoutV2.astro";
 				</div>
 			</div>
 			<div class="grid-table">
-				<div class="grid-item"><div class="idx">01</div><h3>WeChat bot</h3><p>Hook zetacode into WeChat: a conversation is a question, results land back in the chat, and session state stays continuous with CLI / desktop / Work Studio.</p></div>
+				<div class="grid-item"><div class="idx">01</div><h3>WeChat bot</h3><p>Hook zetacode into WeChat: a conversation is a question, results land back in the chat, and the Host owns the session state.</p></div>
 				<div class="grid-item"><div class="idx">02</div><h3>Feishu bot</h3><p>Feishu integration: group and direct chats can summon the agent, with cards and rich text reporting progress live.</p></div>
 				<div class="grid-item"><div class="idx">03</div><h3>Telegram bot</h3><p>First-class Telegram support: private chats, groups, and inline mode — coding tasks from anywhere.</p></div>
 				<div class="grid-item"><div class="idx">04</div><h3>One bot interface</h3><p>A single adapter layer covers every platform: messages, commands, and result streams share one protocol — a new platform is one adapter away.</p></div>
@@ -224,15 +224,16 @@ import ZetaLayoutV2 from "../../../sites/zeta/ZetaLayoutV2.astro";
 				<div class="num">10</div>
 				<div>
 					<h2>Install each tool standalone</h2>
-					<div class="sub">The CLI and the terminal IDE are one npm command each; a desktop edition needs neither.</div>
+					<div class="sub">The agent and terminal IDE each get one npm command; Zeta Terminal installs from Releases.</div>
 				</div>
 			</div>
 			<div class="install-grid">
-				<div class="install-row"><div class="t">Coding agent zetacode<small>@linxiraos/zeta · CLI, TUI and the Work Studio host</small></div><code class="c">npm install -g @linxiraos/zeta</code><button class="copy-btn" type="button" data-copy="npm install -g @linxiraos/zeta" data-done="Copied">Copy</button></div>
+				<div class="install-row"><div class="t">Coding agent zetacode<small>@linxiraos/zeta · CLI, TUI and Host</small></div><code class="c">npm install -g @linxiraos/zeta</code><button class="copy-btn" type="button" data-copy="npm install -g @linxiraos/zeta" data-done="Copied">Copy</button></div>
 				<div class="install-row"><div class="t">Terminal IDE zetaide<small>@linxiraos/ide · TermIDE, ACP client</small></div><code class="c">npm install -g @linxiraos/ide</code><button class="copy-btn" type="button" data-copy="npm install -g @linxiraos/ide" data-done="Copied">Copy</button></div>
+				<div class="install-row"><div class="t">Zeta Terminal<small>terminal/ · Apache-2.0 · Linux / Windows</small></div><code class="c">GitHub Releases</code><a class="copy-btn" href="https://github.com/Linxira-OS/linxira-zeta/releases" target="_blank" rel="noopener">Download</a></div>
 			</div>
-			<p class="install-note">On Bun, swap <code>npm i -g</code> for <code>bun add -g</code>. Then <code>zetacode serve</code> opens Work Studio in your browser.</p>
-			<p class="install-note">One-shot installers: <code>curl -fsSL https://linxira-os.github.io/install.sh | sh</code> (Linux) / <code>irm https://linxira-os.github.io/install.ps1 | iex</code> (Windows). Update the CLI with <code>zetacode update</code>. Work Studio desktop editions — Electron and browser — ship on <a href="https://github.com/Linxira-OS/linxira-zeta/releases/latest" target="_blank" rel="noopener">GitHub Releases</a>.</p>
+			<p class="install-note">On Bun, swap <code>npm i -g</code> for <code>bun add -g</code>. <code>zetacode serve</code> starts the Host that Zeta Terminal and other clients attach to.</p>
+			<p class="install-note">One-shot installers: <code>curl -fsSL https://linxira-os.github.io/install.sh | sh</code> (Linux) / <code>irm https://linxira-os.github.io/install.ps1 | iex</code> (Windows). Update the CLI with <code>zetacode update</code>. Linux and Windows builds of Zeta Terminal are on <a href="https://github.com/Linxira-OS/linxira-zeta/releases" target="_blank" rel="noopener">GitHub Releases</a>.</p>
 		</div>
 	</section>
 
@@ -242,14 +243,14 @@ import ZetaLayoutV2 from "../../../sites/zeta/ZetaLayoutV2.astro";
 				<div class="num">11</div>
 				<div>
 					<h2>Command reference</h2>
-					<div class="sub">Every entry launches standalone with its own --help; Work Studio is the page the CLI serves.</div>
+					<div class="sub">Every entry launches standalone with its own --help; the Host starts explicitly with <code>zetacode serve</code>.</div>
 				</div>
 			</div>
 			<div class="cmd-groups">
 				<div class="cmd-group">
 					<h3><span class="dot"></span>Coding agent (zetacode)</h3>
 					<div class="cmd-row"><code>zetacode</code><span>Interactive TUI (opens in the current directory)</span></div>
-					<div class="cmd-row"><code>zetacode serve</code><span>Serve Work Studio on loopback</span></div>
+					<div class="cmd-row"><code>zetacode serve</code><span>Start the machine-wide Host (loopback by default)</span></div>
 					<div class="cmd-row"><code>zetacode -p "query"</code><span>Print mode — output and exit</span></div>
 					<div class="cmd-row"><code>zetacode --mode json</code><span>Event-stream output for scripts</span></div>
 					<div class="cmd-row"><code>zetacode --continue</code><span>Resume the most recent session</span></div>
@@ -263,12 +264,6 @@ import ZetaLayoutV2 from "../../../sites/zeta/ZetaLayoutV2.astro";
 					<h3><span class="dot"></span>Terminal IDE (zetaide)</h3>
 					<div class="cmd-row"><code>zetaide</code><span>Terminal IDE with its own PTY terminals and editor</span></div>
 					<div class="cmd-row"><code>zetaide --help</code><span>Flags and key bindings</span></div>
-				</div>
-				<div class="cmd-group">
-					<h3><span class="dot"></span>Work Studio</h3>
-					<div class="cmd-row"><code>zetacode serve</code><span>Browser edition: opens Work Studio on loopback</span></div>
-					<div class="cmd-row"><code>Zeta</code><span>Desktop app (not a CLI command): starts the service and hosts Work Studio</span></div>
-					<div class="cmd-row"><code>… --help</code><span>Every command ships its own help</span></div>
 				</div>
 			</div>
 		</div>

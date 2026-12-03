@@ -49,8 +49,7 @@ const base = `/${lang}`;
  *   这样中英文切换不会丢页面，修正原导航「跳回首页」的跳转问题。
  */
 const otherLang = zh ? "en" : "zh";
-// `zeta/v1` is the archived site and keeps its own language switch.
-const langPathMatch = Astro.url.pathname.match(/^\/{0,}((?:zeta(?:\/v1)?|bio-sdk)\/)?(?:zh|en)(\/|$)/);
+const langPathMatch = Astro.url.pathname.match(/^\/{0,}((?:zeta|bio-sdk)\/)?(?:zh|en)(\/|$)/);
 const langHref = langPathMatch
   ? `/${langPathMatch[1] ?? ""}${otherLang}${langPathMatch[2]}` + Astro.url.pathname.slice(langPathMatch[0].length)
   : Astro.url.pathname;
@@ -58,7 +57,7 @@ const langHref = langPathMatch
 /* ---------- 文案（中英） ---------- */
 const copy = {
 	docs: zh ? "文档" : "Docs",
-	wiki: zh ? "手册" : "Wiki",
+	wiki: "WIKI",
 	ecosystem: zh ? "软件生态" : "Ecosystem",
 	products: zh ? "产品" : "Products",
 	brand: zh ? "品牌资产" : "Brand",
@@ -92,8 +91,8 @@ const products = [
 		logo: "/assets/zeta-logo.svg",
 		name: zh ? "Zeta — ADE，面向 Agent 的开发环境" : "Zeta — Agentic Development Environment",
 		desc: zh
-			? "一个工作台，三个入口：Work Studio（浏览器与桌面版）、Agent CLI/TUI zetacode、终端 IDE zetaide。Linux 主力，Windows 支持。"
-			: "One workbench, three entries: Work Studio (browser and desktop), the zetacode agent CLI/TUI, and the zetaide terminal IDE. Linux-first, Windows supported.",
+			? "终端优先的 ADE：Agent CLI/TUI 与 Host zetacode、终端 IDE zetaide、Zeta Terminal。Linux 主力，Windows 支持。"
+			: "A terminal-first ADE: zetacode (agent CLI/TUI and Host), zetaide (terminal IDE), and Zeta Terminal. Linux-first; Windows supported.",
 		href: zh ? "/zeta/zh/" : "/zeta/en/",
 	},
 	{

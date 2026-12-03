@@ -11,8 +11,8 @@ REPO="Linxira-OS/linxira-zeta"
 API="https://api.github.com/repos/${REPO}/releases/latest"
 
 # 命令名是 `zetacode`，不是 `zeta` —— `zeta` 是产品名，不是 CLI 的 bin。
-# 只安装 CLI：`zetacode serve` 负责托管 Work Studio。zetawork 已暂停（2026-11-05），
-# 不再作为产品面发布，也不要在脚本里给旧工作台留入口。
+# 只安装 CLI：`zetacode serve` 启动机器级 Host，供 Zeta Terminal 与其他客户端
+# 附着。这里不安装 Terminal；它的 Linux / Windows 构建从 GitHub Releases 发布。
 BIN="zetacode"
 
 VERSION=""

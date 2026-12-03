@@ -1,0 +1,185 @@
+---
+import { bioSdk } from "../../../data/bio-sdk";
+const { zh } = Astro.props;
+const bioconda = bioSdk.bioconda;
+const pypi = bioSdk.pypi;
+const recipe = "https://github.com/bioconda/bioconda-recipes/tree/master/recipes/linxira-bio";
+const pr = "https://github.com/bioconda/bioconda-recipes/pull/71073";
+const condaCode = `conda install -c conda-forge -c bioconda linxira-bio
+# alternative
+mamba install -c conda-forge -c bioconda linxira-bio
+
+linxira-bio --version
+linxira-bio capabilities --json`;
+const cliCode = `# sequence statistics
+linxira-bio sequence stats reads.fa --json
+
+# FASTQ quality control
+linxira-bio fastq qc reads.fastq --json
+
+# capability-scoped help
+linxira-bio sequence stats --help
+
+# capability catalog
+linxira-bio capabilities --json`;
+const mcpCode = `{
+  "mcpServers": {
+    "linxira-bio": {
+      "command": "/absolute/path/to/linxira-bio-mcp"
+    }
+  }
+}`;
+const pyCode = `python -m pip install linxira-bio-sdk
+
+from linxira_bio import LinxiraClient
+
+client = LinxiraClient()
+result = client.execute(
+    "sequence.stats.v1",
+    {"fasta": "reads.fa"},
+)
+print(result.status, result.result)`;
+---
+
+    <!-- ===== USAGE ===== -->
+    <div class="page" id="page-usage">
+      <div class="hero animate-in" style="padding:2rem;margin-bottom:1.5rem">
+        <h2>{zh ? "安装与用法" : "Install & Usage"}</h2>
+        <p class="hero-subtitle">
+          {zh
+            ? "Bioconda 提供 linux-64 的 linxira-bio CLI、worker、MCP server 与 workflow catalog；PyPI 提供 Python SDK 客户端。原生桌面 UI 仍从 GitHub Releases 分发。"
+            : "Bioconda ships the linux-64 linxira-bio CLI, worker, MCP server, and workflow catalog; PyPI ships the Python SDK client. The native desktop UI stays on GitHub Releases."}
+        </p>
+      </div>
+
+      <div class="stat-row">
+        <a class="stat-card animate-in" href={bioconda?.url ?? recipe} target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
+          <div class="stat-value">Bioconda</div>
+          <div class="stat-label">{zh ? "linux-64 发行" : "linux-64 distribution"}</div>
+          <div class="stat-unit">linxira-bio {bioconda?.version ?? "—"}</div>
+        </a>
+        <a class="stat-card animate-in" href={pypi?.url ?? "https://pypi.org/project/linxira-bio-sdk/"} target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
+          <div class="stat-value">PyPI</div>
+          <div class="stat-label">{zh ? "Python SDK" : "Python SDK"}</div>
+          <div class="stat-unit">linxira-bio-sdk {pypi?.version ?? "—"}</div>
+        </a>
+        <a class="stat-card animate-in" href="https://github.com/Linxira-OS/linxira-bio-sdk/releases" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
+          <div class="stat-value">GitHub</div>
+          <div class="stat-label">{zh ? "桌面 UI 与完整包" : "Desktop UI and full bundle"}</div>
+          <div class="stat-unit">v{bioSdk.version}</div>
+        </a>
+        <div class="stat-card animate-in">
+          <div class="stat-value">{bioSdk.capabilities.total}</div>
+          <div class="stat-label">{zh ? "能力目录" : "Catalogued capabilities"}</div>
+          <div class="stat-unit">{bioSdk.capabilities.available} {zh ? "可用" : "available"}</div>
+        </div>
+      </div>
+
+      <h2 class="section-title">{zh ? "Bioconda 安装" : "Install from Bioconda"}</h2>
+      <div class="card animate-in">
+        <div class="card-title">{zh ? "推荐：conda / mamba" : "Recommended: conda / mamba"}</div>
+        <div class="card-desc">
+          {zh
+            ? "Bioconda 包只构建 linux-64。把 conda-forge 放在 bioconda 前面，避免依赖解析到旧构建。"
+            : "The Bioconda package is linux-64 only. Keep conda-forge ahead of bioconda so dependencies resolve to current builds."}
+        </div>
+        <div class="code-block" style="margin-top:1rem">
+          <div class="code-header">
+            <div class="dot"><span></span><span></span><span></span></div>
+            <span>conda / mamba</span>
+          </div>
+          <pre><code set:html={condaCode}></code></pre>
+        </div>
+        <p class="card-desc" style="margin-top:0.8rem">
+          {zh ? "包页面：" : "Package page："}
+          <a href={bioconda?.url ?? recipe} target="_blank" rel="noopener">{bioconda?.url ?? recipe}</a>
+          {" · "}
+          <a href={recipe} target="_blank" rel="noopener">{zh ? "Bioconda recipe" : "Bioconda recipe"}</a>
+          {" · "}
+          <a href={pr} target="_blank" rel="noopener">{zh ? "收录 PR #71073" : "merge PR #71073"}</a>
+        </p>
+      </div>
+
+      <h2 class="section-title">{zh ? "CLI 用法" : "CLI Usage"}</h2>
+      <div class="code-block animate-in">
+        <div class="code-header">
+          <div class="dot"><span></span><span></span><span></span></div>
+          <span>linxira-bio</span>
+        </div>
+        <pre><code set:html={cliCode}></code></pre>
+      </div>
+      <p class="card-desc" style="margin-bottom:1.5rem">
+        {zh
+          ? "所有分析输出使用同一份 result envelope：job_id、capability、status、result、provenance、warnings。"
+          : "Every analysis returns the same result envelope: job_id, capability, status, result, provenance, warnings."}
+      </p>
+
+      <h2 class="section-title">{zh ? "MCP server" : "MCP server"}</h2>
+      <div class="card animate-in">
+        <div class="card-desc">
+          {zh
+            ? "linxira-bio-mcp 是本地 stdio JSON-RPC 服务，不托管在云端。把客户端指向 conda 环境里的二进制。"
+            : "linxira-bio-mcp is a local stdio JSON-RPC server, not a hosted service. Point the client at the binary in your conda environment."}
+        </div>
+        <div class="code-block" style="margin-top:1rem">
+          <div class="code-header">
+            <div class="dot"><span></span><span></span><span></span></div>
+            <span>MCP client config</span>
+          </div>
+          <pre><code set:html={mcpCode}></code></pre>
+        </div>
+        <p class="card-desc" style="margin-top:0.8rem">
+          {zh
+            ? "工具名就是 capability id 把点换成下划线：sequence.stats.v1 → sequence_stats_v1。"
+            : "Tool names are capability ids with dots replaced by underscores: sequence.stats.v1 → sequence_stats_v1."}
+        </p>
+      </div>
+
+      <h2 class="section-title">{zh ? "Python SDK" : "Python SDK"}</h2>
+      <div class="card animate-in">
+        <div class="card-title">linxira-bio-sdk {pypi?.version ?? ""}</div>
+        <div class="card-desc">
+          {zh
+            ? "PyPI 上的是纯 Python 客户端，通过本地 linxira-bio-worker 执行；不是第二套引擎。要求 Python 3.9+。"
+            : "The PyPI package is a pure-Python client that executes through the local linxira-bio-worker; it is not a second engine. Python 3.9+ is required."}
+        </div>
+        <div class="code-block" style="margin-top:1rem">
+          <div class="code-header">
+            <div class="dot"><span></span><span></span><span></span></div>
+            <span>Python</span>
+          </div>
+          <pre><code set:html={pyCode}></code></pre>
+        </div>
+        <p class="card-desc" style="margin-top:0.8rem">
+          {zh
+            ? "SDK 是 subprocess 客户端，不包含原生引擎；需要 linxira-bio-worker（Bioconda 包已包含）。"
+            : "The SDK is a subprocess client without the native engine; it requires linxira-bio-worker (included in the Bioconda package)."}
+        </p>
+        <p class="card-desc" style="margin-top:0.8rem">
+          <a href={pypi?.url ?? "https://pypi.org/project/linxira-bio-sdk/"} target="_blank" rel="noopener">PyPI</a>
+          {" · "}
+          <a href="https://github.com/Linxira-OS/linxira-bio-sdk#surface-quick-starts" target="_blank" rel="noopener">{zh ? "上游 README" : "upstream README"}</a>
+          {" · "}
+          <a href="https://github.com/Linxira-OS/linxira-bio-sdk/tree/main/docs" target="_blank" rel="noopener">{zh ? "上游文档" : "upstream docs"}</a>
+        </p>
+      </div>
+
+      <h2 class="section-title">{zh ? "分发边界" : "Distribution boundaries"}</h2>
+      <div class="steps">
+        <div class="step animate-in">
+          <div class="step-num">C</div>
+          <div class="step-title">Bioconda</div>
+          <div class="step-desc">{zh ? "linux-64 CLI、worker、MCP、workflow catalog；不含原生 UI。" : "linux-64 CLI, worker, MCP, and workflow catalog; no native UI."}</div>
+        </div>
+        <div class="step animate-in">
+          <div class="step-num">P</div>
+          <div class="step-title">PyPI</div>
+          <div class="step-desc">{zh ? "Python SDK 客户端；运行分析仍需本地 worker。" : "Python SDK client; a local worker is still required to run analyses."}</div>
+        </div>
+        <div class="step animate-in">
+          <div class="step-num">G</div>
+          <div class="step-title">GitHub Releases</div>
+          <div class="step-desc">{zh ? "Windows / Debian / Arch 完整包与原生桌面 UI。" : "Windows / Debian / Arch full bundles and the native desktop UI."}</div>
+        </div>
+      </div>
+    </div>

@@ -36,7 +36,7 @@ const capabilities = [
 let currentLang = window.BIOSDK_LANG || 'zh';
 
 // ===== Page Navigation =====
-const PAGE_IDS = ['home', 'demo', 'workbench', 'ai', 'structure', 'environment', 'docs', 'licenses'];
+const PAGE_IDS = ['home', 'demo', 'workbench', 'ai', 'structure', 'environment', 'usage', 'docs', 'licenses'];
 
 function switchPage(page, opts) {
   const push = !opts || opts.push !== false;

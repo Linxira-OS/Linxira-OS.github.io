@@ -4,51 +4,51 @@ import ZetaLayoutV2 from "../../../sites/zeta/ZetaLayoutV2.astro";
 <ZetaLayoutV2
 	lang="zh"
 	title="特性 — Zeta"
-	description="Zeta 特性:Work Studio 工作台(会话历史、PTY 终端、diff、产物、统计、插件、Agent Hub)、zetacode 的子代理、计划模式、LSP、DAP、事后记忆、hashline 编辑、时间旅行规则,以及 zetaide 的终端与 ACP 客户端。"
+	description="Zeta 特性：Zeta Terminal 的分屏、真实 PTY 与内嵌 Chromium，TSP 呈现宿主，zetacode 的子代理、计划模式、LSP/DAP、事后记忆与时间旅行规则，以及 zetaide 的终端编辑与 ACP 客户端。"
 	active="features"
 >
 	<section class="page-hero">
 		<div class="container">
 		<div class="kicker">特性</div>
 		<h1>该有的都有,<br>不该有的不塞。</h1>
-		<p class="lede">核心能力开箱即用;Work Studio 与项目追踪是 Zeta 的招牌。扩展覆盖其余——能自己搭的就自己搭,不想搭的就装现成的。</p>
+		<p class="lede">核心能力开箱即用。终端是工作台：Zeta Terminal 承载 panes 与 TSP，zetacode 负责 Agent，zetaide 负责编辑。扩展覆盖其余——能自己搭的就自己搭，不想搭的就装现成的。</p>
 		</div>
 	</section>
 
-	<section class="block" id="workbench">
+		<section class="block" id="terminal-product">
 		<div class="container">
 			<div class="section-head">
 				<div class="num">01</div>
 				<div>
-					<h2>Work Studio</h2>
-					<div class="sub">工作台:由 <code>zetacode serve</code> 提供的一个页面,与 CLI 共享同一套运行时、设置与 host 契约。</div>
+					<h2>Zeta Terminal</h2>
+					<div class="sub">从 Wave Terminal 分叉的一等终端：panes、真实 PTY、内嵌 Chromium 与 TSP 呈现宿主。云 AI 与遥测默认关闭。</div>
 				</div>
 			</div>
 			<div class="grid-table">
-				<div class="grid-item"><div class="idx">01</div><h3>会话历史</h3><p>每个会话都保留、可浏览;在工作台里直接分支与继续,不用翻终端缓冲。</p></div>
-				<div class="grid-item"><div class="idx">02</div><h3>PTY 终端面板</h3><p>真伪终端,就在对话旁边:跑 zetacode、zetaide、测试、git 或普通 shell,不用离开页面。</p></div>
-				<div class="grid-item"><div class="idx">03</div><h3>diff、产物与媒体</h3><p>改动以 diff 呈现;生成的文件、图片与产物留在产生它的会话里。</p></div>
-				<div class="grid-item"><div class="idx">04</div><h3>统计与用量</h3><p>本地统计面板与用量视图——会话、token 与花费,不需要遥测账号。</p></div>
-				<div class="grid-item"><div class="idx">05</div><h3>插件注册表</h3><p>第一方插件随源码发布,社区插件列入注册表;行为型插件在每个客户端里表现一致。</p></div>
-				<div class="grid-item"><div class="idx">06</div><h3>Agent Hub</h3><p>运行中与已结束的子代理连各自的会话集中在一个 Hub——可以实时跟进,也可以事后回看。</p></div>
+				<div class="grid-item"><div class="idx">01</div><h3>Panes 与真实 PTY</h3><p>水平/垂直分屏，每个窗格都是真实伪终端。Agent、测试、git 与普通 shell 在同一个窗口里。</p></div>
+				<div class="grid-item"><div class="idx">02</div><h3>内嵌 Chromium</h3><p>浏览器是 Terminal 的 block，不是系统浏览器的外挂；Agent 的浏览器工具默认走这里，而不是再起一个进程。</p></div>
+				<div class="grid-item"><div class="idx">03</div><h3>TSP 呈现宿主</h3><p>Agent 描述类型化 surface tree，Terminal 原生绘制；普通终端中自动退回纯文本。</p></div>
+				<div class="grid-item"><div class="idx">04</div><h3>Tabs 与 blocks</h3><p>终端、网页、文件与 Agent 会话是可组合的 block；一个窗口承载整个任务。</p></div>
+				<div class="grid-item"><div class="idx">05</div><h3>按平台选 Shell</h3><p>Nushell 推荐默认；Linux 支持 Bash/Zsh/Fish，Windows 支持 PowerShell 7+、WSL、Git Bash。不支持 PowerShell 5.1 与 cmd.exe。</p></div>
+				<div class="grid-item"><div class="idx">06</div><h3>Apache-2.0</h3><p>Wave 的版权与 NOTICE 保留，Zeta 改动记录在 <code>terminal/ZETA-FORK.md</code>；Linux 与 Windows 构建从 Releases 发布。</p></div>
 			</div>
 		</div>
 	</section>
 
-	<section class="block" id="terminal">
+		<section class="block" id="terminal">
 		<div class="container">
 			<div class="section-head">
 				<div class="num">02</div>
 				<div>
-					<h2>终端这一面</h2>
-					<div class="sub">两个从未离开 shell 的入口——Work Studio 的编码与编辑最终也交回给它们。</div>
+					<h2>终端里的三个角色</h2>
+					<div class="sub">Agent、IDE 与 Terminal 各自独立启动，通过 Host 会合；不是一个客户端吞掉另一个。</div>
 				</div>
 			</div>
 			<div class="grid-table">
-				<div class="grid-item"><div class="idx">01</div><h3>zetacode,CLI 与 TUI</h3><p>代理本体:交互式 TUI、Print/JSON、RPC 与 SDK 模式;<code>zetacode serve</code> 负责托管 Work Studio。</p></div>
-				<div class="grid-item"><div class="idx">02</div><h3>zetaide,终端 IDE</h3><p>TermIDE 的编辑器、LSP、工程视图,还有自己的 PTY 终端——SSH 上也能得到接近图形 IDE 的体验。</p></div>
-				<div class="grid-item"><div class="idx">03</div><h3>ACP 客户端</h3><p>zetaide 通过 Agent Client Protocol 启动外部 Agent,并把其会话渲染在面板里;权限、文件系统与终端请求都由 IDE 处理。</p></div>
-				<div class="grid-item"><div class="idx">04</div><h3>一个跑在另一个里面</h3><p>在 zetaide 的终端窗格里跑 <code>zetacode</code>;两者读的都是 Work Studio 在浏览器里展示的同一份会话。</p></div>
+				<div class="grid-item"><div class="idx">01</div><h3>zetacode，CLI 与 TUI</h3><p>代理本体：交互式 TUI、Print/JSON、RPC 与 SDK 模式；<code>zetacode serve</code> 启动机器级 Host。</p></div>
+				<div class="grid-item"><div class="idx">02</div><h3>zetaide，终端 IDE</h3><p>TermIDE 的编辑器、LSP、git diff 与工程视图，自带 PTY；SSH 上也能得到接近图形 IDE 的体验。</p></div>
+				<div class="grid-item"><div class="idx">03</div><h3>Zeta Terminal</h3><p>终端产品线：panes、PTY、内嵌 Chromium 与 TSP 宿主。它不依附于某个 IDE，可以独立运行。</p></div>
+				<div class="grid-item"><div class="idx">04</div><h3>ACP 与 Host</h3><p>zetaide 通过 Agent Client Protocol 启动外部 Agent；同时 Zeta Terminal 与 CLI 附着同一个 Host，会话在客户端之间流动。</p></div>
 			</div>
 		</div>
 	</section>
@@ -63,7 +63,7 @@ import ZetaLayoutV2 from "../../../sites/zeta/ZetaLayoutV2.astro";
 				</div>
 			</div>
 			<div class="grid-table">
-				<div class="grid-item"><div class="idx">01</div><h3><span class="k">T</span>项目追踪 Tracking</h3><p>独立于记忆的长期追踪系统:<code class="keycap">/tracking</code> 开启(默认关闭),AI 在里程碑与关键决策时写入 <code class="keycap">.zeta/tracking/</code>,跨会话保留、compaction 摘要持久化,可在 Work Studio 中浏览。</p></div>
+				<div class="grid-item"><div class="idx">01</div><h3><span class="k">T</span>项目追踪 Tracking</h3><p>独立于记忆的长期追踪系统:<code class="keycap">/tracking</code> 开启(默认关闭),AI 在里程碑与关键决策时写入 <code class="keycap">.zeta/tracking/</code>,跨会话保留、compaction 摘要持久化,可通过 CLI/TUI 读取。</p></div>
 				<div class="grid-item"><div class="idx">02</div><h3><span class="k">S</span>子代理</h3><p>把任务拆给并行的子代理,各自携带独立上下文与工具集,主会话汇总结果。</p></div>
 				<div class="grid-item"><div class="idx">03</div><h3><span class="k">P</span>计划模式</h3><p>先规划、再执行:代理先产出计划供你审阅,批准后才触碰工作区。</p></div>
 				<div class="grid-item"><div class="idx">04</div><h3><span class="k">L</span>LSP 语言服务</h3><p>内置 LSP 客户端:跳转定义、查找引用、诊断与补全,编辑时同步感知代码语义。</p></div>
@@ -73,7 +73,7 @@ import ZetaLayoutV2 from "../../../sites/zeta/ZetaLayoutV2.astro";
 				<div class="grid-item"><div class="idx">08</div><h3><span class="k">T</span>时间旅行规则</h3><p>按时间线生效的项目规则:旧提交的约定不会错误地套用在新代码上。</p></div>
 				<div class="grid-item"><div class="idx">09</div><h3><span class="k">R</span>原生 Rust 引擎</h3><p>文本、正则、grep 与 diff 重活交给 Rust 原语——大文件、大仓库不拖后腿。</p></div>
 				<div class="grid-item"><div class="idx">10</div><h3><span class="k">Z</span>中英界面切换</h3><p><code class="keycap">/language zh</code> 一键切换 CLI 与命令描述语言,设置持久化。</p></div>
-				<div class="grid-item"><div class="idx">11</div><h3><span class="k">W</span>默认工作区</h3><p>Work Studio 与后端锚定到稳定的 <code class="keycap">~/.zeta/workspace</code>,开箱即用,无需先选目录。</p></div>
+				<div class="grid-item"><div class="idx">11</div><h3><span class="k">W</span>默认工作区</h3><p>Host 与后端锚定到稳定的 <code class="keycap">~/.zeta/workspace</code>,开箱即用,无需先选目录。</p></div>
 				<div class="grid-item"><div class="idx">12</div><h3><span class="k">C</span>清晰配置路径</h3><p>项目级 <code class="keycap">.zeta/</code> 与用户级 <code class="keycap">~/.zeta/</code> 分层存放,配置、记忆、追踪、日志各归其位。</p></div>
 			</div>
 		</div>
@@ -117,22 +117,22 @@ import ZetaLayoutV2 from "../../../sites/zeta/ZetaLayoutV2.astro";
 		</div>
 	</section>
 
-	<section class="block" id="webui">
+		<section class="block" id="tsp-host">
 		<div class="container">
 			<div class="section-head">
 				<div class="num">06</div>
 				<div>
-					<h2>Work Studio 与桌面版</h2>
-					<div class="sub">同一份持久会话,三个入口:终端、浏览器、桌面应用。</div>
+					<h2>TSP 与 Host</h2>
+					<div class="sub">TSP 是呈现层，Host 是会话与工具后端；两者都不是一个网页工作台。</div>
 				</div>
 			</div>
 			<div class="grid-table">
-				<div class="grid-item"><div class="idx">01</div><h3>一处会话,随处继续</h3><p>桌面版、浏览器与 CLI 读写同一份持久会话——终端里开始的任务,回到 Work Studio 接着跑。</p></div>
-				<div class="grid-item"><div class="idx">02</div><h3>追踪面板</h3><p>项目追踪文档在界面内可视化浏览:里程碑、决策与进展一目了然。</p></div>
-				<div class="grid-item"><div class="idx">03</div><h3>轨迹视图</h3><p>逐步查看思考与工具调用,附耗时与 token 计数,原始记录可展开检查。</p></div>
-				<div class="grid-item"><div class="idx">04</div><h3>媒体视图</h3><p>图片与生成的文件在会话的媒体视图里打开;消息仍会列出涉及的文件。</p></div>
-				<div class="grid-item"><div class="idx">05</div><h3>两个版本,一套运行时</h3><p>自带 Chromium 的 Electron 版,或者拉起 <code>serve</code> 并用默认浏览器打开的浏览器版。两者暂存同一套内核、原生插件与渲染层,都不需要机器上预装 Bun 或 Node。</p></div>
-				<div class="grid-item"><div class="idx">06</div><h3>安全远程访问</h3><p><code class="keycap">zetacode serve</code> 默认仅 loopback;远程访问须配置 <code class="keycap">remote.token</code>,附 CSRF 与点击劫持防护。</p></div>
+				<div class="grid-item"><div class="idx">01</div><h3>一个 Host，所有客户端</h3><p><code>zetacode serve</code> 提供机器级会话与工具运行时；CLI、TUI、ACP 客户端与 Zeta Terminal 附着同一份会话。</p></div>
+				<div class="grid-item"><div class="idx">02</div><h3>TSP 原生呈现</h3><p>Agent 描述类型化界面树，Zeta Terminal 绘制；同一程序在普通终端里退回纯文本。</p></div>
+				<div class="grid-item"><div class="idx">03</div><h3>TUI 仍是默认</h3><p>TSP 覆盖会话、选择器、设置、Git 与对话框，但仍在打磨；Zeta Terminal 默认启动 TUI，原生页面显式 opt-in。</p></div>
+				<div class="grid-item"><div class="idx">04</div><h3>远程访问有边界</h3><p>Host 默认只绑 loopback；远程访问需配置 <code class="keycap">remote.token</code>，并受 CSRF 与点击劫持防护。</p></div>
+				<div class="grid-item"><div class="idx">05</div><h3>没有默认 Web 渲染器</h3><p>默认路径里没有网页工作台，也没有第二套 Web 渲染器；浏览器只作为 Terminal 里的一个 block 出现。</p></div>
+				<div class="grid-item"><div class="idx">06</div><h3>可嵌入的 SDK</h3><p>TSP SDK 提供 Rust、Python、Go 与 TypeScript 绑定；Zeta Terminal 是第一个宿主。</p></div>
 			</div>
 		</div>
 	</section>
@@ -165,7 +165,7 @@ import ZetaLayoutV2 from "../../../sites/zeta/ZetaLayoutV2.astro";
 				</div>
 			</div>
 			<div class="grid-table">
-				<div class="grid-item"><div class="idx">01</div><h3><span class="k">W</span>微信机器人</h3><p>把 zetacode 挂进微信:对话即提问,任务结果直接回到聊天窗口,会话状态与 CLI / 桌面 / Work Studio 无缝衔接。</p></div>
+				<div class="grid-item"><div class="idx">01</div><h3><span class="k">W</span>微信机器人</h3><p>把 zetacode 挂进微信:对话即提问,任务结果直接回到聊天窗口,会话状态仍由 Host 管理。</p></div>
 				<div class="grid-item"><div class="idx">02</div><h3><span class="k">F</span>飞书机器人</h3><p>接入飞书:群聊与单聊都能唤起代理,卡片与富文本实时反馈任务进度。</p></div>
 				<div class="grid-item"><div class="idx">03</div><h3><span class="k">T</span>Telegram 机器人</h3><p>Telegram 内置 bot 支持:私聊、群组与内联模式,随时随地发起编码任务。</p></div>
 				<div class="grid-item"><div class="idx">04</div><h3><span class="k">U</span>统一 Bot 接口</h3><p>一套适配层覆盖所有平台:消息、命令与结果流走同一协议——新增平台只需一个适配器。</p></div>
@@ -224,15 +224,16 @@ import ZetaLayoutV2 from "../../../sites/zeta/ZetaLayoutV2.astro";
 				<div class="num">10</div>
 				<div>
 					<h2>单独安装每个工具</h2>
-					<div class="sub">CLI 与终端 IDE 各一条 npm 命令;桌面版两者都不需要。</div>
+					<div class="sub">Agent 与终端 IDE 各一条 npm 命令；Zeta Terminal 从 Releases 安装。</div>
 				</div>
 			</div>
 			<div class="install-grid">
-				<div class="install-row"><div class="t">编码 Agent zetacode<small>@linxiraos/zeta · CLI、TUI 与 Work Studio 宿主</small></div><code class="c">npm install -g @linxiraos/zeta</code><button class="copy-btn" type="button" data-copy="npm install -g @linxiraos/zeta" data-done="已复制">复制</button></div>
+				<div class="install-row"><div class="t">编码 Agent zetacode<small>@linxiraos/zeta · CLI、TUI 与 Host</small></div><code class="c">npm install -g @linxiraos/zeta</code><button class="copy-btn" type="button" data-copy="npm install -g @linxiraos/zeta" data-done="已复制">复制</button></div>
 				<div class="install-row"><div class="t">终端 IDE zetaide<small>@linxiraos/ide · TermIDE,ACP 客户端</small></div><code class="c">npm install -g @linxiraos/ide</code><button class="copy-btn" type="button" data-copy="npm install -g @linxiraos/ide" data-done="已复制">复制</button></div>
+				<div class="install-row"><div class="t">Zeta Terminal<small>terminal/ · Apache-2.0 · Linux / Windows</small></div><code class="c">GitHub Releases</code><a class="copy-btn" href="https://github.com/Linxira-OS/linxira-zeta/releases" target="_blank" rel="noopener">下载</a></div>
 			</div>
-			<p class="install-note">Bun 用户把 <code>npm i -g</code> 换成 <code>bun add -g</code> 即可;之后 <code>zetacode serve</code> 会在浏览器里打开 Work Studio。</p>
-			<p class="install-note">一键脚本:<code>curl -fsSL https://linxira-os.github.io/install.sh | sh</code>(Linux)/<code>irm https://linxira-os.github.io/install.ps1 | iex</code>(Windows)。升级用 <code>zetacode update</code>;Work Studio 桌面版(Electron 与浏览器版)见 <a href="https://github.com/Linxira-OS/linxira-zeta/releases/latest" target="_blank" rel="noopener">GitHub Releases</a>。</p>
+			<p class="install-note">Bun 用户把 <code>npm i -g</code> 换成 <code>bun add -g</code> 即可；<code>zetacode serve</code> 启动 Host，供 Zeta Terminal 与其他客户端附着。</p>
+			<p class="install-note">一键脚本:<code>curl -fsSL https://linxira-os.github.io/install.sh | sh</code>(Linux)/<code>irm https://linxira-os.github.io/install.ps1 | iex</code>(Windows)。升级用 <code>zetacode update</code>。Zeta Terminal 的 Linux / Windows 构建见 <a href="https://github.com/Linxira-OS/linxira-zeta/releases" target="_blank" rel="noopener">GitHub Releases</a>。</p>
 		</div>
 	</section>
 
@@ -242,14 +243,14 @@ import ZetaLayoutV2 from "../../../sites/zeta/ZetaLayoutV2.astro";
 				<div class="num">11</div>
 				<div>
 					<h2>指令总表</h2>
-					<div class="sub">每个入口都能独立启动、各有自己的 --help;Work Studio 是 CLI 提供的那个页面。</div>
+					<div class="sub">每个入口都能独立启动、各有自己的 --help；Host 通过 <code>zetacode serve</code> 显式启动。</div>
 				</div>
 			</div>
 			<div class="cmd-groups">
 				<div class="cmd-group">
 					<h3><span class="dot"></span>编码 Agent(zetacode)</h3>
 					<div class="cmd-row"><code>zetacode</code><span>交互式 TUI(当前目录打开)</span></div>
-					<div class="cmd-row"><code>zetacode serve</code><span>在 loopback 上提供 Work Studio</span></div>
+					<div class="cmd-row"><code>zetacode serve</code><span>启动机器级 Host（默认仅 loopback）</span></div>
 					<div class="cmd-row"><code>zetacode -p "query"</code><span>Print 模式,输出即用</span></div>
 					<div class="cmd-row"><code>zetacode --mode json</code><span>事件流输出,供脚本消费</span></div>
 					<div class="cmd-row"><code>zetacode --continue</code><span>回到上一个会话继续</span></div>
@@ -263,12 +264,6 @@ import ZetaLayoutV2 from "../../../sites/zeta/ZetaLayoutV2.astro";
 					<h3><span class="dot"></span>终端 IDE(zetaide)</h3>
 					<div class="cmd-row"><code>zetaide</code><span>终端 IDE,自带 PTY 终端与编辑器</span></div>
 					<div class="cmd-row"><code>zetaide --help</code><span>参数与快捷键</span></div>
-				</div>
-				<div class="cmd-group">
-					<h3><span class="dot"></span>Work Studio</h3>
-					<div class="cmd-row"><code>zetacode serve</code><span>浏览器版:在 loopback 上打开 Work Studio</span></div>
-					<div class="cmd-row"><code>Zeta</code><span>桌面应用(不是 CLI 命令):启动服务并承载 Work Studio</span></div>
-					<div class="cmd-row"><code>… --help</code><span>每个命令都有独立帮助</span></div>
 				</div>
 			</div>
 		</div>

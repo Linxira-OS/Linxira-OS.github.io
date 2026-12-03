@@ -7,6 +7,7 @@ import "../../styles/linxira-components.css";
 import { getAllPosts } from "../../data/allPosts";
 import { releases } from "../../data/releases";
 import { ecosystem } from "../../data/ecosystem";
+import { bioSdk } from "../../data/bio-sdk";
 import HeroFx from "../../components/HeroFx.astro";
 const pageDescription = `Linxira OS — 面向科学计算的 Arch Linux 发行版：KDE Plasma 桌面、${ecosystem.catalogTotal} 条软件目录（${ecosystem.catalogReviewed} 条已审核）、签名仓库 [linxira]、双内核兜底。最新镜像 ${releases.iso.label}（${releases.iso.sizeHuman}）。`;
 const blogPosts = await getAllPosts();
@@ -433,6 +434,7 @@ const blogPosts = await getAllPosts();
     }
 
   </style>
+
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -519,12 +521,12 @@ const blogPosts = await getAllPosts();
         <a href="/zeta/zh/" class="show-card zeta glass reveal reveal-d1">
           <div class="show-top">
             <span class="show-mark"><img src="/assets/zeta-logo.svg" alt="" width="51" height="51" loading="lazy" /></span>
-            <span class="show-tag">ADE · 面向 Agent 的开发环境</span>
+            <span class="show-tag">Terminal-first ADE · 面向 Agent</span>
           </div>
           <h3>Zeta</h3>
-          <p class="show-desc">一个工作台，三个入口：Work Studio（浏览器与桌面版）、Agent CLI/TUI zetacode、终端 IDE zetaide。会话、真实 PTY 终端、diff 与子代理集中在一处——不用为每个仓库开一个终端页。Linux 主力，Windows 支持。</p>
+          <p class="show-desc">终端优先的 ADE：zetacode 是 Agent CLI/TUI 与 machine-wide Host，zetaide 是 Rust 终端 IDE，Zeta Terminal 把 panes、真实 PTY、内嵌 Chromium 与 TSP 呈现宿主放进同一个终端。Linux 主力，Windows x64 支持。</p>
           <div class="show-chips">
-            <span>Work Studio</span><span>zetacode</span><span>zetaide</span><span>Linux + Windows</span>
+            <span>Zeta Terminal</span><span>zetacode</span><span>zetaide</span><span>Linux + Windows</span>
           </div>
           <span class="show-cta">探索 Zeta →</span>
         </a>
@@ -534,9 +536,9 @@ const blogPosts = await getAllPosts();
             <span class="show-tag">本地生信分析平台</span>
           </div>
           <h3>Bio SDK</h3>
-          <p class="show-desc">本地优先生物信息学分析工作台：数据、工具链与流程全部在本地运行，保护隐私的同时提供完整分析能力。</p>
+          <p class="show-desc">本地优先生物信息学分析工作台：数据、工具链与流程全部在本地运行。已收录到 Bioconda（linxira-bio {bioSdk.bioconda?.version ?? "—"}，linux-64），Python SDK 发布在 PyPI（{bioSdk.pypi?.package ?? "linxira-bio-sdk"} {bioSdk.pypi?.version ?? "—"}）；原生桌面 UI 由 GitHub Releases 提供。</p>
           <div class="show-chips">
-            <span>本地优先</span><span>数据隐私</span><span>工具链集成</span><span>流程复现</span>
+            <span>Bioconda {bioSdk.bioconda?.version ?? "—"}</span><span>PyPI SDK {bioSdk.pypi?.version ?? "—"}</span><span>本地优先</span><span>流程复现</span>
           </div>
           <span class="show-cta">进入 Bio SDK →</span>
         </a>
@@ -559,51 +561,49 @@ const blogPosts = await getAllPosts();
             <svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <linearGradient id="dsk-bg" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#0d1b20"/><stop offset="0.55" stop-color="#122a2e"/><stop offset="1" stop-color="#0a0f1a"/>
+                  <stop offset="0" stop-color="#070908"/><stop offset="0.55" stop-color="#0D1210"/><stop offset="1" stop-color="#070908"/>
                 </linearGradient>
                 <linearGradient id="win-g" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#1f2937"/><stop offset="1" stop-color="#111827"/>
+                  <stop offset="0" stop-color="#2A2F2D"/><stop offset="1" stop-color="#121615"/>
                 </linearGradient>
               </defs>
               <rect width="960" height="540" fill="url(#dsk-bg)"/>
-              <circle cx="120" cy="90" r="180" fill="#20B8B0" opacity="0.10"/>
-              <circle cx="840" cy="420" r="220" fill="#F36F5D" opacity="0.08"/>
               <line x1="0" y1="46" x2="960" y2="46" stroke="#000" stroke-width="46" opacity="0.55"/>
-              <circle cx="30" cy="23" r="7" fill="#20B8B0"/>
-              <text x="48" y="27" fill="#cbd5e1" font-size="14" font-family="sans-serif">启动器</text>
-              <text x="860" y="27" fill="#cbd5e1" font-size="13" font-family="sans-serif" text-anchor="end">9:41 · 8月14日 周五</text>
+              <circle cx="30" cy="23" r="7" fill="#2F5BFF"/>
+              <text x="48" y="27" fill="#EDE8DA" font-size="14" font-family="sans-serif">启动器</text>
+              <text x="860" y="27" fill="#EDE8DA" font-size="13" font-family="sans-serif" text-anchor="end">9:41 · 8月14日 周五</text>
               <!-- 桌面终端窗口 -->
-              <rect x="120" y="120" width="520" height="300" rx="10" fill="url(#win-g)" stroke="#374151" stroke-width="1"/>
-              <rect x="120" y="120" width="520" height="34" rx="10" fill="#1b2434"/>
+              <rect x="120" y="120" width="520" height="300" rx="0" fill="url(#win-g)" stroke="#3A403D" stroke-width="1"/>
+              <rect x="120" y="120" width="520" height="34" rx="0" fill="#151A18"/>
               <circle cx="148" cy="137" r="6" fill="#ff5f57"/><circle cx="168" cy="137" r="6" fill="#febc2e"/><circle cx="188" cy="137" r="6" fill="#28c840"/>
-              <text x="380" y="142" fill="#64748b" font-size="12" font-family="sans-serif" text-anchor="middle">linxira — zsh</text>
-              <text x="140" y="185" fill="#20B8B0" font-size="14" font-family="monospace">$</text>
-              <text x="160" y="185" fill="#cbd5e1" font-size="14" font-family="monospace">linxira-config headless on now</text>
-              <text x="140" y="210" fill="#64748b" font-size="13" font-family="monospace">→ 已切换无头模式：内存全给计算 ✓</text>
-              <text x="140" y="240" fill="#20B8B0" font-size="14" font-family="monospace">$</text>
-              <text x="160" y="240" fill="#cbd5e1" font-size="14" font-family="monospace">linxira-update</text>
-              <text x="140" y="265" fill="#64748b" font-size="13" font-family="monospace">→ 已是最新：上游补丁 0 个待装 ✓</text>
-              <text x="140" y="300" fill="#20B8B0" font-size="14" font-family="monospace">$</text>
-              <text x="160" y="300" fill="#cbd5e1" font-size="14" font-family="monospace">▍</text>
+              <text x="380" y="142" fill="#8C857F" font-size="12" font-family="sans-serif" text-anchor="middle">linxira — zsh</text>
+              <text x="140" y="185" fill="#2F5BFF" font-size="14" font-family="monospace">$</text>
+              <text x="160" y="185" fill="#EDE8DA" font-size="14" font-family="monospace">linxira-config headless on now</text>
+              <text x="140" y="210" fill="#8C857F" font-size="13" font-family="monospace">→ 已切换无头模式：内存全给计算 ✓</text>
+              <text x="140" y="240" fill="#2F5BFF" font-size="14" font-family="monospace">$</text>
+              <text x="160" y="240" fill="#EDE8DA" font-size="14" font-family="monospace">linxira-update</text>
+              <text x="140" y="265" fill="#8C857F" font-size="13" font-family="monospace">→ 已是最新：上游补丁 0 个待装 ✓</text>
+              <text x="140" y="300" fill="#2F5BFF" font-size="14" font-family="monospace">$</text>
+              <text x="160" y="300" fill="#EDE8DA" font-size="14" font-family="monospace">▍</text>
               <!-- 右侧文件管理器 -->
-              <rect x="680" y="140" width="230" height="200" rx="10" fill="url(#win-g)" stroke="#374151" stroke-width="1"/>
-              <rect x="680" y="140" width="230" height="30" rx="10" fill="#1b2434"/>
-              <text x="795" y="160" fill="#64748b" font-size="12" font-family="sans-serif" text-anchor="middle">文件管理器</text>
-              <rect x="696" y="182" width="198" height="18" rx="4" fill="#111827"/>
-              <text x="704" y="195" fill="#64748b" font-size="11" font-family="sans-serif">~/research/RNA-seq</text>
-              <rect x="696" y="208" width="198" height="16" rx="3" fill="#20B8B0" opacity="0.14"/>
-              <text x="704" y="220" fill="#cbd5e1" font-size="11" font-family="sans-serif">sample_R1.fastq.gz</text>
-              <rect x="696" y="228" width="198" height="16" rx="3" fill="#20B8B0" opacity="0.10"/>
-              <text x="704" y="240" fill="#cbd5e1" font-size="11" font-family="sans-serif">sample_R2.fastq.gz</text>
-              <rect x="696" y="248" width="198" height="16" rx="3" fill="#20B8B0" opacity="0.07"/>
-              <text x="704" y="260" fill="#cbd5e1" font-size="11" font-family="sans-serif">results/</text>
+              <rect x="680" y="140" width="230" height="200" rx="0" fill="url(#win-g)" stroke="#3A403D" stroke-width="1"/>
+              <rect x="680" y="140" width="230" height="30" rx="0" fill="#151A18"/>
+              <text x="795" y="160" fill="#8C857F" font-size="12" font-family="sans-serif" text-anchor="middle">文件管理器</text>
+              <rect x="696" y="182" width="198" height="18" rx="4" fill="#121615"/>
+              <text x="704" y="195" fill="#8C857F" font-size="11" font-family="sans-serif">~/research/RNA-seq</text>
+              <rect x="696" y="208" width="198" height="16" rx="3" fill="#2F5BFF" opacity="0.14"/>
+              <text x="704" y="220" fill="#EDE8DA" font-size="11" font-family="sans-serif">sample_R1.fastq.gz</text>
+              <rect x="696" y="228" width="198" height="16" rx="3" fill="#2F5BFF" opacity="0.10"/>
+              <text x="704" y="240" fill="#EDE8DA" font-size="11" font-family="sans-serif">sample_R2.fastq.gz</text>
+              <rect x="696" y="248" width="198" height="16" rx="3" fill="#2F5BFF" opacity="0.07"/>
+              <text x="704" y="260" fill="#EDE8DA" font-size="11" font-family="sans-serif">results/</text>
               <!-- 任务栏 -->
               <line x1="0" y1="502" x2="960" y2="502" stroke="#000" stroke-width="38" opacity="0.55"/>
-              <circle cx="40" cy="521" r="9" fill="#20B8B0"/>
-              <rect x="70" y="512" width="26" height="18" rx="4" fill="#F36F5D" opacity="0.9"/>
-              <rect x="110" y="512" width="26" height="18" rx="4" fill="#31679E" opacity="0.9"/>
-              <rect x="430" y="509" width="100" height="24" rx="6" fill="#20B8B0" opacity="0.25"/>
-              <text x="480" y="526" fill="#a7f3d0" font-size="11" font-family="sans-serif" text-anchor="middle">终端 · 活跃</text>
+              <circle cx="40" cy="521" r="9" fill="#2F5BFF"/>
+              <rect x="70" y="512" width="26" height="18" rx="4" fill="#EDE8DA" opacity="0.9"/>
+              <rect x="110" y="512" width="26" height="18" rx="4" fill="#5B79FF" opacity="0.9"/>
+              <rect x="430" y="509" width="100" height="24" rx="0" fill="#2F5BFF" opacity="0.25"/>
+              <text x="480" y="526" fill="#5B79FF" font-size="11" font-family="sans-serif" text-anchor="middle">终端 · 活跃</text>
             </svg>
           </div>
           <div class="slide-caption"><span class="c-t">KDE Plasma 桌面</span><span class="c-s">开箱即用：蓝牙 / WiFi / 打印 / 中文输入法</span></div>
@@ -614,29 +614,29 @@ const blogPosts = await getAllPosts();
             <svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <linearGradient id="hbg" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#050a0f"/><stop offset="1" stop-color="#0a1119"/>
+                  <stop offset="0" stop-color="#070908"/><stop offset="1" stop-color="#0B0F0E"/>
                 </linearGradient>
               </defs>
               <rect width="960" height="540" fill="url(#hbg)"/>
-              <text x="48" y="60" fill="#20B8B0" font-size="15" font-family="monospace">linxira — 无头计算模式 · headless</text>
-              <rect x="48" y="90" width="864" height="1" fill="#1f2937"/>
-              <text x="48" y="130" fill="#20B8B0" font-size="14" font-family="monospace">$ systemctl status linxira-headless</text>
-              <text x="48" y="158" fill="#94a3b8" font-size="13" font-family="monospace">● headless.service — 计算模式守护进程</text>
-              <text x="48" y="178" fill="#cbd5e1" font-size="13" font-family="monospace">     Active: active (running) since 08:02:14</text>
-              <text x="48" y="198" fill="#cbd5e1" font-size="13" font-family="monospace">     Memory: 桌面已停止 · 释放 11.2 GiB</text>
-              <rect x="48" y="218" width="560" height="14" rx="7" fill="#1f2937"/>
-              <rect x="48" y="218" width="470" height="14" rx="7" fill="#20B8B0"/>
-              <text x="622" y="230" fill="#94a3b8" font-size="12" font-family="monospace">84% 给计算</text>
-              <text x="48" y="266" fill="#20B8B0" font-size="14" font-family="monospace">$ nvidia-smi</text>
-              <text x="48" y="294" fill="#cbd5e1" font-size="13" font-family="monospace">RTX 5090 · 32 GB · 功耗 412 W · 温度 61°C</text>
-              <text x="48" y="314" fill="#cbd5e1" font-size="13" font-family="monospace">进程: python3 train.py — 显存 27.9 / 32 GB</text>
-              <rect x="48" y="330" width="560" height="14" rx="7" fill="#1f2937"/>
-              <rect x="48" y="330" width="486" height="14" rx="7" fill="#F36F5D"/>
-              <text x="622" y="342" fill="#94a3b8" font-size="12" font-family="monospace">87% 利用率</text>
-              <text x="48" y="390" fill="#20B8B0" font-size="14" font-family="monospace">$ linxira-config timeshift status</text>
-              <text x="48" y="418" fill="#94a3b8" font-size="13" font-family="monospace">快照：每日 3 份 · 启动 3 份 · 更新前自动快照 ✓</text>
-              <text x="48" y="458" fill="#20B8B0" font-size="14" font-family="monospace">$ linxira-config headless off</text>
-              <text x="48" y="486" fill="#94a3b8" font-size="13" font-family="monospace">→ 已回到桌面模式 · 欢迎回来 ✓</text>
+              <text x="48" y="60" fill="#2F5BFF" font-size="15" font-family="monospace">linxira — 无头计算模式 · headless</text>
+              <rect x="48" y="90" width="864" height="1" fill="#2A2F2D"/>
+              <text x="48" y="130" fill="#2F5BFF" font-size="14" font-family="monospace">$ systemctl status linxira-headless</text>
+              <text x="48" y="158" fill="#A8ADA9" font-size="13" font-family="monospace">● headless.service — 计算模式守护进程</text>
+              <text x="48" y="178" fill="#EDE8DA" font-size="13" font-family="monospace">     Active: active (running) since 08:02:14</text>
+              <text x="48" y="198" fill="#EDE8DA" font-size="13" font-family="monospace">     Memory: 桌面已停止 · 释放 11.2 GiB</text>
+              <rect x="48" y="218" width="560" height="14" rx="7" fill="#2A2F2D"/>
+              <rect x="48" y="218" width="470" height="14" rx="7" fill="#2F5BFF"/>
+              <text x="622" y="230" fill="#A8ADA9" font-size="12" font-family="monospace">84% 给计算</text>
+              <text x="48" y="266" fill="#2F5BFF" font-size="14" font-family="monospace">$ nvidia-smi</text>
+              <text x="48" y="294" fill="#EDE8DA" font-size="13" font-family="monospace">RTX 5090 · 32 GB · 功耗 412 W · 温度 61°C</text>
+              <text x="48" y="314" fill="#EDE8DA" font-size="13" font-family="monospace">进程: python3 train.py — 显存 27.9 / 32 GB</text>
+              <rect x="48" y="330" width="560" height="14" rx="7" fill="#2A2F2D"/>
+              <rect x="48" y="330" width="486" height="14" rx="7" fill="#EDE8DA"/>
+              <text x="622" y="342" fill="#A8ADA9" font-size="12" font-family="monospace">87% 利用率</text>
+              <text x="48" y="390" fill="#2F5BFF" font-size="14" font-family="monospace">$ linxira-config timeshift status</text>
+              <text x="48" y="418" fill="#A8ADA9" font-size="13" font-family="monospace">快照：每日 3 份 · 启动 3 份 · 更新前自动快照 ✓</text>
+              <text x="48" y="458" fill="#2F5BFF" font-size="14" font-family="monospace">$ linxira-config headless off</text>
+              <text x="48" y="486" fill="#A8ADA9" font-size="13" font-family="monospace">→ 已回到桌面模式 · 欢迎回来 ✓</text>
             </svg>
           </div>
           <div class="slide-caption"><span class="c-t">无头计算模式</span><span class="c-s">一条命令切换：桌面零占用，内存与 GPU 全给计算</span></div>
@@ -647,52 +647,52 @@ const blogPosts = await getAllPosts();
             <svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <linearGradient id="bw-g" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#141b26"/><stop offset="1" stop-color="#0d131c"/>
+                  <stop offset="0" stop-color="#121615"/><stop offset="1" stop-color="#070908"/>
                 </linearGradient>
               </defs>
-              <rect width="960" height="540" fill="#0d131c"/>
-              <rect x="0" y="0" width="200" height="540" fill="#101724"/>
-              <text x="24" y="40" fill="#20B8B0" font-size="15" font-family="sans-serif" font-weight="700">Bio SDK</text>
-              <rect x="20" y="62" width="160" height="28" rx="6" fill="#20B8B0" opacity="0.16"/>
-              <text x="32" y="81" fill="#a7f3d0" font-size="12" font-family="sans-serif">▸ 分析流程</text>
-              <rect x="20" y="98" width="160" height="28" rx="6" fill="none"/>
-              <text x="32" y="117" fill="#94a3b8" font-size="12" font-family="sans-serif">  数据文件</text>
-              <rect x="20" y="134" width="160" height="28" rx="6" fill="none"/>
-              <text x="32" y="153" fill="#94a3b8" font-size="12" font-family="sans-serif">  结果报告</text>
+              <rect width="960" height="540" fill="#070908"/>
+              <rect x="0" y="0" width="200" height="540" fill="#0B0F0E"/>
+              <text x="24" y="40" fill="#2F5BFF" font-size="15" font-family="sans-serif" font-weight="700">Bio SDK</text>
+              <rect x="20" y="62" width="160" height="28" rx="0" fill="#2F5BFF" opacity="0.16"/>
+              <text x="32" y="81" fill="#5B79FF" font-size="12" font-family="sans-serif">▸ 分析流程</text>
+              <rect x="20" y="98" width="160" height="28" rx="0" fill="none"/>
+              <text x="32" y="117" fill="#A8ADA9" font-size="12" font-family="sans-serif">  数据文件</text>
+              <rect x="20" y="134" width="160" height="28" rx="0" fill="none"/>
+              <text x="32" y="153" fill="#A8ADA9" font-size="12" font-family="sans-serif">  结果报告</text>
               <!-- 主区：统计图 -->
-              <text x="240" y="40" fill="#cbd5e1" font-size="14" font-family="sans-serif" font-weight="600">样本质控 · fastq.qc.v1</text>
-              <rect x="240" y="58" width="330" height="250" rx="10" fill="url(#bw-g)" stroke="#1f2937"/>
-              <text x="260" y="90" fill="#64748b" font-size="11" font-family="sans-serif">碱基质量分布 (Q-score)</text>
-              <rect x="260" y="190" width="16" height="90" rx="2" fill="#20B8B0" opacity="0.9"/>
-              <rect x="282" y="170" width="16" height="110" rx="2" fill="#20B8B0" opacity="0.8"/>
-              <rect x="304" y="150" width="16" height="130" rx="2" fill="#20B8B0" opacity="0.7"/>
-              <rect x="326" y="140" width="16" height="140" rx="2" fill="#F36F5D" opacity="0.85"/>
-              <rect x="348" y="130" width="16" height="150" rx="2" fill="#F36F5D" opacity="0.75"/>
-              <rect x="370" y="125" width="16" height="155" rx="2" fill="#F36F5D" opacity="0.65"/>
-              <rect x="392" y="122" width="16" height="158" rx="2" fill="#31679E" opacity="0.9"/>
-              <rect x="414" y="128" width="16" height="152" rx="2" fill="#31679E" opacity="0.8"/>
-              <line x1="252" y1="280" x2="560" y2="280" stroke="#374151" stroke-width="1"/>
-              <text x="252" y="296" fill="#64748b" font-size="10" font-family="sans-serif">1</text>
-              <text x="430" y="296" fill="#64748b" font-size="10" font-family="sans-serif">150</text>
+              <text x="240" y="40" fill="#EDE8DA" font-size="14" font-family="sans-serif" font-weight="600">样本质控 · fastq.qc.v1</text>
+              <rect x="240" y="58" width="330" height="250" rx="0" fill="url(#bw-g)" stroke="#2A2F2D"/>
+              <text x="260" y="90" fill="#8C857F" font-size="11" font-family="sans-serif">碱基质量分布 (Q-score)</text>
+              <rect x="260" y="190" width="16" height="90" rx="2" fill="#2F5BFF" opacity="0.9"/>
+              <rect x="282" y="170" width="16" height="110" rx="2" fill="#2F5BFF" opacity="0.8"/>
+              <rect x="304" y="150" width="16" height="130" rx="2" fill="#2F5BFF" opacity="0.7"/>
+              <rect x="326" y="140" width="16" height="140" rx="2" fill="#EDE8DA" opacity="0.85"/>
+              <rect x="348" y="130" width="16" height="150" rx="2" fill="#EDE8DA" opacity="0.75"/>
+              <rect x="370" y="125" width="16" height="155" rx="2" fill="#EDE8DA" opacity="0.65"/>
+              <rect x="392" y="122" width="16" height="158" rx="2" fill="#5B79FF" opacity="0.9"/>
+              <rect x="414" y="128" width="16" height="152" rx="2" fill="#5B79FF" opacity="0.8"/>
+              <line x1="252" y1="280" x2="560" y2="280" stroke="#3A403D" stroke-width="1"/>
+              <text x="252" y="296" fill="#8C857F" font-size="10" font-family="sans-serif">1</text>
+              <text x="430" y="296" fill="#8C857F" font-size="10" font-family="sans-serif">150</text>
               <!-- 右侧：流程卡片 -->
-              <rect x="600" y="58" width="310" height="120" rx="10" fill="url(#bw-g)" stroke="#1f2937"/>
-              <text x="620" y="84" fill="#cbd5e1" font-size="13" font-family="sans-serif" font-weight="600">分析流程</text>
-              <circle cx="630" cy="108" r="5" fill="#20B8B0"/><text x="644" y="112" fill="#94a3b8" font-size="12" font-family="sans-serif">读取 FASTQ 数据</text>
-              <circle cx="630" cy="132" r="5" fill="#20B8B0"/><text x="644" y="136" fill="#94a3b8" font-size="12" font-family="sans-serif">质控统计</text>
-              <rect x="600" y="196" width="310" height="112" rx="10" fill="url(#bw-g)" stroke="#1f2937"/>
-              <text x="620" y="222" fill="#cbd5e1" font-size="13" font-family="sans-serif" font-weight="600">运行日志</text>
-              <text x="620" y="246" fill="#64748b" font-size="11" font-family="monospace">✓ 20,000 条序列读取完成</text>
-              <text x="620" y="266" fill="#64748b" font-size="11" font-family="monospace">✓ 平均质量 Q36.2 · 通过</text>
-              <text x="620" y="286" fill="#94a3b8" font-size="11" font-family="monospace">▍等待下一个步骤</text>
+              <rect x="600" y="58" width="310" height="120" rx="0" fill="url(#bw-g)" stroke="#2A2F2D"/>
+              <text x="620" y="84" fill="#EDE8DA" font-size="13" font-family="sans-serif" font-weight="600">分析流程</text>
+              <circle cx="630" cy="108" r="5" fill="#2F5BFF"/><text x="644" y="112" fill="#A8ADA9" font-size="12" font-family="sans-serif">读取 FASTQ 数据</text>
+              <circle cx="630" cy="132" r="5" fill="#2F5BFF"/><text x="644" y="136" fill="#A8ADA9" font-size="12" font-family="sans-serif">质控统计</text>
+              <rect x="600" y="196" width="310" height="112" rx="0" fill="url(#bw-g)" stroke="#2A2F2D"/>
+              <text x="620" y="222" fill="#EDE8DA" font-size="13" font-family="sans-serif" font-weight="600">运行日志</text>
+              <text x="620" y="246" fill="#8C857F" font-size="11" font-family="monospace">✓ 20,000 条序列读取完成</text>
+              <text x="620" y="266" fill="#8C857F" font-size="11" font-family="monospace">✓ 平均质量 Q36.2 · 通过</text>
+              <text x="620" y="286" fill="#A8ADA9" font-size="11" font-family="monospace">▍等待下一个步骤</text>
               <!-- 底部状态 -->
-              <rect x="240" y="320" width="670" height="180" rx="10" fill="url(#bw-g)" stroke="#1f2937"/>
-              <text x="260" y="348" fill="#cbd5e1" font-size="13" font-family="sans-serif" font-weight="600">对比表 · 物种：Homo sapiens</text>
-              <rect x="260" y="362" width="630" height="24" rx="4" fill="#1f2937"/>
-              <text x="276" y="379" fill="#64748b" font-size="11" font-family="sans-serif">样本</text><text x="420" y="379" fill="#64748b" font-size="11" font-family="sans-serif">序列数</text><text x="560" y="379" fill="#64748b" font-size="11" font-family="sans-serif">平均质量</text><text x="700" y="379" fill="#64748b" font-size="11" font-family="sans-serif">状态</text>
-              <rect x="260" y="392" width="630" height="24" rx="4" fill="#111827"/>
-              <text x="276" y="409" fill="#cbd5e1" font-size="11" font-family="sans-serif">sample_A</text><text x="420" y="409" fill="#cbd5e1" font-size="11" font-family="sans-serif">20,000</text><text x="560" y="409" fill="#cbd5e1" font-size="11" font-family="sans-serif">Q36.2</text><text x="700" y="409" fill="#a7f3d0" font-size="11" font-family="sans-serif">✓ 通过</text>
-              <rect x="260" y="420" width="630" height="24" rx="4" fill="#111827"/>
-              <text x="276" y="437" fill="#cbd5e1" font-size="11" font-family="sans-serif">sample_B</text><text x="420" y="437" fill="#cbd5e1" font-size="11" font-family="sans-serif">18,420</text><text x="560" y="437" fill="#cbd5e1" font-size="11" font-family="sans-serif">Q35.8</text><text x="700" y="437" fill="#a7f3d0" font-size="11" font-family="sans-serif">✓ 通过</text>
+              <rect x="240" y="320" width="670" height="180" rx="0" fill="url(#bw-g)" stroke="#2A2F2D"/>
+              <text x="260" y="348" fill="#EDE8DA" font-size="13" font-family="sans-serif" font-weight="600">对比表 · 物种：Homo sapiens</text>
+              <rect x="260" y="362" width="630" height="24" rx="4" fill="#2A2F2D"/>
+              <text x="276" y="379" fill="#8C857F" font-size="11" font-family="sans-serif">样本</text><text x="420" y="379" fill="#8C857F" font-size="11" font-family="sans-serif">序列数</text><text x="560" y="379" fill="#8C857F" font-size="11" font-family="sans-serif">平均质量</text><text x="700" y="379" fill="#8C857F" font-size="11" font-family="sans-serif">状态</text>
+              <rect x="260" y="392" width="630" height="24" rx="4" fill="#121615"/>
+              <text x="276" y="409" fill="#EDE8DA" font-size="11" font-family="sans-serif">sample_A</text><text x="420" y="409" fill="#EDE8DA" font-size="11" font-family="sans-serif">20,000</text><text x="560" y="409" fill="#EDE8DA" font-size="11" font-family="sans-serif">Q36.2</text><text x="700" y="409" fill="#5B79FF" font-size="11" font-family="sans-serif">✓ 通过</text>
+              <rect x="260" y="420" width="630" height="24" rx="4" fill="#121615"/>
+              <text x="276" y="437" fill="#EDE8DA" font-size="11" font-family="sans-serif">sample_B</text><text x="420" y="437" fill="#EDE8DA" font-size="11" font-family="sans-serif">18,420</text><text x="560" y="437" fill="#EDE8DA" font-size="11" font-family="sans-serif">Q35.8</text><text x="700" y="437" fill="#5B79FF" font-size="11" font-family="sans-serif">✓ 通过</text>
             </svg>
           </div>
           <div class="slide-caption"><span class="c-t">Bio SDK 本地分析台</span><span class="c-s">数据不出本机：质控 / 比对 / 富集全流程可视化</span></div>
@@ -1092,5 +1092,6 @@ wsl -d linxira</code></pre>
       heroEl.addEventListener('mouseleave', () => { heroContent.style.transform = ''; });
     }
   </script>
+  <style is:inline>@import "/styles/signal-room.css";</style>
 </body>
 </html>

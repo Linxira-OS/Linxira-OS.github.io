@@ -20,6 +20,19 @@ export type BioSdkFacts = {
   skills: number;
   workflows: number;
   runtimes: number;
+  bioconda?: {
+    channel: string;
+    package: string;
+    version: string;
+    url: string;
+    install: string;
+  };
+  pypi?: {
+    package: string;
+    version: string;
+    url: string;
+    install: string;
+  };
   fetchedAt: string;
   source: string;
 };
