@@ -14,7 +14,7 @@ order: 0
 <p class="term-item"><strong>Dual kernel (linux + linux-lts)</strong> — Two Arch generic kernels installed side by side: <code>linux</code> as the main kernel and <code>linux-lts</code> as the fallback, with a flat GRUB menu defaulting to the latest kernel; a broken single-kernel update can be rolled back.</p>
 <p class="term-item"><strong>Snapshots (Timeshift / grub-btrfs)</strong> — btrfs system snapshots: Timeshift manages them and grub-btrfs adds them to the GRUB boot menu for rollback; <code>linxira-update</code> auto-snapshots before applying updates, and <code>linxira-config timeshift enable</code> sets it up in one command.</p>
 <p class="term-item"><strong>Headless mode</strong> — Turning the desktop off via a standard systemd target switch — zero desktop footprint, all RAM for compute; switch and inspect with <code>linxira-config headless on / off / status</code>.</p>
-<p class="term-item"><strong>Desktop Supercomputer</strong> — Linxira's positioning: full regular desktop functionality plus a headless mode for scientific computing, with lossless containers to reproduce other environments and let others reproduce ours.</p>
+<p class="term-item"><strong>Agent-native</strong> — Linxira's positioning: full regular desktop functionality, with agents working through the terminal, files and the catalog; headless mode and lossless containers sit underneath.</p>
 
 <h2>Package Management</h2>
 <p class="term-item"><strong><code>pacman</code></strong> — Arch Linux's package manager and Linxira's underlying software management tool: <code>sudo pacman -Syu</code> updates the system, <code>sudo pacman -S &lt;package&gt;</code> installs software.</p>

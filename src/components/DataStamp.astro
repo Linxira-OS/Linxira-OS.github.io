@@ -83,17 +83,17 @@ const source = zh
     border-left: 2px solid var(--t-border-strong);
     background: var(--t-surface-2);
     border-radius: 0 var(--t-radius-s) var(--t-radius-s) 0;
-    font-family: var(--t-font-mono);
-    font-size: 0.7rem;
-    line-height: 1.7;
+    font-family: var(--t-font-sans);
+    font-size: 13px;
+    line-height: 1.65;
     color: var(--t-text-muted);
   }
   .data-stamp__row { display: flex; flex-wrap: wrap; gap: 0.45rem 0.75rem; align-items: baseline; }
   .data-stamp__row + .data-stamp__row { margin-top: 0.35rem; padding-top: 0.35rem; border-top: 1px dashed var(--t-border-subtle); }
-  .data-stamp__key { color: var(--t-brand); letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.66rem; }
-  .data-stamp__when { color: var(--t-text-secondary); }
+  .data-stamp__key { color: var(--t-brand); letter-spacing: 0.02em; font-size: 12px; font-weight: 500; }
+  .data-stamp__when { color: var(--t-text-secondary); font-family: var(--t-font-mono); font-variant-numeric: tabular-nums; }
   .data-stamp__facts { display: flex; flex-wrap: wrap; gap: 0.25rem 0.9rem; }
-  .data-stamp__fact b { color: var(--t-text); font-weight: 600; }
+  .data-stamp__fact b { color: var(--t-text); font-family: var(--t-font-mono); font-weight: 600; }
   .data-stamp__fact--muted { color: var(--t-text-muted); }
   .data-stamp__row--now .data-stamp__key { color: var(--t-signal); }
 </style>

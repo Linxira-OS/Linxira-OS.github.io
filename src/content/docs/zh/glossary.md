@@ -14,7 +14,7 @@ order: 0
 <p class="term-item"><strong>双内核（linux + linux-lts）</strong> — 同时安装两个 Arch 通用内核：<code>linux</code> 为主、<code>linux-lts</code> 为兜底，GRUB 平铺菜单默认最新内核；单一内核更新异常时可回退。</p>
 <p class="term-item"><strong>快照（Timeshift / grub-btrfs）</strong> — btrfs 系统快照：Timeshift 负责快照管理，grub-btrfs 把快照加入 GRUB 启动菜单以便回滚；<code>linxira-update</code> 默认在更新前自动创建快照，也可用 <code>linxira-config timeshift enable</code> 一键配置。</p>
 <p class="term-item"><strong>无头模式（headless）</strong> — 通过 systemd 标准目标切换关闭桌面，桌面零占用、内存全给计算；用 <code>linxira-config headless on / off / status</code> 切换与查看。</p>
-<p class="term-item"><strong>桌面超算（Desktop Supercomputer）</strong> — Linxira 的定位：完整保留常规桌面功能，加上科学计算无头模式，用无损容器复现他人环境，也让别人复现我们。</p>
+<p class="term-item"><strong>Agent 原生（Agent-native）</strong> — Linxira 的定位：完整保留常规桌面功能，让 Agent 通过终端、文件与软件目录参与工作；无头模式与无损容器作为底层能力。</p>
 
 <h2>软件包管理</h2>
 <p class="term-item"><strong><code>pacman</code></strong> — Arch Linux 的包管理器，也是 Linxira 的底层软件管理工具：<code>sudo pacman -Syu</code> 更新系统，<code>sudo pacman -S &lt;包名&gt;</code> 安装软件。</p>

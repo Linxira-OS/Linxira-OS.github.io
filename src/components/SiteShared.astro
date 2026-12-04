@@ -19,8 +19,8 @@ import "../styles/linxira-components.css";
 const { title, lang = "zh", canonical } = Astro.props;
 const zh = lang === "zh";
 const siteDefault = zh
-  ? "Linxira OS：面向科学计算的 Arch Linux 发行版——KDE Plasma 桌面、签名仓库 [linxira]、双内核兜底，开箱即用的科学计算环境。"
-  : "Linxira OS: an Arch Linux distribution for scientific computing — KDE Plasma desktop, signed [linxira] repository, dual-kernel safety net.";
+  ? "Linxira OS：Agent 原生的 Arch Linux 桌面——KDE Plasma、签名仓库 [linxira]、双内核兜底，让 Agent 通过终端、文件与软件目录参与工作。"
+  : "Linxira OS: an agent-native Arch Linux desktop — KDE Plasma, the signed [linxira] repository, a dual-kernel safety net, and agents that work through the terminal, files and the catalog.";
 const description = Astro.props.description?.trim() || siteDefault;
 ---
 <meta charset="UTF-8">

@@ -8,7 +8,7 @@ order: 1
 <p>第一次用 Linux？从这里开始——终端基础、查资料、中文环境、桌面选择。</p>
 
 <h2>Linxira 是什么</h2>
-<p>Linxira 是一台基于 Arch Linux 的桌面超算：默认带 KDE Plasma 桌面，装完即可用。你不需要理解发行版之类的概念，把它当成「一台配好科研软件的 Linux 电脑」就好。</p>
+<p>Linxira 是一台基于 Arch Linux 的 Agent 原生桌面：默认带 KDE Plasma 桌面，装完即可用。你不需要理解发行版之类的概念，把它当成「一台能让 Agent 直接干活的 Linux 电脑」就好。</p>
 
 <h2>终端基础</h2>
 <p>打开终端：KDE 开始菜单 → Terminal（Konsole），或快捷键 <code>Ctrl+Alt+T</code>。</p>

@@ -9,7 +9,7 @@ import { releases } from "../../data/releases";
 import { ecosystem } from "../../data/ecosystem";
 import { bioSdk } from "../../data/bio-sdk";
 import HeroFx from "../../components/HeroFx.astro";
-const pageDescription = `Linxira OS — 面向科学计算的 Arch Linux 发行版：KDE Plasma 桌面、${ecosystem.catalogTotal} 条软件目录（${ecosystem.catalogReviewed} 条已审核）、签名仓库 [linxira]、双内核兜底。最新镜像 ${releases.iso.label}（${releases.iso.sizeHuman}）。`;
+const pageDescription = `Linxira OS — Agent 原生的 Arch Linux 桌面：KDE Plasma、${ecosystem.catalogTotal} 条软件目录（${ecosystem.catalogReviewed} 条已审核）、签名仓库 [linxira]、双内核兜底，以及为 Agent 工作流准备的终端与工具链。最新镜像 ${releases.iso.label}（${releases.iso.sizeHuman}）。`;
 const blogPosts = await getAllPosts();
 ---
 <!DOCTYPE html>
@@ -27,12 +27,12 @@ const blogPosts = await getAllPosts();
       document.documentElement.dataset.theme = saved === 'light' ? 'light' : 'dark';
     })();
   </script>
-  <title>Linxira OS — 面向科学计算的 Arch Linux 发行版</title>
+  <title>Linxira OS — Agent 原生的 Arch Linux 桌面</title>
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <meta name="description" content={pageDescription}>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Linxira OS">
-  <meta property="og:title" content="Linxira OS — 面向科学计算的 Arch Linux 发行版" />
+  <meta property="og:title" content="Linxira OS — Agent 原生的 Arch Linux 桌面" />
   <meta property="og:description" content={pageDescription}>
   <meta property="og:locale" content="zh_CN">
   <link rel="canonical" href={`https://linxira-os.github.io/zh/`}>
@@ -259,7 +259,7 @@ const blogPosts = await getAllPosts();
     .about-text strong { color: var(--t-brand); }
     .about-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
     .stat-num { font-size: 2rem; font-weight: 700; background: linear-gradient(135deg, var(--t-brand), var(--t-signal)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-    .stat-label { color: var(--muted); font-size: 0.8rem; margin-top: 0.3rem; }
+    .stat-label { color: var(--t-text-secondary); font-size: 0.875rem; margin-top: 0.35rem; }
     .stat-card { padding: 1.2rem 0.8rem; border-radius: 16px; text-align: center; }
 
     .release-card { padding: 2.5rem 2rem; border-radius: 20px; text-align: center; }
@@ -299,14 +299,16 @@ const blogPosts = await getAllPosts();
       .product-showcase { grid-template-columns: 1fr; }
     }
 
-    /* ---------- 动态更新滚动条（ticker · 自动滚动） ---------- */
-    .ticker-wrap { overflow: hidden; border-top: 1px solid var(--t-border-subtle); border-bottom: 1px solid var(--t-border-subtle); background: var(--t-surface-2); }
-    .ticker { display: flex; width: max-content; animation: ticker-scroll 40s linear infinite; }
-    .ticker-wrap:hover .ticker { animation-play-state: paused; }
-    .ticker-item { display: flex; align-items: center; gap: 0.55rem; padding: 0.8rem 2.4rem; white-space: nowrap; font-size: 0.88rem; color: var(--t-text-secondary); }
+    /* ---------- 数据状态条（静态换行，避免移动文字在 1080p 下发虚） ---------- */
+    .ticker-wrap { border-top: 1px solid var(--t-border-subtle); border-bottom: 1px solid var(--t-border-subtle); background: var(--t-surface-2); }
+    .ticker { display: flex; flex-wrap: wrap; justify-content: center; width: 100%; }
+    .ticker-item { display: flex; align-items: center; gap: 0.55rem; padding: 0.7rem 1.2rem; white-space: normal; font-size: 0.94rem; line-height: 1.6; color: var(--t-text-secondary); }
     .ticker-item b { color: var(--t-brand); font-weight: 600; }
     .ticker-item .tdot { width: 6px; height: 6px; border-radius: 50%; background: var(--t-brand); box-shadow: 0 0 10px color-mix(in oklab, var(--t-brand) 80%, transparent); flex: none; }
-    @keyframes ticker-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @media (max-width: 760px) {
+      .ticker { flex-direction: column; align-items: stretch; }
+      .ticker-item { padding: 0.55rem 1.1rem; }
+    }
 
     /* ---------- 实机亮点轮播（模拟界面 · 自动播放） ---------- */
     .slideshow { position: relative; max-width: 900px; margin: 0 auto; border-radius: 22px; user-select: none; }
@@ -335,8 +337,7 @@ const blogPosts = await getAllPosts();
     @keyframes eco-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
     @media (prefers-reduced-motion: reduce) {
-      .ticker, .eco-track { animation: none; width: 100%; flex-wrap: wrap; }
-      .ticker-item { white-space: normal; }
+      .eco-track { animation: none; width: 100%; flex-wrap: wrap; }
       .slide { position: relative; opacity: 1; transform: none; pointer-events: auto; }
       .slide + .slide { display: none; }
     }
@@ -451,12 +452,12 @@ const blogPosts = await getAllPosts();
     <div class="hero-inner">
       <div class="hero-shell">
         <div class="hero-copy">
-          <p class="lx-kicker hero-kicker reveal in">Linxira OS · Arch Linux · 面向科学计算</p>
+          <p class="lx-kicker hero-kicker reveal in">Linxira OS · Arch Linux · Agent 原生</p>
           <h1 class="hero-title reveal in">
             <span class="ln" data-hero-scramble>从内核到像素，</span>
             <span class="ln">都由你<span class="grad">掌握</span></span>
           </h1>
-          <p class="hero-lede reveal in reveal-d1">基于 Arch Linux 的个人科学工作站：开箱即用的 KDE Plasma 桌面、<strong>{ecosystem.catalogTotal} 条软件目录</strong>、签名仓库 <code>[linxira]</code> 与双内核兜底。安装器里勾选即装，不必翻 AUR 赌安全。</p>
+          <p class="hero-lede reveal in reveal-d1">基于 Arch Linux 的 Agent 原生桌面：开箱即用的 KDE Plasma、<strong>{ecosystem.catalogTotal} 条软件目录</strong>、签名仓库 <code>[linxira]</code> 与双内核兜底。Agent 不是外挂的聊天框，而是通过终端、文件与软件目录参与工作的一等用户；装什么、给多少权限，始终由你决定。</p>
           <div class="hero-ctas reveal in reveal-d3">
             <a href="/zh/download/" class="cta">下载 ISO</a>
             <a href="/zh/docs/" class="cta-ghost">阅读文档 →</a>
@@ -472,10 +473,10 @@ const blogPosts = await getAllPosts();
     </div>
   </section>
 
-  <!-- 动态数据滚动条（自动滚动 · hover 暂停） -->
+  <!-- 数据状态条（静态换行，保证小字号清晰） -->
   <div class="ticker-wrap">
     <div class="ticker">
-      <span class="ticker-item"><span class="tdot"></span><b>最新镜像</b> {releases.iso.label} · {releases.iso.sizeHuman}</span>
+      <span class="ticker-item"><span class="tdot"></span><b>最新镜像批次</b> {releases.iso.label} · {releases.iso.sizeHuman}</span>
       <span class="ticker-item"><span class="tdot"></span>软件目录 <b>{ecosystem.catalogTotal}</b> 条 · 已审核 <b>{ecosystem.catalogReviewed}</b> 条 · <b>{ecosystem.catalogCategories}</b> 个分类</span>
       <span class="ticker-item"><span class="tdot"></span>自研包 <b>{ecosystem.packageTotal}</b> 个，其中 <b>{ecosystem.groupTotal}</b> 个并入 pacman 组 <b>linxira</b></span>
       <span class="ticker-item"><span class="tdot"></span>签名仓库 <b>[linxira]</b> · SigLevel = Required DatabaseOptional</span>
@@ -551,7 +552,7 @@ const blogPosts = await getAllPosts();
     <div class="section">
       <div class="section-header reveal">
         <h2 class="section-title">开箱即用</h2>
-        <p class="section-subtitle">从桌面到无头计算，再到本地生信分析——一台机器，三种姿态</p>
+        <p class="section-subtitle">桌面、无头运行与本地工作台——一台机器，多种姿态</p>
         <div class="section-divider"></div>
       </div>
       <div class="slideshow glass reveal" id="slideshow">
@@ -715,7 +716,7 @@ const blogPosts = await getAllPosts();
       </div>
       <div class="wsl-grid">
         <div class="wsl-text glass reveal reveal-d1">
-          <p>同一套工具链登陆 <strong>WSL2</strong>：<strong>systemd</strong> 就绪，<code>linxira-config stack</code> 一条命令装好 <strong>Python / Java / LaTeX / 容器</strong>，CLI、TUI、GUI（<strong>WSLg</strong>）三形态——适合在 Windows 上开发与科研、又想要完整 Linxira 环境的用户。</p>
+          <p>同一套工具链登陆 <strong>WSL2</strong>：<strong>systemd</strong> 就绪，<code>linxira-config stack</code> 一条命令装好 <strong>Python / Java / LaTeX / 容器</strong>，CLI、TUI、GUI（<strong>WSLg</strong>）三形态——适合在 Windows 上开发、跑 Agent 工作流，又想要一套 Linux 工具链的用户。</p>
           <ul>
             <li>纯 CLI 工具链 + WSLg 图形工具 · x86_64 · 约 {releases.wsl.sizeHuman}</li>
             <li>systemd 已启用；签名软件仓库 [linxira] 可直接追踪更新</li>
@@ -743,17 +744,17 @@ wsl -d linxira</code></pre>
     <div class="section">
       <div class="section-header reveal">
         <h2 class="section-title">为什么选择 Linxira</h2>
-        <p class="section-subtitle">一个发行版把「日常桌面」和「科学计算」都做好</p>
+        <p class="section-subtitle">以完整桌面为基底，把 Agent 放进系统的一等位置</p>
         <div class="section-divider"></div>
       </div>
       <div class="features">
         <div class="feature glass reveal reveal-d1"><span class="feature-icon">🖥️</span><h3>Direct Arch 桌面</h3><p>KDE Plasma 桌面直接基于 Arch 官方仓库构建，软件最新、性能最优。双内核（linux + linux-lts）作为滚动更新的兜底。</p></div>
-        <div class="feature glass reveal reveal-d2"><span class="feature-icon">📦</span><h3>{ecosystem.catalogTotal} 条软件目录</h3><p>内置经过审核的软件目录：容器、开发工具、科研应用、AI 工具……安装器里勾选即装，无需自己翻仓库。</p></div>
+        <div class="feature glass reveal reveal-d2"><span class="feature-icon">📦</span><h3>{ecosystem.catalogTotal} 条软件目录</h3><p>内置经过审核的软件目录：容器、开发工具、AI Agent、科研应用……安装器里勾选即装，无需自己翻仓库。</p></div>
         <div class="feature glass reveal reveal-d3"><span class="feature-icon">🔐</span><h3>签名仓库 [linxira]</h3><p>{ecosystem.packageTotal} 个自研包全部通过自有签名密钥发布，pacman 可直接追踪更新——从 Welcome 到 Config Hub，一条链路管到底。</p></div>
         <div class="feature glass reveal reveal-d1"><span class="feature-icon">⚠️</span><h3>严谨的软件来源</h3><p>以官方仓库与审核目录为准。野生 AUR 包未经审核、由用户个人维护，常存在质量问题与安全隐患，请勿随意启用。</p></div>
         <div class="feature glass reveal reveal-d2"><span class="feature-icon">🛡️</span><h3>滚动更新 · 紧跟安全补丁</h3><p>上游一发布补丁，滚动更新即可跟进修复高危 CVE，无需等待发行版统一调度。配合 Timeshift 快照 + grub-btrfs 回滚 + 双内核，安全与稳定兼得。</p></div>
-        <div class="feature glass reveal reveal-d2"><span class="feature-icon">🐳</span><h3>容器化科研复现</h3><p>Podman、Distrobox、Apptainer 开箱即用——拉取别人的环境、复现实验结果、发布自己的镜像，无损且低开销。</p></div>
-        <div class="feature glass reveal reveal-d3"><span class="feature-icon">⚡</span><h3>无头模式</h3><p>需要算力时一条命令切到命令行模式，桌面零占用、内存全给计算；用完随时回到桌面。你的电脑就是小型超算。</p></div>
+        <div class="feature glass reveal reveal-d2"><span class="feature-icon">🤖</span><h3>Agent 原生，不是聊天框</h3><p>Agent 通过终端、文件与软件目录参与真实工作；权限边界、快照与回滚由系统兜底。装什么、给多少权限，由你决定。</p></div>
+        <div class="feature glass reveal reveal-d3"><span class="feature-icon">⚡</span><h3>无头模式</h3><p>需要长任务或 Agent 运行时一条命令切到命令行模式，桌面零占用、资源全给任务；用完随时回到桌面。</p></div>
         <div class="feature glass reveal reveal-d1"><span class="feature-icon">🎮</span><h3>游戏开箱即用</h3><p>Steam 与游戏基础组件默认装载，开源 GPU 运行时开箱即用——工作学习之外，娱乐也认真对待。</p></div>
         <div class="feature glass reveal reveal-d2"><span class="feature-icon">🈶</span><h3>中文开箱即用</h3><p>以中文安装系统即自动配好 Fcitx5 输入法；中、英、繁三语文档与社区全程跟进。</p></div>
       </div>
@@ -766,8 +767,8 @@ wsl -d linxira</code></pre>
       <div class="about-grid">
         <div class="about-text reveal">
           <h3>为谁而建</h3>
-          <p>Linxira 面向 <strong>理科生、研究人员、开发者与个人用户</strong>：追求高性能、可定制化与及时安全的更新体验，需要一台日常好用的电脑，也需要它随时变成计算设备。</p>
-          <p>很多发行版要么偏重桌面体验、要么偏重服务器能力，两者难以兼得。Linxira 的思路是：<strong>桌面完整保留</strong>（蓝牙 / WiFi / 打印 / 图形界面全部开箱即用），同时提供 <strong>内存优化、无头模式、容器复现</strong> 这些科研刚需——它不是「迷你服务器」，而是「随时能进计算模式的桌面超算」。</p>
+          <p>Linxira 面向 <strong>开发者、研究者与重度桌面用户</strong>：你希望 Agent 在自己的机器上直接干活，而不是把代码、数据与工作流交给一个封闭的云端工作区；同时桌面、输入法、游戏与日常软件也要完整。</p>
+          <p>很多系统要么只为人类桌面设计，要么把 Agent 锁在浏览器里。Linxira 的思路是：<strong>桌面完整保留</strong>（蓝牙 / WiFi / 打印 / 图形界面全部开箱即用），同时让 Agent 通过终端、文件与软件目录参与工作；<strong>权限边界、无头模式与快照回滚</strong>由系统兜底。它不是「给桌面加一个 AI 按钮」，而是把 Agent 当成一等用户。</p>
           <p><strong>离线开箱即用，联网更完整</strong>：ISO 附带 Plasma 桌面与预装软件，无网也能进入可用系统；但绝大多数额外应用与第三方桌面仍需<strong>联网安装</strong>。校园网、内网环境请先确认网络可达。</p>
         </div>
         <div class="about-stats">
@@ -784,12 +785,12 @@ wsl -d linxira</code></pre>
     <div class="section">
       <div class="section-header">
         <h2 class="section-title">软件生态</h2>
-        <p class="section-subtitle">审核目录覆盖日常与科研的每一个环节</p>
+        <p class="section-subtitle">审核目录覆盖日常、开发与 Agent 工作流</p>
         <div class="section-divider"></div>
       </div>
       <a href="/zh/docs/ecosystem/" class="ecosystem-link glass reveal">
         <h3>浏览完整软件目录 →</h3>
-        <p>{ecosystem.catalogTotal} 条软件目录（{ecosystem.catalogReviewed} 条已审核），{ecosystem.catalogCategories} 个分类：从浏览器办公到生信分析，从容器复现到 AI 编码</p>
+        <p>{ecosystem.catalogTotal} 条软件目录（{ecosystem.catalogReviewed} 条已审核），{ecosystem.catalogCategories} 个分类：从浏览器办公到生信分析，从容器复现到 AI 编码与 Agent 工作流</p>
         <div class="ecosystem-tags">
           <span class="eco-tag">容器</span><span class="eco-tag">开发工具</span><span class="eco-tag">生信工作流</span><span class="eco-tag">科学计算</span><span class="eco-tag">AI 编码</span><span class="eco-tag">办公</span><span class="eco-tag">游戏</span>
         </div>
@@ -814,7 +815,7 @@ wsl -d linxira</code></pre>
     <div class="section">
       <div class="release-card glass reveal">
         <h3>发布状态</h3>
-        <p><b>最新镜像批次</b>已完成：<b>{releases.iso.filename}</b>（{releases.iso.sizeHuman}）把 KDE 桌面补到日常可用——终端派发不再闪退、更新能在缺源时自愈；COSMIC 作为第二个一等桌面随盘离线提供，安装器可选 Plasma / COSMIC / 无桌面（完整 / 超精简）四档；Zeta 暂不预装，待上游二进制定版后回归包链。<b>WSL 镜像</b>（{releases.wsl.date}）同步发布。Arch 为滚动更新，旧镜像不保留、不提供下载。</p>
+        <p><b>最新镜像批次</b>已完成：<b>{releases.iso.filename}</b>（{releases.iso.sizeHuman}）把 KDE 桌面补到日常可用——终端派发不再闪退、更新能在缺源时自愈；COSMIC 作为第二个一等桌面随盘离线提供，安装器可选 Plasma / COSMIC / 无桌面（完整 / 超精简）四档。产品附加策略已明确：Zeta 仅桌面版通过 <code>linxira-zeta</code> 全家桶预装，服务器/最小安装和 WSL 不装；Bio SDK 不进入任何默认镜像。当前已发布镜像的附带状态以下载页为准。<b>WSL 镜像</b>（{releases.wsl.date}）同步发布。Arch 为滚动更新，旧镜像不保留、不提供下载。</p>
         <a href="/zh/roadmap/" class="cta-ghost" style="padding:0.8rem 1.8rem;">查看发布路线图 →</a>
         <a href="/zh/releases/" class="cta-ghost" style="padding:0.8rem 1.8rem;">发布日志</a>
         <a href="/zh/gallery/" class="cta-ghost" style="padding:0.8rem 1.8rem;">亮点画廊</a>

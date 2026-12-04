@@ -9,7 +9,7 @@ import { releases } from "../../data/releases";
 import { ecosystem } from "../../data/ecosystem";
 import { bioSdk } from "../../data/bio-sdk";
 import HeroFx from "../../components/HeroFx.astro";
-const pageDescription = `Linxira OS — an Arch Linux distribution for scientific computing: KDE Plasma desktop, ${ecosystem.catalogTotal} catalog entries (${ecosystem.catalogReviewed} reviewed), signed [linxira] repository, dual-kernel safety net. Latest image ${releases.iso.label} (${releases.iso.sizeHuman}).`;
+const pageDescription = `Linxira OS — an agent-native Arch Linux desktop: KDE Plasma, ${ecosystem.catalogTotal} catalog entries (${ecosystem.catalogReviewed} reviewed), the signed [linxira] repository, dual-kernel safety net, and a terminal and toolchain built for agent workflows. Latest image ${releases.iso.label} (${releases.iso.sizeHuman}).`;
 const blogPosts = await getAllPosts();
 ---
 <!DOCTYPE html>
@@ -27,12 +27,12 @@ const blogPosts = await getAllPosts();
       document.documentElement.dataset.theme = saved === 'light' ? 'light' : 'dark';
     })();
   </script>
-  <title>Linxira OS — Arch Linux for Scientific Computing</title>
+  <title>Linxira OS — The Agent-Native Arch Linux Desktop</title>
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <meta name="description" content={pageDescription}>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Linxira OS">
-  <meta property="og:title" content="Linxira OS — Arch Linux for Scientific Computing" />
+  <meta property="og:title" content="Linxira OS — The Agent-Native Arch Linux Desktop" />
   <meta property="og:description" content={pageDescription}>
   <meta property="og:locale" content="en_US">
   <link rel="canonical" href={`https://linxira-os.github.io/en/`}>
@@ -244,7 +244,7 @@ const blogPosts = await getAllPosts();
     .about-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
     .stat-card { background: linear-gradient(135deg, var(--t-surface-2), rgba(14,20,23,0.9)); border: 1px solid var(--t-border-subtle); border-radius: 14px; padding: 1.4rem; text-align: center; }
     .stat-num { font-size: 2rem; font-weight: 700; background: linear-gradient(135deg, var(--t-brand), var(--t-signal)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-    .stat-label { color: var(--muted); font-size: 0.8rem; margin-top: 0.3rem; }
+    .stat-label { color: var(--t-text-secondary); font-size: 0.875rem; margin-top: 0.35rem; }
 
     .ecosystem-link { display: block; background: linear-gradient(135deg, var(--t-surface-2), rgba(14,20,23,0.9)); border: 1px solid var(--t-border-subtle); border-radius: 16px; padding: 2rem; text-align: center; text-decoration: none; transition: transform 0.3s, border-color 0.3s; }
     .ecosystem-link:hover { transform: translateY(-4px); border-color: color-mix(in oklab, var(--t-brand) 50%, transparent); }
@@ -281,14 +281,16 @@ const blogPosts = await getAllPosts();
       .product-showcase { grid-template-columns: 1fr; }
     }
 
-    /* ---------- Update ticker (auto-scroll) ---------- */
-    .ticker-wrap { overflow: hidden; border-top: 1px solid var(--t-border-subtle); border-bottom: 1px solid var(--t-border-subtle); background: var(--t-surface-2); }
-    .ticker { display: flex; width: max-content; animation: ticker-scroll 40s linear infinite; }
-    .ticker-wrap:hover .ticker { animation-play-state: paused; }
-    .ticker-item { display: flex; align-items: center; gap: 0.55rem; padding: 0.8rem 2.4rem; white-space: nowrap; font-size: 0.88rem; color: var(--t-text-secondary); }
+    /* ---------- Static status rail: moving text goes soft at 1080p ---------- */
+    .ticker-wrap { border-top: 1px solid var(--t-border-subtle); border-bottom: 1px solid var(--t-border-subtle); background: var(--t-surface-2); }
+    .ticker { display: flex; flex-wrap: wrap; justify-content: center; width: 100%; }
+    .ticker-item { display: flex; align-items: center; gap: 0.55rem; padding: 0.7rem 1.2rem; white-space: normal; font-size: 0.94rem; line-height: 1.6; color: var(--t-text-secondary); }
     .ticker-item b { color: var(--t-brand); font-weight: 600; }
     .ticker-item .tdot { width: 6px; height: 6px; border-radius: 50%; background: var(--t-brand); box-shadow: 0 0 10px color-mix(in oklab, var(--t-brand) 80%, transparent); flex: none; }
-    @keyframes ticker-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @media (max-width: 760px) {
+      .ticker { flex-direction: column; align-items: stretch; }
+      .ticker-item { padding: 0.55rem 1.1rem; }
+    }
 
     /* ---------- Highlight slideshow (auto-play) ---------- */
     .slideshow { position: relative; max-width: 900px; margin: 0 auto; border-radius: 22px; user-select: none; }
@@ -317,8 +319,7 @@ const blogPosts = await getAllPosts();
     @keyframes eco-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
     @media (prefers-reduced-motion: reduce) {
-      .ticker, .eco-track { animation: none; width: 100%; flex-wrap: wrap; }
-      .ticker-item { white-space: normal; }
+      .eco-track { animation: none; width: 100%; flex-wrap: wrap; }
       .slide { position: relative; opacity: 1; transform: none; pointer-events: auto; }
       .slide + .slide { display: none; }
     }
@@ -439,12 +440,12 @@ const blogPosts = await getAllPosts();
     <div class="hero-inner">
       <div class="hero-shell">
         <div class="hero-copy">
-          <p class="lx-kicker hero-kicker">Linxira OS · Arch Linux · Scientific Computing</p>
+          <p class="lx-kicker hero-kicker">Linxira OS · Arch Linux · Agent-native</p>
           <h1 class="hero-title">
             <span class="ln" data-hero-scramble>From kernel to pixels,</span>
             <span class="ln">all of it <span class="grad">yours</span></span>
           </h1>
-          <p class="hero-lede">A personal scientific workstation on Arch Linux: a ready-to-use KDE Plasma desktop, <strong>{ecosystem.catalogTotal} catalog entries</strong>, the signed <code>[linxira]</code> repository, and a dual-kernel safety net. Check what you need in the installer — no AUR gambling.</p>
+          <p class="hero-lede">An agent-native desktop on Arch Linux: a ready-to-use KDE Plasma desktop, <strong>{ecosystem.catalogTotal} catalog entries</strong>, the signed <code>[linxira]</code> repository, and a dual-kernel safety net. Agents are not a chat box bolted onto the desktop — they work through the terminal, files and the catalog, with permissions kept in your hands.</p>
           <div class="hero-ctas">
             <a href="/en/download/" class="cta">Download ISO</a>
             <a href="/en/docs/" class="cta-ghost">Read the docs →</a>
@@ -460,10 +461,10 @@ const blogPosts = await getAllPosts();
     </div>
   </section>
 
-  <!-- Data ticker (auto-scroll · pause on hover) -->
+  <!-- Data rail (static wrap, keeps small text legible) -->
   <div class="ticker-wrap">
     <div class="ticker">
-      <span class="ticker-item"><span class="tdot"></span><b>Latest image</b> {releases.iso.label} · {releases.iso.sizeHuman}</span>
+      <span class="ticker-item"><span class="tdot"></span><b>Latest image batch</b> {releases.iso.label} · {releases.iso.sizeHuman}</span>
       <span class="ticker-item"><span class="tdot"></span>Catalog <b>{ecosystem.catalogTotal}</b> entries · <b>{ecosystem.catalogReviewed}</b> reviewed · <b>{ecosystem.catalogCategories}</b> categories</span>
       <span class="ticker-item"><span class="tdot"></span>First-party packages <b>{ecosystem.packageTotal}</b>, of which <b>{ecosystem.groupTotal}</b> join the pacman group <b>linxira</b></span>
       <span class="ticker-item"><span class="tdot"></span>Signed repo <b>[linxira]</b> · SigLevel = Required DatabaseOptional</span>
@@ -546,7 +547,7 @@ const blogPosts = await getAllPosts();
       </div>
       <div class="wsl-grid">
         <div class="wsl-text glass reveal reveal-d1">
-          <p>The same toolchain lands on <strong>WSL2</strong>: <strong>systemd</strong> ready, <code>linxira-config stack</code> installs <strong>Python / Java / LaTeX / containers</strong> in one command, with CLI, TUI, and GUI (<strong>WSLg</strong>) forms — for developing and doing research on Windows with a full Linxira environment.</p>
+          <p>The same toolchain lands on <strong>WSL2</strong>: <strong>systemd</strong> ready, <code>linxira-config stack</code> installs <strong>Python / Java / LaTeX / containers</strong> in one command, with CLI, TUI, and GUI (<strong>WSLg</strong>) forms — for developing and running agent workflows on Windows with a full Linux toolchain.</p>
           <ul>
             <li>Pure CLI toolchain + WSLg graphical tools &middot; x86_64 &middot; about {releases.wsl.sizeHuman}</li>
             <li>systemd enabled; the signed [linxira] repository tracks updates directly</li>
@@ -573,7 +574,7 @@ wsl -d linxira</code></pre>
     <div class="section">
       <div class="section-header reveal">
         <h2 class="section-title">Out of the Box</h2>
-        <p class="section-subtitle">From desktop to headless compute to local bioinformatics — one machine, three modes</p>
+        <p class="section-subtitle">Desktop, headless compute and local workbenches — one machine, several modes</p>
         <div class="section-divider"></div>
       </div>
       <div class="slideshow glass reveal" id="slideshow">
@@ -728,17 +729,17 @@ wsl -d linxira</code></pre>
     <div class="section">
       <div class="section-header">
         <h2 class="section-title">Why Linxira</h2>
-        <p class="section-subtitle">One distribution that does both: daily desktop and scientific computing</p>
+        <p class="section-subtitle">A full desktop with agents as first-class users</p>
         <div class="section-divider"></div>
       </div>
       <div class="features">
         <div class="feature reveal reveal-d1"><span class="feature-icon">🖥️</span><h3>Direct Arch Desktop</h3><p>KDE Plasma built directly on the Arch official repositories — always current, always fast. Dual kernels (linux + linux-lts) as the rolling-update safety net.</p></div>
-        <div class="feature reveal reveal-d2"><span class="feature-icon">📦</span><h3>{ecosystem.catalogTotal} Catalog Entries</h3><p>An audited software catalog: containers, dev tools, scientific apps, AI tooling… check boxes in the installer, no hunting through repositories.</p></div>
+        <div class="feature reveal reveal-d2"><span class="feature-icon">📦</span><h3>{ecosystem.catalogTotal} Catalog Entries</h3><p>An audited software catalog: containers, dev tools, AI agents, scientific apps… check boxes in the installer, no hunting through repositories.</p></div>
         <div class="feature reveal reveal-d3"><span class="feature-icon">🔐</span><h3>Signed [linxira] Repo</h3><p>All {ecosystem.packageTotal} first-party packages ship through our own signing key, tracked by pacman — from Welcome to Config Hub, one chain of trust.</p></div>
         <div class="feature reveal reveal-d1"><span class="feature-icon">⚠️</span><h3>Careful Software Sources</h3><p>Rely on official repositories and the curated catalog. Wild AUR packages are user-maintained and not audited — they often carry quality and security issues. Use them with caution.</p></div>
         <div class="feature reveal reveal-d1"><span class="feature-icon">🛡️</span><h3>Rolling Updates · Timely Security</h3><p>Rolling updates pick up upstream security patches as soon as they land — no waiting for a distro release cycle. Paired with Timeshift snapshots, grub-btrfs rollback and dual kernels for both safety and stability.</p></div>
-        <div class="feature reveal reveal-d2"><span class="feature-icon">🐳</span><h3>Container Reproducibility</h3><p>Podman, Distrobox and Apptainer out of the box — pull others' environments, reproduce results, publish your own images. Near-zero overhead.</p></div>
-        <div class="feature reveal reveal-d3"><span class="feature-icon">⚡</span><h3>Headless Mode</h3><p>One command drops to a command-line target: zero desktop memory, all RAM for compute. Back to the desktop any time. Your PC is a mini supercomputer.</p></div>
+        <div class="feature reveal reveal-d2"><span class="feature-icon">🤖</span><h3>Agent-native, Not a Chat Box</h3><p>Agents work through the terminal, files and the catalog; permission boundaries, snapshots and rollback sit under the system. You decide what gets installed and what it may touch.</p></div>
+        <div class="feature reveal reveal-d3"><span class="feature-icon">⚡</span><h3>Headless Mode</h3><p>One command drops to a command-line target for long-running jobs or agent workloads: no desktop overhead, all resources for the task. Back to the desktop any time.</p></div>
         <div class="feature reveal reveal-d1"><span class="feature-icon">🎮</span><h3>Gaming Out of the Box</h3><p>Steam and gaming foundation components ship pre-selected, with the open GPU runtime ready — entertainment is taken as seriously as work.</p></div>
         <div class="feature reveal reveal-d2"><span class="feature-icon">🈶</span><h3>Chinese-Ready</h3><p>Installing with a Chinese locale auto-configures the Fcitx5 input method; docs and community follow in Chinese, English and Traditional Chinese.</p></div>
       </div>
@@ -751,8 +752,8 @@ wsl -d linxira</code></pre>
       <div class="about-grid">
         <div class="about-text">
           <h3>Who it's for</h3>
-          <p>Linxira is built for <strong>science students, researchers, developers and everyday power users</strong>: people who want high performance, deep customizability and always-current, secure updates — and a computer that can also become a compute machine.</p>
-          <p>Most distributions favor either desktop comfort or server capability — rarely both. Linxira keeps the <strong>full desktop</strong> (Bluetooth, Wi-Fi, printing, graphical environment all work out of the box) and adds what research actually needs: <strong>memory tuning, headless mode, container reproducibility</strong>. Not a "mini server" — a desktop supercomputer.</p>
+          <p>Linxira is built for <strong>developers, researchers and heavy desktop users</strong>: people who want agents doing real work on their own machine, not inside a closed cloud workspace — and who still expect a complete desktop, input method, games and everyday software.</p>
+          <p>Most systems are designed either for a human at a desktop or for an agent in a browser. Linxira keeps the <strong>full desktop</strong> (Bluetooth, Wi-Fi, printing and graphical environment all work out of the box) and lets agents work through the terminal, files and the catalog, with <strong>permission boundaries, headless mode and snapshot rollback</strong> underneath. Not an "AI button" bolted onto a desktop — agents are treated as first-class users.</p>
           <p><strong>Offline-ready, more complete online</strong>: the ISO bundles KDE Plasma and the preinstalled software, so a usable system installs with no network. But most additional applications and third-party desktops require an <strong>internet connection</strong>. Confirm network access in campus or intranet environments.</p>
         </div>
         <div class="about-stats">
@@ -769,12 +770,12 @@ wsl -d linxira</code></pre>
     <div class="section">
       <div class="section-header">
         <h2 class="section-title">Software Ecosystem</h2>
-        <p class="section-subtitle">A curated catalog covering every step — daily and scientific</p>
+        <p class="section-subtitle">A curated catalog for daily use, development and agent workflows</p>
         <div class="section-divider"></div>
       </div>
       <a href="/en/docs/ecosystem/" class="ecosystem-link reveal">
         <h3>Browse the full catalog →</h3>
-        <p>{ecosystem.catalogTotal} catalog entries ({ecosystem.catalogReviewed} reviewed) in {ecosystem.catalogCategories} categories: browsers &amp; office, bioinformatics, container reproducibility, AI coding and more</p>
+        <p>{ecosystem.catalogTotal} catalog entries ({ecosystem.catalogReviewed} reviewed) in {ecosystem.catalogCategories} categories: browsers &amp; office, bioinformatics, container reproducibility, AI coding and agent workflows</p>
         <div class="ecosystem-tags">
           <span class="eco-tag">Containers</span><span class="eco-tag">Dev Tools</span><span class="eco-tag">Bioinformatics</span><span class="eco-tag">Scientific Computing</span><span class="eco-tag">AI Coding</span><span class="eco-tag">Office</span><span class="eco-tag">Gaming</span>
         </div>
@@ -799,7 +800,7 @@ wsl -d linxira</code></pre>
     <div class="section">
       <div class="release-card reveal">
         <h3>Release Status</h3>
-        <p>The <b>latest image batch</b> is complete: <b>{releases.iso.filename}</b> ({releases.iso.sizeHuman}) brings KDE to daily-driver status — terminal dispatch no longer crashes and updates heal a missing sync; COSMIC ships offline as the second first-class desktop, and the installer offers four profiles (Plasma / COSMIC / headless full / headless minimal). Zeta is temporarily not preinstalled; it returns to the package chain once the upstream binary settles. The <b>WSL image</b> ({releases.wsl.date}) is published alongside. Arch is a rolling release: old images are not retained or offered.</p>
+        <p>The <b>latest image batch</b> is complete: <b>{releases.iso.filename}</b> ({releases.iso.sizeHuman}) brings KDE to daily-driver status — terminal dispatch no longer crashes and updates heal a missing sync; COSMIC ships offline as the second first-class desktop, and the installer offers four profiles (Plasma / COSMIC / headless full / headless minimal). The product policy is now explicit: Zeta is bundled only with desktop editions through the <code>linxira-zeta</code> suite, while server/minimal and WSL do not install it; Bio SDK is never part of a default image. Check the download page for what a published image actually carries. The <b>WSL image</b> ({releases.wsl.date}) is published alongside. Arch is a rolling release: old images are not retained or offered.</p>
         <a href="/en/roadmap/" class="cta-ghost" style="padding:0.8rem 1.8rem;">View Roadmap →</a>
         <a href="/en/releases/" class="cta-ghost" style="padding:0.8rem 1.8rem;">Release Log</a>
         <a href="/en/gallery/" class="cta-ghost" style="padding:0.8rem 1.8rem;">Gallery</a>
