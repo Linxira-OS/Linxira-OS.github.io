@@ -2,65 +2,66 @@
 import PageLayout from "../../../components/PageLayout.astro";
 import DataStamp from "../../../components/DataStamp.astro";
 import { ecosystem } from "../../../data/ecosystem";
+import { releases } from "../../../data/releases";
 ---
 <PageLayout lang="en" active="roadmap" title="Roadmap — Linxira OS" maxWidth="900px">
     <h1>Roadmap</h1>
     <DataStamp lang="en" />
-    <p class="subtitle">An agent-native desktop — full regular desktop functionality, with agents working through the terminal, files and the catalog; headless mode and container reproducibility sit underneath.</p>
+    <p class="subtitle">An agent-native desktop — first make the desktop, terminal, catalog and permission boundaries solid; then make agent workflows a first-class part of the system. Headless mode and container reproducibility sit underneath.</p>
 
-    <h2>Current (2026.08 Experimental Stable)</h2>
+    <h2>Current ({releases.iso.label} test image)</h2>
     <div class="card">
-      <h3>First Experimental Stable released <span class="tag done">Done</span></h3>
+      <h3>Rolling test image <span class="tag todo">Testing</span></h3>
       <ul>
-        <li>{ecosystem.catalogTotal} catalog entries (catalog v3, 77 reviewed), {ecosystem.catalogCategories} categories — scientific computing and gaming (Steam + gaming foundation components) pre-selected</li>
-        <li>Dual kernels: linux (main) + linux-lts (fallback), flat GRUB menu defaulting to the latest kernel</li>
-        <li>Timeshift + grub-btrfs snapshot rollback, one-command setup: linxira-config timeshift enable</li>
-        <li>Container ecosystem default-on: Podman / Distrobox / Apptainer / Docker out of the box</li>
-        <li>Headless server mode: linxira-config headless on/off, zero desktop footprint, all RAM for compute</li>
-        <li>Desktop choice at install: KDE Plasma / server (no desktop)</li>
-        <li>Chinese input method auto-configured from install language (fcitx5)</li>
-        <li>Self-signed [linxira] repository + {ecosystem.packageTotal} first-party packages (19 join the pacman group linxira), including the official handbook (linxira-wiki), readable by humans and AI agents alike and installed offline with the ISO</li>
-        <li>Workspace guard: a root timer takes an independent recovery point of every registered workspace (including its .git) every 30 minutes; the installer can create a separate ext4 partition, and restore always writes to a new directory rather than over the live workspace</li>
-        <li>China mirror auto-fallback + [linxira] database pre-synced at install</li>
+        <li>Latest ISO <b>{releases.iso.label}</b> ({releases.iso.sizeHuman}), WSL <b>{releases.wsl.date}</b> ({releases.wsl.sizeHuman}). This is still a test image, not a stable release; run <code>linxira-update</code> once after installation.</li>
+        <li>Desktops: KDE Plasma is the primary desktop; COSMIC is the second desktop for early testing. The installer offers four profiles: Plasma / COSMIC / headless full / headless minimal.</li>
+        <li>{ecosystem.catalogTotal} catalog entries ({ecosystem.catalogReviewed} reviewed, catalog v{ecosystem.catalogVersion ?? 3}) across {ecosystem.catalogCategories} categories, covering daily use, development, AI, science and gaming.</li>
+        <li>The signed [linxira] repository carries {ecosystem.packageTotal} first-party packages, {ecosystem.groupTotal} of them in the pacman group <code>linxira</code>; the official Wiki is installed offline with the ISO.</li>
+        <li>Dual kernels (linux + linux-lts), Timeshift + grub-btrfs snapshot rollback, workspace guard, headless mode and automatic China mirror fallback.</li>
+        <li>Zeta / Bio SDK inclusion in the currently published image follows the download page and release notes. The next image is built with the “Zeta desktop-only, Bio SDK never bundled” policy.</li>
       </ul>
     </div>
 
-    <h2>Future releases (from source)</h2>
+    <h2>Next stage (agent-native)</h2>
     <div class="card">
-      <h3>Release path <span class="tag todo">In progress</span></h3>
+      <h3>Zeta reaches the desktop; the agent toolchain lands <span class="tag todo">In progress</span></h3>
       <ul>
-        <li>First Experimental Stable (2026-08-14) shipped; future releases built from source, no fixed date</li>
-        <li>Remaining Experimental Stable issues are closed incrementally as the rolling release continues</li>
+        <li>Zeta ships only with Plasma / COSMIC through the <code>linxira-zeta</code> suite; server, minimal installs and WSL explicitly exclude it.</li>
+        <li>Bio SDK is never part of a default image and is never auto-selected by the scientific or bioinformatics categories.</li>
+        <li>Shell defaults: Bash stays the login and script shell; Fish becomes the default for interactive KDE / COSMIC terminals. Chinese installs default to Fcitx5 + Rime (simplified Luna Pinyin).</li>
+        <li>Agents work through the terminal, files and the catalog; permission boundaries, snapshots and rollback sit underneath.</li>
       </ul>
     </div>
-
-    <h2>Next iterations</h2>
+    <div class="card">
+      <h3>Release quality gates <span class="tag done">Shipped</span></h3>
+      <ul>
+        <li>Packaged-catalog contract: download the released <code>linxira-catalog</code>, then verify every <code>included</code> artifact against the fixed manifests.</li>
+        <li>ISO unit tests plus the catalog-contract CI; WSL rootfs build / verify CI.</li>
+        <li>Future desktop images go through the same gates; no fixed release date.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Skills — cross-runtime skill platform <span class="tag todo">In progress</span></h3>
+      <p><code>linxira-skills</code> already has a distributable CLI and npm release chain. The next step is wiring skill discovery, installation and permissions into Zeta and system tools.</p>
+    </div>
     <div class="card">
       <h3>Pulse — system-level AI assistant <span class="tag plan">Planned</span></h3>
       <p>An always-on, system-level AI assistant and runtime (native Rust), working alongside the Zeta coding agent and the skills platform.</p>
     </div>
     <div class="card">
-      <h3>Skills — cross-runtime skill platform <span class="tag plan">Planned</span></h3>
-      <p>A cross-runtime skill distribution platform for research, engineering and execution workflows — system capabilities that can be reused and shared.</p>
+      <h3>First-party tools rolling into the ISO <span class="tag todo">Ongoing</span></h3>
+      <p>Welcome, Config Hub, Update, Package Center, Gaming Manager, Kernel Manager, Hardware Driver Manager, Recovery Diagnostics, Crash Watch and Completion Agent are already in the package chain; ISO integration and agent capabilities continue.</p>
     </div>
     <div class="card">
-      <h3>Standalone docs site <span class="tag plan">Planned</span></h3>
-      <p>linxira-wiki: an official docs site covering only Linxira-specific features, complementary to upstream Arch documentation.</p>
-    </div>
-    <div class="card">
-      <h3>First-party tools rolling into the ISO <span class="tag plan">Planned</span></h3>
-      <p>Gaming manager, kernel manager, completion agent, recovery diagnostics, package center and other initiated tools ship in the ISO over time.</p>
-    </div>
-    <div class="card">
-      <h3>Adopting Linxira onto an existing Arch <span class="tag plan">Planned</span></h3>
-      <p>Turn a machine that already runs Arch into Linxira from the command line. The pure-Arch baseline already ships with "Server · pure-Arch minimal install"; what is missing is the entry point. We plan to reuse the existing transaction backend (plan → confirm → apply → receipt), probe bootloader, filesystem and desktop conflicts read-only first, and refuse rather than convert halfway. A bootloader change is always a separate confirmation. <a href="/en/blog/arch-adoption/">Read the design note →</a></p>
+      <h3>Adopting Linxira onto an existing Arch <span class="tag plan">Design</span></h3>
+      <p>Turn a machine that already runs Arch into Linxira from the command line. The pure-Arch baseline already ships as “headless minimal”; what is missing is the entry point. We plan to reuse the existing transaction backend (plan → confirm → apply → receipt), probe bootloader, filesystem and desktop conflicts read-only first, and refuse rather than convert halfway. A bootloader change is always a separate confirmation. <a href="/en/blog/arch-adoption/">Read the design note →</a></p>
     </div>
 
     <h2>Long-term goals (long horizon)</h2>
     <p class="card" style="color:var(--t-text-muted);font-size:0.9rem;">These directions are harder — we study them step by step, with no timetable.</p>
     <div class="card">
       <h3>Image slimming <span class="tag plan">Long-term</span></h3>
-      <p>Image size 4.6G → 2.5-3G (GNOME online-only, Plasma stays offline-installable).</p>
+      <p>Reduce the image from {releases.iso.sizeHuman} toward 2.5–3G: keep Plasma / COSMIC offline-installable and move other desktops online-only.</p>
     </div>
     <div class="card">
       <h3>Memory optimization <span class="tag plan">Long-term</span></h3>
@@ -84,7 +85,7 @@ import { ecosystem } from "../../../data/ecosystem";
     </div>
     <div class="card">
       <h3>Full multi-desktop selection <span class="tag plan">Long-term</span></h3>
-      <p>Full multi-desktop selection at install time (KDE / GNOME / more), with desktop environments and tiling window managers managed separately.</p>
+      <p>More desktop choices beyond Plasma / COSMIC, with desktop environments and tiling window managers managed separately.</p>
     </div>
 
     <h2>Later plans (post-release)</h2>

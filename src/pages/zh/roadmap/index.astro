@@ -2,64 +2,66 @@
 import PageLayout from "../../../components/PageLayout.astro";
 import DataStamp from "../../../components/DataStamp.astro";
 import { ecosystem } from "../../../data/ecosystem";
+import { releases } from "../../../data/releases";
 ---
 <PageLayout lang="zh" active="roadmap" title="发展路线 — Linxira OS" maxWidth="900px">
     <h1>发展路线</h1>
     <DataStamp lang="zh" />
-    <p class="subtitle">Agent 原生桌面 —— 常规桌面功能完整保留，Agent 通过终端、文件与软件目录参与工作；无头模式与容器复现作为底层能力。</p>
+    <p class="subtitle">Agent 原生桌面 —— 先把桌面、终端、软件目录与权限边界做稳，再把 Agent 工作流放进系统的一等位置；无头模式与容器复现作为底层能力。</p>
 
-    <h2>当前状态（2026.08 实验性正式版）</h2>
+    <h2>当前状态（{releases.iso.label} 测试镜像）</h2>
     <div class="card">
-      <h3>首个实验性正式版已发布 <span class="tag done">已完成</span></h3>
+      <h3>滚动测试镜像 <span class="tag todo">测试中</span></h3>
       <ul>
-        <li>{ecosystem.catalogTotal} 条软件目录（catalog v3，77 条已审核），{ecosystem.catalogCategories} 大分类——科学计算与游戏（Steam + 游戏基础组件）默认装载</li>
-        <li>双内核：linux（主）+ linux-lts（兜底），GRUB 平铺菜单默认最新内核</li>
-        <li>Timeshift + grub-btrfs 快照回滚，一键配置：linxira-config timeshift enable</li>
-        <li>自研签名仓库 [linxira] + {ecosystem.packageTotal} 个自研包（其中 19 个并入 pacman 组 linxira）（含官方手册 linxira-wiki，人与 AI 同等可读，随 ISO 离线安装）</li>
-        <li>工作区守护：root 定时器每 30 分钟为已登记工作区生成独立恢复点（含 .git），装机可选建独立 ext4 分区，恢复永远写入新目录不覆盖原工作区</li>
-        <li>无头服务器模式：linxira-config headless on/off，桌面零占用、内存全给计算</li>
-        <li>桌面选择：KDE Plasma / 服务器（无桌面）安装时二选一</li>
-        <li>中文输入法按安装语言自动配置（fcitx5）</li>
-        <li>中国镜像自动 fallback + [linxira] 数据库安装期预同步</li>
+        <li>最新 ISO <b>{releases.iso.label}</b>（{releases.iso.sizeHuman}），WSL <b>{releases.wsl.date}</b>（{releases.wsl.sizeHuman}）；当前仍是测试镜像，不宣称稳定版，安装后先执行一次 <code>linxira-update</code>。</li>
+        <li>桌面：KDE Plasma 为主力，COSMIC 作为第二桌面提供（尝鲜）；安装器提供 Plasma / COSMIC / 无桌面（完整）/ 无桌面（超精简）四档。</li>
+        <li>{ecosystem.catalogTotal} 条软件目录（{ecosystem.catalogReviewed} 条已审核，catalog v{ecosystem.catalogVersion ?? 3}），{ecosystem.catalogCategories} 个分类，覆盖日常、开发、AI、科研与游戏。</li>
+        <li>自研签名仓库 [linxira] + {ecosystem.packageTotal} 个自研包，其中 {ecosystem.groupTotal} 个并入 pacman 组 linxira；官方 Wiki 随 ISO 离线安装。</li>
+        <li>双内核（linux + linux-lts）、Timeshift + grub-btrfs 快照回滚、工作区守护、无头模式、中国镜像自动 fallback。</li>
+        <li>当前已发布镜像的 Zeta / Bio SDK 附带状态以下载页和发布说明为准；下一镜像按「Zeta 仅桌面、Bio SDK 不预装」的策略构建。</li>
       </ul>
     </div>
 
-    <h2>后续版本（源码自建）</h2>
+    <h2>下一阶段（Agent 原生）</h2>
     <div class="card">
-      <h3>发布路径 <span class="tag todo">实施中</span></h3>
+      <h3>Zeta 进入桌面，Agent 工具链就位 <span class="tag todo">进行中</span></h3>
       <ul>
-        <li>首个实验性正式版（2026.08.14）已交付；后续版本由源码自建，不预设固定发布日期</li>
-        <li>实验性正式版遗留问题逐项收敛，滚动推进后续版本</li>
+        <li>Zeta 仅通过 <code>linxira-zeta</code> 全家桶随 Plasma / COSMIC 安装；服务器、最小安装和 WSL 明确不装。</li>
+        <li>Bio SDK 不进入任何默认镜像，也不因「科学计算」「生物信息」等分类被自动选中。</li>
+        <li>终端默认：Bash 继续作为登录与脚本 shell，Fish 作为 KDE / COSMIC 交互终端的默认；中文安装默认 Fcitx5 + Rime（简体 Luna Pinyin）。</li>
+        <li>Agent 通过终端、文件与软件目录参与工作；权限边界、快照与回滚由系统兜底。</li>
       </ul>
     </div>
-
-    <h2>后续迭代</h2>
+    <div class="card">
+      <h3>发布质量门禁 <span class="tag done">已落地</span></h3>
+      <ul>
+        <li>打包目录契约检查：下载实际发布的 <code>linxira-catalog</code> 包，校验其中标记为 included 的软件是否都存在于固定清单。</li>
+        <li>ISO 单元测试 + catalog contract CI；WSL rootfs 的 build / verify CI。</li>
+        <li>后续桌面镜像通过同一套门禁再构建，不预设发布日期。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Skills — 跨运行时技能平台 <span class="tag todo">进行中</span></h3>
+      <p><code>linxira-skills</code> 已有可分发 CLI 与 npm 发布链；下一步是把技能发现、安装与权限模型接进 Zeta 和系统工具。</p>
+    </div>
     <div class="card">
       <h3>Pulse — 系统级 AI 助手 <span class="tag plan">规划中</span></h3>
       <p>常驻系统级 AI 助手与运行时（Rust 原生），与 Zeta 编码代理、技能平台协同工作。</p>
     </div>
     <div class="card">
-      <h3>Skills — 跨运行时技能平台 <span class="tag plan">规划中</span></h3>
-      <p>研究、工程与执行工作流的跨运行时技能分发平台，让系统能力可以复用与共享。</p>
+      <h3>自研工具持续集成 <span class="tag todo">进行中</span></h3>
+      <p>Welcome、Config Hub、Update、Package Center、Gaming Manager、Kernel Manager、Hardware Driver Manager、Recovery Diagnostics、Crash Watch、Completion Agent 已进入包链；后续继续补齐 ISO 集成与 Agent 能力。</p>
     </div>
     <div class="card">
-      <h3>独立文档站 <span class="tag plan">规划中</span></h3>
-      <p>linxira-wiki：仅记录 Linxira 独有特性的官方文档站，与上游 Arch 文档互补。</p>
-    </div>
-    <div class="card">
-      <h3>自研工具持续集成 <span class="tag plan">规划中</span></h3>
-      <p>游戏管理、内核管理、补全代理、恢复诊断、应用中心等已立项工具陆续进入 ISO。</p>
-    </div>
-    <div class="card">
-      <h3>Arch 就地接管 <span class="tag plan">规划中</span></h3>
-      <p>让一台已经跑着 Arch 的机器用命令行变成 Linxira：纯 Arch 基线已在「服务器 · 纯 Arch 最小安装」里落地，缺的是入口。计划复用现成的事务后端（plan → 确认 → 执行 → 凭据），先只读探测引导器、文件系统与桌面冲突，再决定是否接管；引导器改动永远单独确认。<a href="/zh/blog/arch-adoption/">详见设计说明 →</a></p>
+      <h3>Arch 就地接管 <span class="tag plan">设计阶段</span></h3>
+      <p>让一台已经跑着 Arch 的机器用命令行变成 Linxira：纯 Arch 基线已在「无桌面 · 超精简」里落地，缺的是入口。计划复用现成的事务后端（plan → 确认 → 执行 → 凭据），先只读探测引导器、文件系统与桌面冲突，再决定是否接管；引导器改动永远单独确认。<a href="/zh/blog/arch-adoption/">详见设计说明 →</a></p>
     </div>
 
     <h2>长期目标（长线研究）</h2>
     <p class="card" style="color:var(--t-text-muted);font-size:0.9rem;">以下方向难度较高，需要逐步研究、一步一步推进，不设时间表。</p>
     <div class="card">
       <h3>镜像瘦身 <span class="tag plan">长期</span></h3>
-      <p>镜像体积 4.6G → 2.5-3G（GNOME 改在线安装，Plasma 保持离线可装）。</p>
+      <p>镜像体积从 {releases.iso.sizeHuman} 继续压缩到 2.5–3G：Plasma / COSMIC 保持离线可装，其他桌面改在线安装。</p>
     </div>
     <div class="card">
       <h3>内存优化 <span class="tag plan">长期</span></h3>
@@ -83,7 +85,7 @@ import { ecosystem } from "../../../data/ecosystem";
     </div>
     <div class="card">
       <h3>多桌面完整选择 <span class="tag plan">长期</span></h3>
-      <p>安装时提供完整的多桌面选择（KDE / GNOME / 更多），桌面环境与平铺窗口管理器分类管理。</p>
+      <p>在 Plasma / COSMIC 之外提供更多桌面选择，桌面环境与平铺窗口管理器分类管理。</p>
     </div>
 
     <h2>后期计划（发布后）</h2>
