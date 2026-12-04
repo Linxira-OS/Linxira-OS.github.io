@@ -632,6 +632,7 @@ order: 1
 <h3>Linxira 生物计算套件</h3>
 <div class="pkg">linxira-bio-sdk</div>
 <p>本地优先生信计算套件：Rust 引擎 + CLI/UI，数据不出本机；含转录组定量与可复现基准管线。</p>
+<span class="tag">不预装</span>
 
 </div>
 </div>

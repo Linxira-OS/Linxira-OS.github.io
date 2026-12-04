@@ -131,6 +131,16 @@ order: 0
 </div>
 </div>
 
+<h2>Product inclusion policy</h2>
+<p>What an image carries follows the <strong>installation scope</strong>, not whether a user selects a software category. Zeta and Bio SDK are independent products: Zeta follows the desktop edition only, and Bio SDK is never part of a default image.</p>
+<table>
+<tr><th>Product</th><th>Desktop edition (Plasma / COSMIC)</th><th>Headless (full / minimal)</th><th>WSL</th><th>Distribution</th></tr>
+<tr><td>Zeta</td><td><strong>Bundled</strong> as the <code>linxira-zeta</code> suite: meta package + <code>linxira-zeta-c-bin</code> + <code>linxira-zeta-ide</code></td><td>Not bundled</td><td>Not bundled</td><td>Built into the desktop image; elsewhere install npm <code>@linxiraos/zeta</code></td></tr>
+<tr><td>Bio SDK</td><td>Not bundled</td><td>Not bundled</td><td>Not bundled</td><td>Install from Bioconda / PyPI / GitHub Releases</td></tr>
+</table>
+<p>The <code>linxira-zeta-c-bin</code> payload alone is on the order of 300 MiB installed (~194 MiB compressed), and the IDE adds about 19 MiB compressed. Shipping the suite in server, minimal or WSL images would inflate every release for no benefit. The desktop image therefore carries the complete bundle, while non-desktop scopes explicitly exclude it. Zeta Terminal remains opt-in and is not part of the default bundle.</p>
+<p style="font-size:0.9rem;color:var(--t-text-muted);">This describes the build policy. If an already-published image predates it, the <a href="/en/download/">download page</a> and release notes remain authoritative; the next desktop image is built with this policy.</p>
+
 <h2>Design principles</h2>
 <ul style="color:#94a3b8; margin:0.5rem 0 1rem 1.5rem;">
 <li><strong>Read-only first</strong>: detectors and diagnostics are read-only; mutations go through a controlled backend.</li>

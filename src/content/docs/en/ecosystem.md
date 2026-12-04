@@ -632,6 +632,7 @@ order: 1
 <h3>Linxira Bio SDK</h3>
 <div class="pkg">linxira-bio-sdk</div>
 <p>Local-first bioinformatics toolkit: Rust engine with CLI and UI, data never leaves the machine.</p>
+<span class="tag">Not bundled</span>
 
 </div>
 </div>

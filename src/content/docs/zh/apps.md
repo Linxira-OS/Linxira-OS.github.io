@@ -131,6 +131,16 @@ order: 0
 </div>
 </div>
 
+<h2>产品附带策略</h2>
+<p>镜像带什么由<strong>安装范围</strong>决定，不由用户是否勾选某个软件分类决定。Zeta 与 Bio SDK 都是独立产品：前者只跟桌面版走，后者不进入任何默认镜像。</p>
+<table>
+<tr><th>产品</th><th>桌面版（Plasma / COSMIC）</th><th>无桌面（完整 / 最小）</th><th>WSL</th><th>分发方式</th></tr>
+<tr><td>Zeta</td><td><strong>预装</strong> <code>linxira-zeta</code> 全家桶：元包 + <code>linxira-zeta-c-bin</code> + <code>linxira-zeta-ide</code></td><td>不预装</td><td>不预装</td><td>桌面镜像内置；其他场景可自行安装 npm <code>@linxiraos/zeta</code></td></tr>
+<tr><td>Bio SDK</td><td>不预装</td><td>不预装</td><td>不预装</td><td>Bioconda / PyPI / GitHub Releases，按上游说明安装</td></tr>
+</table>
+<p>仅 <code>linxira-zeta-c-bin</code> 的安装体积就在 300 MiB 量级（压缩包约 194 MiB），IDE 再增加约 19 MiB 压缩体积；把整套放进服务器、最小安装或 WSL 会让每个 release 无谓膨胀。因此桌面镜像携带完整套件，非桌面范围显式排除。Zeta Terminal 仍按需安装，不默认入包。</p>
+<p style="font-size:0.9rem;color:var(--t-text-muted);">本文描述构建策略。当前已发布镜像如果早于该策略，附带状态以<a href="/zh/download/">下载页</a>和发布说明为准；下一次桌面镜像按此策略构建。</p>
+
 <h2>设计原则</h2>
 <ul style="color:#94a3b8; margin:0.5rem 0 1rem 1.5rem;">
 <li><strong>只读优先</strong>：检测器与诊断只读，修改一律走受控后端。</li>
