@@ -74,7 +74,7 @@ cd linxira-iso-direct
 <li>Fresh Shelly profiles leave AUR, Flatpak, AppImage, and background tray checks disabled; enabling background checks does not enable or query another source.</li>
 <li>The current Calamares slice supports an unencrypted, GPT, Btrfs installation with the documented subvolumes, including GRUB, <code>linux</code> plus <code>linux-lts</code>, Plasma, and Shelly.</li>
 <li>The installer uses a fixed offline Plasma baseline plus a reviewed offline candidate manifest; the install-time online transaction runs against core/extra/multilib only, and the official <code>[linxira]</code> repository is appended to the target only after it, so installation never depends on linxira-os.github.io availability.</li>
-<li>Image size target is 2.5–4.3 GB (currently ~4.3 GB = ~2.1 GB system + ~2.2 GB offline package source); the offline-install capability must not be traded away.</li>
+<li>Image size target is 2.5–5.6 GB (the current published image is 5.54 GB; the live system, dual kernels and the embedded offline package source account for the size); the offline-install capability must not be traded away.</li>
 </ul>
 
 <h2>4. Artifacts and verification</h2>
@@ -82,15 +82,15 @@ cd linxira-iso-direct
 
 ```
 out/
-├── linxira-2026.10.27-r4-x86_64.iso
-└── linxira-2026.10.27-r4-x86_64.iso.sha256
+├── linxira-2026.12.05-x86_64.iso
+└── linxira-2026.12.05-x86_64.iso.sha256
 ```
 
 <p>Verify a build artifact:</p>
 
 ```
 cd out
-sha256sum -c linxira-2026.10.27-r4-x86_64.iso.sha256
+sha256sum -c linxira-2026.12.05-x86_64.iso.sha256
 ```
 
 <p>Released images live in the <code>iso-release/</code> directory with a <code>SHA256SUMS</code> manifest, one line per image in the form <code>&lt;sha256 hash&gt;&nbsp;&nbsp;linxira-YYYY.MM.DD-x86_64.iso</code>.</p>

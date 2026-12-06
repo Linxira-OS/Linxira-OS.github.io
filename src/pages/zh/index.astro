@@ -815,7 +815,7 @@ wsl -d linxira</code></pre>
     <div class="section">
       <div class="release-card glass reveal">
         <h3>发布状态</h3>
-        <p><b>最新镜像批次</b>已完成：<b>{releases.iso.filename}</b>（{releases.iso.sizeHuman}）把 KDE 桌面补到日常可用——终端派发不再闪退、更新能在缺源时自愈；COSMIC 作为第二个一等桌面随盘离线提供，安装器可选 Plasma / COSMIC / 无桌面（完整 / 超精简）四档。产品附加策略已明确：Zeta 仅桌面版通过 <code>linxira-zeta</code> 全家桶预装，服务器/最小安装和 WSL 不装；Bio SDK 不进入任何默认镜像。当前已发布镜像的附带状态以下载页为准。<b>WSL 镜像</b>（{releases.wsl.date}）同步发布。Arch 为滚动更新，旧镜像不保留、不提供下载。</p>
+        <p><b>最新镜像批次</b>已完成：<b>{releases.iso.filename}</b>（{releases.iso.sizeHuman}）修复 Plasma 安装失败：catalog 3.6.1 把 <code>plasma-login-manager</code> 纳入 <code>desktop-plasma</code>，安装器不再报 <code>display manager unit is missing: plasmalogin.service</code>；中文安装继续默认启用 Fcitx5/Rime，Calamares 3.3.14-19 保持 <code>noexpand</code> 800x520 品牌布局。本版仍为测试镜像：GUI 安装与 UEFI 启动仍需实机复测。产品附加策略已明确：Zeta 仅桌面版通过 <code>linxira-zeta</code> 全家桶预装，服务器/最小安装和 WSL 不装；Bio SDK 不进入任何默认镜像。当前已发布镜像的附带状态以下载页为准。<b>WSL 镜像</b>（{releases.wsl.date}）同步发布。Arch 为滚动更新，旧镜像不保留、不提供下载。</p>
         <a href="/zh/roadmap/" class="cta-ghost" style="padding:0.8rem 1.8rem;">查看发布路线图 →</a>
         <a href="/zh/releases/" class="cta-ghost" style="padding:0.8rem 1.8rem;">发布日志</a>
         <a href="/zh/gallery/" class="cta-ghost" style="padding:0.8rem 1.8rem;">亮点画廊</a>

@@ -4,7 +4,7 @@ import { releases } from "../../../data/releases";
 ---
 <PageLayout lang="en" active="roadmap" title="Release Log — Linxira OS" maxWidth="860px">
   <h1>Release Log</h1>
-  <p class="subtitle">Released ISO builds. The current image is {releases.iso.label}, with the next build expected in November; Arch is a rolling release, so old images are never retained — only their SHA256 is recorded. After installing, run <code>linxira-update</code> once on first boot into the installed system.</p>
+  <p class="subtitle">Released ISO builds. The current image is {releases.iso.label}; the next build follows the 25–45 day cadence. Arch is a rolling release, so old images are never retained — only their SHA256 is recorded. After installing, run <code>linxira-update</code> once on first boot into the installed system.</p>
   <div class="section-divider"></div>
 
   <div class="rel-item reveal">
@@ -14,18 +14,18 @@ import { releases } from "../../../data/releases";
     </div>
     <div class="rel-meta">{releases.iso.date} · {releases.iso.sizeHuman} · SHA256 <code class="sha">{releases.iso.sha256}</code></div>
     <ul>
-      <li><b>GRUB environment block moved to the ESP</b>: UEFI installs use <code>EFI/linxira/grubenv</code>, so btrfs <code>/boot/grub/grubenv</code> no longer triggers <code>sparse file not allowed</code></li>
-      <li><b>No btrfs env recreation</b>: <code>GRUB_DEFAULT=0</code> prevents <code>grub-mkconfig</code> from creating a btrfs env via <code>grub-editenv - list</code>; <code>02_linxira-env</code> reads the last selection from the ESP</li>
-      <li><b>Two final guards</b>: cleanup now runs after every <code>grub-mkconfig</code>, and <code>linxiravalidate</code> removes and verifies the btrfs env one last time</li>
-      <li><b>BIOS installs</b>: no btrfs env is created and savedefault is disabled, avoiding the same first-boot sparse error; the tradeoff is no last-selection memory</li>
+      <li><b>Fixed the Plasma install failure</b>: catalog 3.6.1 adds <code>plasma-login-manager</code> to <code>desktop-plasma</code>, so the installer no longer aborts with <code>display manager unit is missing: plasmalogin.service</code></li>
+      <li><b>Catalog package</b>: <code>linxira-catalog 3.6.1-1</code>, source <code>9c3bfd2</code>; the artifact also includes <code>plasma-meta</code> and drops <code>sddm</code></li>
+      <li><b>Chinese input</b>: Fcitx5 + Rime are enabled by default for Chinese installs, with Rime/Luna Pinyin and <code>ActiveByDefault=True</code></li>
+      <li><b>Installer</b>: Calamares 3.3.14-19; branding keeps the <code>noexpand</code> 800x520 layout</li>
       <li>Still a test image; run <code>linxira-update</code> once after first boot</li>
     </ul>
     <div class="rel-note">
       <p><b>Notes for this build</b></p>
       <ul>
-        <li><b>No real hardware boot test yet</b>: r2 passed build, static checks, and CI; UEFI boot, ESP env writes, and last-selection behavior still need real-machine confirmation</li>
-        <li><b>Test image</b>: not claimed stable; use on a test machine and run <code>linxira-update</code> once after first boot</li>
-        <li>If <code>sparse file not allowed</code> still appears, provide <code>cat /etc/linxira-release</code>, <code>findmnt /boot/efi</code>, <code>grub-editenv /boot/efi/EFI/linxira/grubenv list</code>, and <code>ls -l /boot/grub/grubenv</code></li>
+        <li><b>Verification</b>: 238 ISO tests passed and 9 skipped; the catalog, offline repository and <code>plasmalogin.service</code> were checked directly; <code>sha256sum -c</code> passed</li>
+        <li><b>Not tested on real hardware yet</b>: no Hyper-V GUI install or UEFI boot test was run; the installer package-selection chain is verified, but GUI installation still needs a real-machine retest</li>
+        <li><b>Test image</b>: not claimed stable; older ISOs do not receive the catalog fix — reinstall with this image if affected</li>
       </ul>
     </div>
   </div>
@@ -41,7 +41,7 @@ import { releases } from "../../../data/releases";
     <p><b>COSMIC desktop: upgrade Welcome and Update manually first</b></p>
     <p>Older Welcome builds gate the Config CLI button on Konsole, so it is grayed out on a COSMIC install that only has <code>cosmic-term</code>; the older <code>linxira-update</code> launcher may also do nothing. Open a terminal (<code>cosmic-term</code>) after first boot and run:</p>
     <pre><code>sudo pacman -Syu --needed linxira-welcome linxira-update</code></pre>
-    <p>This refreshes the repositories and upgrades both system tools (targets: Welcome <code>1.2.6</code>, Update <code>0.1.14</code>). Close and reopen Welcome afterwards. Other non-Linxira system tools do not need this update to remain usable, but keeping the system updated is still recommended.</p>
+    <p>This refreshes the repositories and upgrades both system tools (targets: Welcome <code>1.2.7</code>, Update <code>0.1.15</code>). Close and reopen Welcome afterwards. Other non-Linxira system tools do not need this update to remain usable, but keeping the system updated is still recommended.</p>
   </div>
 
   <h2>Cadence and update frequency</h2>
@@ -49,9 +49,11 @@ import { releases } from "../../../data/releases";
   <table class="hist-table">
     <thead><tr><th>Series</th><th>Build date</th><th>Since previous in series</th><th>Type</th><th>Cloud</th></tr></thead>
     <tbody>
-      <tr><td>ISO</td><td>{releases.iso.date}</td><td>Same day</td><td>Fix round r2 (current)</td><td class="cur">Released</td></tr>
-      <tr><td>ISO</td><td>2026-10-26</td><td>26 days</td><td>Monthly image</td><td>Deleted</td></tr>
-      <tr><td>WSL</td><td>{releases.wsl.date}</td><td>26 days</td><td>WSL image (current)</td><td class="cur">Released</td></tr>
+      <tr><td>ISO</td><td>{releases.iso.date}</td><td>35 days</td><td>Fix round: catalog 3.6.1 (current)</td><td class="cur">Released</td></tr>
+      <tr><td>ISO</td><td>2026-10-31</td><td>4 days</td><td>Fix round r2 (GRUB env)</td><td>Deleted</td></tr>
+      <tr><td>ISO</td><td>2026-10-27</td><td>27 days</td><td>Monthly image r4</td><td>Deleted</td></tr>
+      <tr><td>WSL</td><td>{releases.wsl.date}</td><td>40 days</td><td>WSL image (current)</td><td class="cur">Released</td></tr>
+      <tr><td>WSL</td><td>2026-10-25</td><td>26 days</td><td>WSL v1.2</td><td>Deleted</td></tr>
       <tr><td>ISO</td><td>2026-09-30</td><td>1 day</td><td>Fix round r17</td><td>Deleted</td></tr>
       <tr><td>WSL</td><td>2026-09-29</td><td>—</td><td>WSL v1.1</td><td>Deleted</td></tr>
       <tr><td>ISO</td><td>2026-09-29</td><td>8 days</td><td>Fix rounds r12–r14</td><td>Deleted</td></tr>
@@ -65,7 +67,8 @@ import { releases } from "../../../data/releases";
   <table class="hist-table">
     <thead><tr><th>Version</th><th>Date</th><th>Size</th><th>SHA256</th><th>Status</th></tr></thead>
     <tbody>
-      <tr><td>linxira-2026.10.26</td><td>2026-10-26</td><td>5.33 GB</td><td><code>6dff5dc7…</code></td><td>Deleted</td></tr>
+      <tr><td>linxira-2026.10.31-r2</td><td>2026-10-31</td><td>5.35 GB</td><td><code>e638c147…</code></td><td>Deleted</td></tr>
+      <tr><td>linxira-2026.10.27-r4</td><td>2026-10-27</td><td>5.34 GB</td><td><code>9f62b11f…</code></td><td>Deleted</td></tr>
       <tr><td>{releases.wsl.filename.replace('-x86_64.tar.gz', '')}</td><td>{releases.wsl.date}</td><td>{releases.wsl.sizeHuman}</td><td><code>{releases.wsl.sha256Short}</code></td><td class="cur">Latest (kept)</td></tr>
       <tr><td>linxira-2026.09.30-r17</td><td>2026-09-30</td><td>5.14 GB</td><td><code>9162b270…</code></td><td>Deleted</td></tr>
       <tr><td>linxira-2026.09.29-r14</td><td>2026-09-29</td><td>5.15 GB</td><td><code>f9413317…</code></td><td>Deleted</td></tr>
@@ -77,7 +80,7 @@ import { releases } from "../../../data/releases";
       <tr><td>linxira-2026.08.14</td><td>2026-08-14</td><td>4.79 GB</td><td><code>b85ffcea…</code></td><td>Deleted</td></tr>
     </tbody>
   </table>
-  <p style="font-size:0.85rem;color:var(--faint);">The 2026-10-26 series went through five incremental builds (installer 134 fix, build-time expected versions, unified boot branding); only the final build of a series is published, intermediate builds are not distributed.</p>
+  <p style="font-size:0.85rem;color:var(--faint);">2026.10.31-r2 was the GRUB environment-block fix; 2026.12.05 is the catalog 3.6.1 Plasma login-manager fix. Only the final image of a series is published; intermediate builds are not distributed.</p>
 <p style="font-size:0.85rem;color:var(--faint);">2026-08-14 is the earliest test build: features were incomplete — it only validated that installation completes and that some first-party system software starts.</p>
 
   <h2>Internal builds (never uploaded)</h2>

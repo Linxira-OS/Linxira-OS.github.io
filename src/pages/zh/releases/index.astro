@@ -4,7 +4,7 @@ import { releases } from "../../../data/releases";
 ---
 <PageLayout lang="zh" active="roadmap" title="发布日志 — Linxira OS" maxWidth="860px">
   <h1>发布日志</h1>
-  <p class="subtitle">已发布 ISO 构建记录。当前镜像 {releases.iso.label}，下一版预计 11 月内构建；Arch 为滚动发行，旧镜像一律不保留，只登记 SHA256。安装完成后首次进入正式系统，先执行一次 <code>linxira-update</code>。</p>
+  <p class="subtitle">已发布 ISO 构建记录。当前镜像 {releases.iso.label}；下一版遵循 25–45 天的构建节奏。Arch 为滚动发行，旧镜像一律不保留，只登记 SHA256。安装完成后首次进入正式系统，先执行一次 <code>linxira-update</code>。</p>
   <div class="section-divider"></div>
 
   <div class="rel-item reveal">
@@ -14,18 +14,18 @@ import { releases } from "../../../data/releases";
     </div>
     <div class="rel-meta">{releases.iso.date} · {releases.iso.sizeHuman} · SHA256 <code class="sha">{releases.iso.sha256}</code></div>
     <ul>
-      <li><b>GRUB 环境块改到 ESP</b>：UEFI 使用 <code>EFI/linxira/grubenv</code>，不再让 btrfs <code>/boot/grub/grubenv</code> 触发 <code>sparse file not allowed</code></li>
-      <li><b>从源头阻止 btrfs env 重建</b>：<code>GRUB_DEFAULT=0</code>，避免 <code>grub-mkconfig</code> 执行 <code>grub-editenv - list</code> 时自动创建 btrfs env；<code>02_linxira-env</code> 从 ESP 读取上次选择</li>
-      <li><b>安装末双重兜底</b>：清理脚本移到所有 <code>grub-mkconfig</code> 之后，<code>linxiravalidate</code> 再做最后删除与校验</li>
-      <li><b>BIOS 安装</b>：不再创建 btrfs env，同时关闭 savedefault，避免同样的首启 sparse 报错；代价是不记忆上次选择</li>
+      <li><b>修复 Plasma 安装失败</b>：catalog 3.6.1 把 <code>plasma-login-manager</code> 纳入 <code>desktop-plasma</code>，安装器不再报 <code>display manager unit is missing: plasmalogin.service</code></li>
+      <li><b>Catalog 包</b>：<code>linxira-catalog 3.6.1-1</code>，源码提交 <code>9c3bfd2</code>；同时包含 <code>plasma-meta</code>，不再包含 <code>sddm</code></li>
+      <li><b>中文输入法</b>：中文安装默认启用 Fcitx5 + Rime，启用 Rime / 简体 Luna Pinyin，并写入 <code>ActiveByDefault=True</code></li>
+      <li><b>安装器</b>：Calamares 3.3.14-19；品牌页保持 <code>noexpand</code> 800x520 布局</li>
       <li>本版仍为测试镜像；安装完成后先执行一次 <code>linxira-update</code></li>
     </ul>
     <div class="rel-note">
       <p><b>本版说明</b></p>
       <ul>
-        <li><b>未实机验证</b>：r2 已完成构建、静态检查与 CI；UEFI 启动、ESP env 写入与「上次选择」仍需实机确认</li>
-        <li><b>测试镜像</b>：当前仍不宣称稳定版；建议只在测试机使用，并在首次进入系统后执行一次 <code>linxira-update</code></li>
-        <li>若仍出现 <code>sparse file not allowed</code>，请提供 <code>cat /etc/linxira-release</code>、<code>findmnt /boot/efi</code> 和 <code>grub-editenv /boot/efi/EFI/linxira/grubenv list</code> 的输出</li>
+        <li><b>验证</b>：ISO 测试 238 通过、9 跳过；catalog、离线仓库与 <code>plasmalogin.service</code> 已直接核对；<code>sha256sum -c</code> 通过</li>
+        <li><b>尚未实机验证</b>：本轮没有做 Hyper-V GUI 安装或 UEFI 启动测试；安装器选包链路已验证，GUI 安装仍需实机复测</li>
+        <li><b>测试镜像</b>：不宣称稳定版；旧 ISO 不会获得此 catalog 修复，受影响的安装请使用本版重装</li>
       </ul>
     </div>
   </div>
@@ -41,7 +41,7 @@ import { releases } from "../../../data/releases";
     <p><b>COSMIC 桌面：先手动升级 Welcome 和 Update</b></p>
     <p>旧版 Welcome 的 Config CLI 按钮会检查 Konsole，在只有 <code>cosmic-term</code> 的 COSMIC 安装上会置灰；旧版 <code>linxira-update</code> 的启动按钮也可能没有反应。进入系统后先打开一个终端（<code>cosmic-term</code>），执行：</p>
     <pre><code>sudo pacman -Syu --needed linxira-welcome linxira-update</code></pre>
-    <p>这会刷新仓库并升级这两个系统工具（目标版本：Welcome <code>1.2.6</code>、Update <code>0.1.14</code>），完成后关闭并重新打开 Welcome。其他非 Linxira 系统工具是否更新不影响日常使用，但仍建议保持系统更新。</p>
+    <p>这会刷新仓库并升级这两个系统工具（目标版本：Welcome <code>1.2.7</code>、Update <code>0.1.15</code>），完成后关闭并重新打开 Welcome。其他非 Linxira 系统工具是否更新不影响日常使用，但仍建议保持系统更新。</p>
   </div>
 
   <h2>发布节奏与更新频次</h2>
@@ -49,9 +49,11 @@ import { releases } from "../../../data/releases";
   <table class="hist-table">
     <thead><tr><th>系列</th><th>构建日期</th><th>距同系列上一版</th><th>类型</th><th>云端</th></tr></thead>
     <tbody>
-      <tr><td>ISO</td><td>{releases.iso.date}</td><td>同日</td><td>修复轮 r2（当前）</td><td class="cur">已发布</td></tr>
-      <tr><td>ISO</td><td>2026-10-26</td><td>26 天</td><td>月度镜像</td><td>已删除</td></tr>
-      <tr><td>WSL</td><td>{releases.wsl.date}</td><td>26 天</td><td>WSL 镜像（当前）</td><td class="cur">已发布</td></tr>
+      <tr><td>ISO</td><td>{releases.iso.date}</td><td>35 天</td><td>修复轮：catalog 3.6.1（当前）</td><td class="cur">已发布</td></tr>
+      <tr><td>ISO</td><td>2026-10-31</td><td>4 天</td><td>修复轮 r2（GRUB env）</td><td>已删除</td></tr>
+      <tr><td>ISO</td><td>2026-10-27</td><td>27 天</td><td>月度镜像 r4</td><td>已删除</td></tr>
+      <tr><td>WSL</td><td>{releases.wsl.date}</td><td>40 天</td><td>WSL 镜像（当前）</td><td class="cur">已发布</td></tr>
+      <tr><td>WSL</td><td>2026-10-25</td><td>26 天</td><td>WSL v1.2</td><td>已删除</td></tr>
       <tr><td>ISO</td><td>2026-09-30</td><td>1 天</td><td>修复轮 r17</td><td>已删除</td></tr>
       <tr><td>WSL</td><td>2026-09-29</td><td>—</td><td>WSL v1.1</td><td>已删除</td></tr>
       <tr><td>ISO</td><td>2026-09-29</td><td>8 天</td><td>修复轮 r12–r14</td><td>已删除</td></tr>
@@ -65,7 +67,8 @@ import { releases } from "../../../data/releases";
   <table class="hist-table">
     <thead><tr><th>版本</th><th>日期</th><th>大小</th><th>SHA256</th><th>状态</th></tr></thead>
     <tbody>
-      <tr><td>linxira-2026.10.26</td><td>2026-10-26</td><td>5.33 GB</td><td><code>6dff5dc7…</code></td><td>已删除</td></tr>
+      <tr><td>linxira-2026.10.31-r2</td><td>2026-10-31</td><td>5.35 GB</td><td><code>e638c147…</code></td><td>已删除</td></tr>
+      <tr><td>linxira-2026.10.27-r4</td><td>2026-10-27</td><td>5.34 GB</td><td><code>9f62b11f…</code></td><td>已删除</td></tr>
       <tr><td>{releases.wsl.filename.replace('-x86_64.tar.gz', '')}</td><td>{releases.wsl.date}</td><td>{releases.wsl.sizeHuman}</td><td><code>{releases.wsl.sha256Short}</code></td><td class="cur">最新（保留）</td></tr>
       <tr><td>linxira-2026.09.30-r17</td><td>2026-09-30</td><td>5.14 GB</td><td><code>9162b270…</code></td><td>已删除</td></tr>
       <tr><td>linxira-2026.09.29-r14</td><td>2026-09-29</td><td>5.15 GB</td><td><code>f9413317…</code></td><td>已删除</td></tr>
@@ -77,7 +80,7 @@ import { releases } from "../../../data/releases";
       <tr><td>linxira-2026.08.14</td><td>2026-08-14</td><td>4.79 GB</td><td><code>b85ffcea…</code></td><td>已删除</td></tr>
     </tbody>
   </table>
-  <p style="font-size:0.85rem;color:var(--faint);">2026.10.26 这一版经过同系列 5 次局部迭代构建（安装器 134 修复、校验版本改为构建期生成、引导外观统一）；对外只保留最终这一版，不单独分发中间构建。</p>
+  <p style="font-size:0.85rem;color:var(--faint);">2026.10.31-r2 是 GRUB 环境块修复轮；2026.12.05 是 catalog 3.6.1 的 Plasma 登录管理器修复轮。对外只保留同系列最终镜像，不单独分发中间构建。</p>
 <p style="font-size:0.85rem;color:var(--faint);">2026.08.14 是最早的测试版：功能不完整，只验证了能否完成安装、以及部分自研系统软件能否正常启动。</p>
 
   <h2>内部构建记录（未上传云端）</h2>

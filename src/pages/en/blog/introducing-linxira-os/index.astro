@@ -1,11 +1,12 @@
 ---
 import PageLayout from "../../../../components/PageLayout.astro";
+import { releases } from "../../../../data/releases";
 ---
 <PageLayout lang="en" active="blog" title="Introducing Linxira OS — Blog">
     <a href="/en/blog/" class="back">← Back to Blog</a>
     <div class="meta">2026-06-27 · Announcement</div>
     <h1>Introducing Linxira OS</h1>
-    <p class="superseded"><strong>Historical post (2026-06-27):</strong> This article describes an earlier Linux Mint/Ubuntu-based plan that was abandoned in August 2026. Linxira OS is now built directly on Arch Linux, and public images have shipped and are usable for daily work (currently <code>2026.10.27-r4</code>). See the <a href="/en/blog/kde-daily-2026-10-27/" style="color:var(--t-brand);">latest release notes</a>, home page and documentation for current status.</p>
+    <p class="superseded"><strong>Historical post (2026-06-27):</strong> This article describes an earlier Linux Mint/Ubuntu-based plan that was abandoned in August 2026. Linxira OS is now built directly on Arch Linux, and public images have shipped and are usable for daily work (currently <code>{releases.iso.label}</code>, a test image). See the <a href="/en/blog/2026-12-05-catalogfix/" style="color:var(--t-brand);">latest release notes</a>, home page and documentation for current status.</p>
 
     <p><strong>Linxira OS</strong> is an independent Linux distribution built for scientific computing and AI development.</p>
 

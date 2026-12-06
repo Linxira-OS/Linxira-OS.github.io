@@ -1,11 +1,12 @@
 ---
 import PageLayout from "../../../../components/PageLayout.astro";
+import { releases } from "../../../../data/releases";
 ---
 <PageLayout lang="zh" active="blog" title="Linxira OS 介绍 — 博客">
     <a href="/zh/blog/" class="back">← 返回博客</a>
     <div class="meta">2026-06-27 · 公告</div>
     <h1>Linxira OS 介绍</h1>
-    <p class="superseded"><strong>历史文章（2026-06-27）：</strong>本文记录的是早期基于 Linux Mint/Ubuntu 的方案，该基础已于 2026-08 放弃。Linxira OS 现直接基于 Arch Linux，公开镜像已发布并可日常使用（当前 <code>2026.10.27-r4</code>）：现状请以<a href="/zh/blog/kde-daily-2026-10-27/" style="color:var(--t-brand);">最新发布说明</a>、首页与文档为准。</p>
+    <p class="superseded"><strong>历史文章（2026-06-27）：</strong>本文记录的是早期基于 Linux Mint/Ubuntu 的方案，该基础已于 2026-08 放弃。Linxira OS 现直接基于 Arch Linux，公开镜像已发布并可日常使用（当前 <code>{releases.iso.label}</code>，测试镜像）：现状请以<a href="/zh/blog/2026-12-05-catalogfix/" style="color:var(--t-brand);">最新发布说明</a>、首页与文档为准。</p>
 
     <p><strong>Linxira OS</strong> 是一个独立的 Linux 发行版，专为科学计算和 AI 开发而构建。</p>
 

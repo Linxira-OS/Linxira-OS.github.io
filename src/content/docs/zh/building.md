@@ -74,7 +74,7 @@ cd linxira-iso-direct
 <li>全新 Shelly profile 默认关闭 AUR、Flatpak、AppImage 与后台托盘检查；开启后台检查不会启用或查询其他源。</li>
 <li>当前 Calamares 分片支持无加密、GPT、Btrfs（含文档化的子卷）安装，含 GRUB、<code>linux</code> + <code>linux-lts</code>、Plasma 与 Shelly。</li>
 <li>安装程序使用固定离线 Plasma baseline 与独立的已审核离线候选清单；安装时在线事务仅针对 core/extra/multilib，官方 <code>[linxira]</code> 仓库在在线事务后才追加进目标系统，安装不依赖 linxira-os.github.io 可用性。</li>
-<li>镜像目标尺寸 2.5–4.3 GB（当前约 4.3 GB = 约 2.1 GB 系统 + 约 2.2 GB 离线包源），离线安装能力不可删减。</li>
+<li>镜像目标尺寸 2.5–5.6 GB（当前已发布镜像为 5.54 GB；Live 系统、双内核与内嵌离线包源共同构成体积），离线安装能力不可删减。</li>
 </ul>
 
 <h2>4. 产物与校验</h2>
@@ -82,15 +82,15 @@ cd linxira-iso-direct
 
 ```
 out/
-├── linxira-2026.10.27-r4-x86_64.iso
-└── linxira-2026.10.27-r4-x86_64.iso.sha256
+├── linxira-2026.12.05-x86_64.iso
+└── linxira-2026.12.05-x86_64.iso.sha256
 ```
 
 <p>校验构建产物：</p>
 
 ```
 cd out
-sha256sum -c linxira-2026.10.27-r4-x86_64.iso.sha256
+sha256sum -c linxira-2026.12.05-x86_64.iso.sha256
 ```
 
 <p>发布镜像由 <code>iso-release/</code> 目录管理，随附 <code>SHA256SUMS</code> 汇总清单，每行格式为 <code>&lt;sha256 哈希&gt;&nbsp;&nbsp;linxira-YYYY.MM.DD-x86_64.iso</code>。</p>
