@@ -72,3 +72,5 @@ order: 2
 <h2>Permission requests</h2>
 <p>For approved forks, redistributors, events, translations, or other uses, contact the maintainers through the <a href="https://github.com/Linxira-OS">official Linxira OS organization</a>.</p>
 <p>Third-party software, fonts, and upstream artwork remain under their own licenses.</p>
+<h2>Independence and third-party trademarks</h2>
+<p><strong>Independence and third-party trademarks.</strong> Linxira OS is an independent open-source project. It is not affiliated with, sponsored by, or endorsed by Arch Linux, Arch Linux ARM, the Arch Linux Project Lead, CachyOS, Linux Mint, KDE e.V., or any other upstream project. “Arch Linux” is used only descriptively to identify the upstream package baseline; Linxira OS does not distribute Arch Linux branding or claim official Arch Linux status. Linux is a registered trademark of Linus Torvalds; all other third-party names, marks, and logos belong to their respective owners. Recommendations of other distributions are independent opinions, not endorsements. Test images are provided as-is, without warranty; back up your data before installing.</p>

@@ -125,6 +125,8 @@ const blogPosts = await getAllPosts();
     .hero-desc { max-width: 760px; margin: 0 auto 2.5rem; color: var(--soft); font-size: 1.02rem; }
     .hero-desc strong { color: var(--t-brand); }
     .hero-ctas { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2.8rem; }
+    .home-callout { max-width: 1000px; margin: 0 auto; padding: 2rem 2rem 0; }
+    .home-callout a { color: var(--t-brand); }
     .cta { display: inline-flex; align-items: center; justify-content: center; position: relative; height: 42px; padding: 0 24px; background: var(--t-brand); color: var(--t-brand-ink); font-weight: 560; font-size: .94rem; border-radius: 999px; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s, background 0.2s; box-shadow: 0 4px 20px -12px var(--t-brand); }
     .cta:hover { background: var(--t-brand-hover); }
     /* 旋转渐变描边（hover 亮起 · DeepSeek 同款：conic-gradient + mask exclude） */
@@ -470,6 +472,12 @@ const blogPosts = await getAllPosts();
       </div>
       <HeroFx lang="zh" variant="metrics" />
       <DataStamp lang="zh" />
+    </div>
+  </section>
+
+  <section class="home-callout" aria-label="Linux 新手提示">
+    <div class="lx-notice">
+      <span><strong>Linux 新手？</strong> 我们强烈推荐先从 <a href="https://linuxmint.com/" target="_blank" rel="noopener">Linux Mint</a> 入门。熟悉一定 Linux 之后，建议先使用 <a href="https://cachyos.org/" target="_blank" rel="noopener">CachyOS</a> 等 Arch Linux 发行版，再来使用 Linxira OS——我们更接近原生 Arch Linux 的体验，需要一定的 Linux 经验。</span>
     </div>
   </section>
 
@@ -851,7 +859,7 @@ wsl -d linxira</code></pre>
   </section>
 
   <footer>
-    <p>Linxira OS™ · Linxira、Linxira OS、Origin Frame 与 Zeta 是 Linxira OS 项目主张的商标。Linxira OS 直接基于 Arch Linux 构建，是与 Arch Linux 无隶属关系且未经其官方认可的独立项目。品牌资产见 <a href="/zh/docs/brand-assets/" style="color:var(--t-text-muted);">品牌资产政策</a>。</p>
+    <p>Linxira OS™ · Linxira、Linxira OS、Origin Frame 与 Zeta 是 Linxira OS 项目主张的商标。Linxira OS 直接基于 Arch Linux 构建，是与 Arch Linux、Arch Linux ARM 无隶属关系且未经其官方认可的独立项目。Linux 是 Linus Torvalds 的注册商标；其他第三方名称、商标与标识归各自所有者。品牌资产见 <a href="/zh/docs/brand-assets/" style="color:var(--t-text-muted);">品牌资产政策</a>。</p>
     <p style="margin-top:0.6rem;">社区：<a href="https://github.com/Linxira-OS/.github/discussions" target="_blank" rel="noopener" style="color:var(--t-text-muted);">GitHub Discussions</a>（仅组织主页仓）</p>
   </footer>
 

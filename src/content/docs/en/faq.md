@@ -8,7 +8,7 @@ order: 1
 
 <h2 onclick="this.classList.toggle('open'); this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'none' ? 'block' : 'none';">What is Linxira OS?</h2>
 <div class="answer" style="display:none;">
-<p>Linxira OS is an independent desktop distribution built directly on Arch Linux, aiming for a turnkey workstation experience: KDE Plasma desktop, official Arch repositories, a signed first-party repository, and a reviewed software ecosystem. It has no affiliation with Arch Linux.</p>
+<p>Linxira OS is an independent desktop distribution built directly on Arch Linux, aiming for a turnkey workstation experience: KDE Plasma desktop, official Arch repositories, a signed first-party repository, and a reviewed software ecosystem. It has no affiliation with Arch Linux or Arch Linux ARM.</p>
 </div>
 
 <h2 onclick="this.classList.toggle('open'); this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'none' ? 'block' : 'none';">Is the current version usable?</h2>

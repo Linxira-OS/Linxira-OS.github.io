@@ -7,6 +7,8 @@ order: 1
 <h1>Beginner's Guide</h1>
 <p>First time using Linux? Start here — terminal basics, where to look things up, the Chinese environment, and choosing a desktop.</p>
 
+<p class="notice"><strong>New to Linux?</strong> We strongly recommend starting with <a href="https://linuxmint.com/" target="_blank" rel="noopener">Linux Mint</a>. Once you are comfortable with Linux, try an Arch-based distribution such as <a href="https://cachyos.org/" target="_blank" rel="noopener">CachyOS</a> before Linxira OS — we stay close to the native Arch Linux experience and expect some Linux experience.</p>
+
 <h2>What is Linxira</h2>
 <p>Linxira is a desktop supercomputer built on Arch Linux: it ships with the KDE Plasma desktop and is ready to use right after installation. You don't need to understand distribution concepts — think of it as a Linux computer with research software preconfigured.</p>
 

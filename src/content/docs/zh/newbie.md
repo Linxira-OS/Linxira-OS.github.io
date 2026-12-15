@@ -7,6 +7,8 @@ order: 1
 <h1>新手向导</h1>
 <p>第一次用 Linux？从这里开始——终端基础、查资料、中文环境、桌面选择。</p>
 
+<p class="notice"><strong>Linux 新手？</strong> 我们强烈推荐先从 <a href="https://linuxmint.com/" target="_blank" rel="noopener">Linux Mint</a> 入门。熟悉一定 Linux 之后，建议先使用 <a href="https://cachyos.org/" target="_blank" rel="noopener">CachyOS</a> 等 Arch Linux 发行版，再来使用 Linxira OS——我们更接近原生 Arch Linux 的体验，需要一定的 Linux 经验。</p>
+
 <h2>Linxira 是什么</h2>
 <p>Linxira 是一台基于 Arch Linux 的 Agent 原生桌面：默认带 KDE Plasma 桌面，装完即可用。你不需要理解发行版之类的概念，把它当成「一台能让 Agent 直接干活的 Linux 电脑」就好。</p>
 

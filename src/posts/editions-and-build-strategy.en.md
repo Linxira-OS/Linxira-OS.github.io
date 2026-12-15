@@ -1,52 +1,37 @@
 ---
-title: "Near-term plan: validate on Ubuntu interim releases until the next LTS"
+title: "Build strategy: Arch is the mainline, Ubuntu is an uncommitted possibility"
 date: 2026-11-10
 tag: announcement
 lang: en
-desc: "Linxira will not wait for an Ubuntu LTS in 2027. Instead we will ship short-term validation images on 26.10 / 27.04 / 27.10 to validate the apt backend, drivers, desktop and exit model. The next LTS is 28.04. Arch remains the current mainline. NixOS is not a product line: Zeta already has Nix builds, and upstream Nix in a container is enough."
+desc: "Arch x86_64 is the current mainline and the only committed product line. Ubuntu is only a possible direction, not committed: there is no timeline, and it may not happen in the next few years. There is currently no Ubuntu image and no schedule; at most there is internal apt-backend / exit-semantics proof-of-concept work. Only after Ubuntu publishes a stable release whose kernel has entered 7.x will we evaluate whether to build a long-term support edition on its LTS. NixOS is not a product line: Zeta already has Nix builds, and upstream Nix in a container is enough."
 ---
 
-# Near-term plan: validate on Ubuntu interim releases until the next LTS
+# Build strategy: Arch is the mainline, Ubuntu is an uncommitted possibility
 
 > 2026-11-10 · Announcement
 
 ## The short version
 
-- **Arch x86_64 remains the current mainline**: rolling updates, a planned monthly ISO snapshot, and removing `linxira-*` returns you to vanilla Arch.
-- **The Ubuntu line starts with short-term validation images**: 26.10 (kernel 7.3) first, then 27.04 / 27.10 if needed, until the next LTS (28.04).
-- **These images are not long-term products**: they have a 9-month lifetime and exist to validate our apt backend, catalog mapping, desktop, drivers and the “exit” story.
+- **Arch x86_64 is the current mainline and the only committed product line**: rolling updates, a monthly ISO snapshot, and removing `linxira-*` returns you to vanilla Arch.
+- **Ubuntu is only a possible direction, not committed**: there is no timeline, and it may not happen in the next few years.
+- **There is currently no Ubuntu image and no schedule**: at most there is internal apt-backend / exit-semantics proof-of-concept work, which is not a product promise.
+- **Evaluation condition**: only after Ubuntu publishes a stable release whose kernel has entered 7.x will we evaluate whether to build a long-term support edition on its LTS.
 - **NixOS is not a product line**: Zeta already has Nix builds; use upstream Nix in a container. We do not need to maintain a NixOS configuration.
 
-## Why interim first
+## Ubuntu: a possible direction, not a roadmap
 
-Ubuntu LTS releases arrive every two years:
+Ubuntu has a fixed cadence of LTS and interim releases, but that is external background only, not a Linxira schedule, and it implies no Ubuntu image or long-term support commitment. Whether and when to start an Ubuntu line is undecided, and it may not happen in the next few years.
 
-| Version | Date | Type | Support |
-|---|---|---|---|
-| 26.04 LTS | 2026-04-23 | LTS | Standard security to 2031-05, ESM to 2036 |
-| 26.10 | 2026-10 | interim | 9 months, ends 2027-07 |
-| 27.04 | 2027-04-22 | interim | 9 months |
-| 27.10 | 2027-10 | interim | 9 months |
-| **28.04** | **2028-04** | **next LTS** | — |
+There is only one evaluation condition: after Ubuntu publishes a stable release whose kernel has entered 7.x, we will evaluate whether to build a long-term support edition on its LTS.
 
-There is no LTS in 2027. Waiting for one means waiting until 2028-04. Until then, interim releases are the only way to get kernel 7.3 and newer drivers.
-
-### Validation window and decision points
-
-- **Now – 2027-02**: 26.10 validation images. Validate whether 7.3 actually helps the target workloads, plus the apt backend, Chinese GPU drivers, KDE and containers.
-- **2027-02-18 (26.04.2)**: if HWE brings 7.3 and the hardware validation passes, move the long-term baseline to 26.04 LTS.
-- **2027-02 – 2027-07**: if 26.04.2 does not have 7.3, or a specific machine needs a newer kernel, continue on 27.04. 26.10 must be migrated or retired before its EOL in 2027-07.
-- **2028-04**: 28.04 LTS becomes the next long-term baseline.
-
-## Three lines, three promises
+## Promises per line
 
 | Line | Base | Role | Cadence | Exit | Status |
 |---|---|---|---|---|---|
-| **Arch x86_64** | Arch Linux | Primary development machine; also inference | Rolling; planned monthly ISO snapshot | Remove `linxira-*`, return to vanilla Arch | Current mainline |
-| **Ubuntu interim validation** | 26.10 / 27.04 / 27.10 | Validate apt backend, desktop, drivers, ARM allowlist | Follows Ubuntu interims, 9 months | Reimage; layer removable | In validation |
-| **Ubuntu LTS (future)** | 26.04 LTS or 28.04 LTS | Inference, scientific computing, Chinese GPUs | LTS point releases + upstream security | Removable derivative, not a rolling exit | Pending |
+| **Arch x86_64** | Arch Linux | Primary development machine; also inference | Rolling; planned monthly ISO snapshot | Remove `linxira-*`, return to vanilla Arch | Current mainline (only committed line) |
+| **Ubuntu (possible direction)** | TBD: only an Ubuntu LTS after a stable release with a 7.x kernel | Uncommitted; at most internal apt-backend / exit-semantics proof of concept | No schedule | Must stay removable if ever started | Uncommitted |
 
-Validation images will be labelled **“validation build, not long-term support, EOL date”**, kept out of the support matrix and given no long-term promise.
+There is currently no Ubuntu image and no schedule; internal proof-of-concept work does not constitute a product promise. Arch x86_64 is the only committed product line.
 
 ## NixOS: not a product line
 
@@ -61,20 +46,19 @@ So: **Nix is a tool for building/running Zeta, not a fourth Linxira product line
 ## China network and mirrors
 
 - **Arch**: the best mirror coverage in China (TUNA, USTC, Aliyun and others); the monthly ISO is planned for GitCode / domestic object storage.
-- **Ubuntu**: the official archive has Chinese mirrors (TUNA, USTC, Aliyun, Huawei Cloud and others); apt and ISOs can be served domestically. The installer will offer a domestic mirror option.
-- **Chinese GPUs**: Moore Threads, Ascend and similar vendors ship drivers and toolchains mainly for Ubuntu. That is the practical reason for the Ubuntu validation line.
+- **Ubuntu**: the official archive has Chinese mirrors (TUNA, USTC, Aliyun, Huawei Cloud and others); apt and ISOs can be served domestically. If an Ubuntu line is ever started, the installer will offer a domestic mirror option.
+- **Chinese GPUs**: Moore Threads, Ascend and similar vendors ship drivers and toolchains mainly for Ubuntu. That is background for treating Ubuntu as a possible direction, not a schedule or commitment.
 - **DGX Spark / N1X**: NVIDIA DGX OS is based on Ubuntu 26.04 LTS ARM64, but image downloads may be account- or network-gated. Support is an allowlist, not generic ARM.
 
 ## The boundaries we keep
 
-1. **Thin and removable**: on Arch, removing every `linxira-*` package leaves a working vanilla Arch. Ubuntu validation images keep the layer removable too.
+1. **Thin and removable**: on Arch, removing every `linxira-*` package leaves a working vanilla Arch. If an Ubuntu line is ever started, it keeps the layer removable too.
 2. **Common software only**: no sponsor bloat, no strange system-level components. Every catalog item carries source, license and trust level.
-3. **Conservative supply chain**: AUR is off by default on Arch; unreviewed PPAs are off by default on Ubuntu; vendor debs are reviewed and republished in our signed repository; `curl | sh` is not recommended.
-4. **No home-grown kernel**: Arch uses the official latest kernel; Ubuntu uses HWE or vendor kernels. No v3 / CachyOS-derived kernel until a complete automation pipeline exists.
+3. **Conservative supply chain**: AUR is off by default on Arch; if an Ubuntu line is started, unreviewed PPAs are off by default; vendor debs are reviewed and republished in our signed repository; `curl | sh` is not recommended.
+4. **No home-grown kernel**: Arch uses the official latest kernel; if an Ubuntu line is started, it uses HWE or vendor kernels. No v3 / CachyOS-derived kernel until a complete automation pipeline exists.
 5. **AI is optional**: no agent auto-runs by default. Crash Watch performs zero-token triage; analysis starts only when the user clicks, stays local, read-only, and is never uploaded.
 
 ## What happens next
 
-- Publish the 26.10 validation image (labelled validation build, EOL 2027-07).
-- Validate the apt backend and catalog mapping on 26.04 LTS in parallel, ahead of the 2027-02 decision.
 - Keep the Arch mainline moving toward the monthly ISO snapshot and an exit test.
+- Watch Ubuntu's direction and release cadence; there is currently no schedule and no image plan, and nothing constitutes a product promise.

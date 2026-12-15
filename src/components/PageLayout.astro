@@ -17,8 +17,8 @@ interface Props {
 const { lang, active = "docs", title, maxWidth = "760px", description } = Astro.props;
 const zh = lang === "zh";
 const footer = zh
-  ? "Linxira OS 直接基于 Arch Linux 构建，是与 Arch Linux 无隶属关系且未经其官方认可的独立项目。"
-  : "Linxira OS is built directly on Arch Linux; an independent project with no affiliation to or endorsement by Arch Linux.";
+  ? "Linxira OS 直接基于 Arch Linux 构建，是与 Arch Linux、Arch Linux ARM 无隶属关系且未经其官方认可的独立项目。Linux 是 Linus Torvalds 的注册商标；其他第三方名称、商标与标识归各自所有者。"
+  : "Linxira OS is built directly on Arch Linux; an independent project with no affiliation to or endorsement by Arch Linux or Arch Linux ARM. Linux is a registered trademark of Linus Torvalds; all other third-party names, marks, and logos belong to their respective owners.";
 const brandNote = zh
   ? "Linxira OS™ · Linxira、Linxira OS、Origin Frame 与 Zeta 是 Linxira OS 项目主张的商标。"
   : "Linxira OS™ · Linxira, Linxira OS, Origin Frame and Zeta are claimed trademarks of the Linxira OS project.";

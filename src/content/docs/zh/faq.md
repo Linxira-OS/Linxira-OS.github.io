@@ -8,7 +8,7 @@ order: 1
 
 <h2 onclick="this.classList.toggle('open'); this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'none' ? 'block' : 'none';">Linxira OS 是什么？</h2>
 <div class="answer" style="display:none;">
-<p>Linxira OS 是直接基于 Arch Linux 构建的独立桌面发行版，目标是开箱即用的工作站体验：KDE Plasma 桌面、官方 Arch 仓库、签名自研软件仓库，以及经过审核的软件生态。它与 Arch Linux 无隶属关系。</p>
+<p>Linxira OS 是直接基于 Arch Linux 构建的独立桌面发行版，目标是开箱即用的工作站体验：KDE Plasma 桌面、官方 Arch 仓库、签名自研软件仓库，以及经过审核的软件生态。它与 Arch Linux、Arch Linux ARM 无隶属关系。</p>
 </div>
 
 <h2 onclick="this.classList.toggle('open'); this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'none' ? 'block' : 'none';">当前版本可用吗？</h2>
