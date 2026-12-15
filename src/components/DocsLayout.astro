@@ -64,6 +64,10 @@ const activeSlug = Astro.url.pathname
 const footer = zh
   ? "Linxira OS 直接基于 Arch Linux 构建，是与 Arch Linux 无隶属关系且未经其官方认可的独立项目。"
   : "Linxira OS is built directly on Arch Linux; an independent project with no affiliation to or endorsement by Arch Linux.";
+const brandNote = zh
+  ? "Linxira OS™ · Linxira、Linxira OS、Origin Frame 与 Zeta 是 Linxira OS 项目主张的商标。"
+  : "Linxira OS™ · Linxira, Linxira OS, Origin Frame and Zeta are claimed trademarks of the Linxira OS project.";
+const brandHref = zh ? "/zh/docs/brand-assets/" : "/en/docs/brand-assets/";
 const footLinks = zh
   ? [["/zh/docs/", "文档"], ["/wiki/", "WIKI"], ["/zh/blog/", "博客"], ["/zh/releases/", "发布日志"], ["/zh/security/", "安全中心"]]
   : [["/en/docs/", "Docs"], ["/wiki/", "Wiki"], ["/en/blog/", "Blog"], ["/en/releases/", "Release Log"], ["/en/security/", "Security"]];
@@ -189,6 +193,7 @@ const footLinks = zh
         <a href={href} style="color:var(--t-brand); text-decoration:none; font-size:0.85rem;">{label}</a>
       ))}
     </div>
+    <p>{brandNote} <a href={brandHref} style="color:var(--t-brand); text-decoration:none;">{zh ? "品牌资产政策" : "Brand Asset Policy"}</a></p>
     <p>{footer}</p>
     <DataStampLine lang={lang} />
   </footer>
