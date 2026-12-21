@@ -85,4 +85,4 @@ Zeta 以当前用户身份运行，能正常访问网络与 `~/.zeta`；需要 r
 ## 相关
 
 - 命令行细节：[linxira-config 用例](/zh/docs/config-hub-examples/)
-- 每个组件的设计边界：[Wiki 项目总览](https://linxira-os.github.io/linxira-wiki/项目总览/)
+- 每个组件的设计边界：[Wiki 项目总览](https://linxira.github.io/linxira-wiki/项目总览/)

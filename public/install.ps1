@@ -1,5 +1,5 @@
 # Zeta - Windows one-shot installer (PowerShell)
-# Usage: irm https://linxira-os.github.io/install.ps1 | iex
+# Usage: irm https://linxira.github.io/install.ps1 | iex
 # Downloads the latest zetacode CLI binary from GitHub Releases to %LOCALAPPDATA%\Zeta\,
 # and creates a zetacode.cmd launcher under %USERPROFILE%\.zeta\bin.
 # NOTE: ASCII-only on purpose so it parses identically under Windows PowerShell 5.1 and 7

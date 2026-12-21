@@ -2,7 +2,7 @@ import type { APIRoute } from "astro";
 import { getAllPosts } from "../data/allPosts";
 
 // Machine-readable blog feed for Linxira Welcome (system news page).
-// Static endpoint: https://linxira-os.github.io/news.json
+// Static endpoint: https://linxira.github.io/news.json
 export const GET: APIRoute = async () => {
   const posts = await getAllPosts();
   const payload = posts.filter((post) => post.welcome).slice(0, 12).map((post) => ({

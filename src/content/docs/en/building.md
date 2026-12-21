@@ -26,7 +26,7 @@ cd linxira-iso-direct
 <div class="note">Building must run on Linux. <code>profile-symlinks.list</code> records the Linux symlinks that cannot be represented reliably when the profile is stored on Windows; the build wrapper recreates them in its temporary Linux profile before invoking <code>mkarchiso</code>.</div>
 
 <h2>2. Fetch the signed packages</h2>
-<p>Download the full self-built package closure (16 packages) reproducibly from the official signed repository <code>https://linxira-os.github.io/linxira-packages/x86_64</code> into a local artifact directory:</p>
+<p>Download the full self-built package closure (16 packages) reproducibly from the official signed repository <code>https://linxira.github.io/linxira-packages/x86_64</code> into a local artifact directory:</p>
 
 ```
 ./scripts/fetch-linxira-packages.sh --output ./.linxira-packages
@@ -73,7 +73,7 @@ cd linxira-iso-direct
 <li>Discover is deliberately excluded; Linxira Package Center is the catalog application installer, and Shelly remains available for reviewed recommendations and package browsing.</li>
 <li>Fresh Shelly profiles leave AUR, Flatpak, AppImage, and background tray checks disabled; enabling background checks does not enable or query another source.</li>
 <li>The current Calamares slice supports an unencrypted, GPT, Btrfs installation with the documented subvolumes, including GRUB, <code>linux</code> plus <code>linux-lts</code>, Plasma, and Shelly.</li>
-<li>The installer uses a fixed offline Plasma baseline plus a reviewed offline candidate manifest; the install-time online transaction runs against core/extra/multilib only, and the official <code>[linxira]</code> repository is appended to the target only after it, so installation never depends on linxira-os.github.io availability.</li>
+<li>The installer uses a fixed offline Plasma baseline plus a reviewed offline candidate manifest; the install-time online transaction runs against core/extra/multilib only, and the official <code>[linxira]</code> repository is appended to the target only after it, so installation never depends on linxira.github.io availability.</li>
 <li>Image size target is 2.5–5.6 GB (the current published image is 5.54 GB; the live system, dual kernels and the embedded offline package source account for the size); the offline-install capability must not be traded away.</li>
 </ul>
 

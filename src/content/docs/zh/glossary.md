@@ -21,7 +21,7 @@ order: 0
 <p class="term-item"><strong><code>pacman-key</code></strong> — pacman 的 GnuPG 密钥管理工具：<code>sudo pacman-key --init</code> 初始化本机密钥环，配合 <code>linxira-keyring</code> 导入并本地信任 Linxira 发布密钥。</p>
 <p class="term-item"><strong><code>PKGBUILD</code></strong> — 描述如何构建 Arch 软件包的脚本（含 <code>pkgver</code>、<code>source</code>、<code>sha256sums</code> 等）。Linxira 自研包多采用 codeload commit 模式固定源码 commit。</p>
 <p class="term-item"><strong><code>repo-add</code></strong> — 生成 pacman 仓库数据库的工具。发布流程中用它以 <code>repo-add --sign --key &lt;指纹&gt; linxira.db.tar.zst ./*.pkg.tar.zst</code> 生成并签名 [linxira] 仓库数据库，随后部署到 GitHub Pages。</p>
-<p class="term-item"><strong>[linxira] 签名仓库</strong> — Linxira 官方自研软件仓库（<code>https://linxira-os.github.io/linxira-packages/x86_64</code>），<code>SigLevel = Required DatabaseOptional</code>：数据库与软件包签名均在 pacman 侧强制校验，防篡改。</p>
+<p class="term-item"><strong>[linxira] 签名仓库</strong> — Linxira 官方自研软件仓库（<code>https://linxira.github.io/linxira-packages/x86_64</code>），<code>SigLevel = Required DatabaseOptional</code>：数据库与软件包签名均在 pacman 侧强制校验，防篡改。</p>
 <p class="term-item"><strong><code>linxira-keyring</code></strong> — Linxira 包签名密钥环包：安装后自动导入并信任发布密钥（2026-08-04 轮换；指纹不在网站上公布）。</p>
 <p class="term-item"><strong>AUR（Arch 用户仓库）</strong> — 用户维护的软件包集合，未经过审核。Linxira 默认关闭 AUR，必须由用户显式启用；未审核的 AUR 配方不会被当作官方软件展示。</p>
 <p class="term-item"><strong>catalog v2 / v3（审核目录）</strong> — 经过审核的软件元数据目录。v2 是 Welcome、Calamares、Config Hub 与 Shelly 推荐链接的共同来源（兼容保留）；v3 是新的应用/组件/能力图（desktops / applications / components / bundles），审查覆盖许可证、来源与可用性，精选应用按 14 个分类组织，外部生态默认关闭。</p>

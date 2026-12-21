@@ -20,7 +20,7 @@ import PageLayout from "../../../../components/PageLayout.astro";
     <h2>The pacman Signature System</h2>
     <p>The [linxira] repository is configured as follows:</p>
 <pre><code>[linxira]
-Server = https://linxira-os.github.io/linxira-packages/x86_64
+Server = https://linxira.github.io/linxira-packages/x86_64
 SigLevel = Required DatabaseOptional</code></pre>
     <p><code>SigLevel = Required DatabaseOptional</code> means: <strong>database signatures are mandatory, package signatures are optional but verified by default</strong> — the database (<code>linxira.db</code>) must pass signature verification, and packages must verify their signatures by default. Both checks are enforced on the pacman side; they do not depend on the user remembering to "verify", nor on whatever the download tool did. Even if a mirror or CDN is hijacked, pacman refuses to install as long as signature verification fails.</p>
     <p>The only thing needed on the user side is a correct <code>Server</code> entry — and the system configures it automatically during install, so nothing needs to be added manually afterwards.</p>

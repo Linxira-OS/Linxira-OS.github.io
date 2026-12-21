@@ -92,4 +92,4 @@ closed old batches into `~/Linxira/debug/archive/`.
 ## Related
 
 - Command reference: [linxira-config cookbook](/en/docs/config-hub-examples/)
-- Design boundaries: [Wiki project overview](https://linxira-os.github.io/linxira-wiki/项目总览/)
+- Design boundaries: [Wiki project overview](https://linxira.github.io/linxira-wiki/项目总览/)

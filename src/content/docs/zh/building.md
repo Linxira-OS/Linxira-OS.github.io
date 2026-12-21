@@ -26,7 +26,7 @@ cd linxira-iso-direct
 <div class="note">构建须在 Linux 环境下执行。<code>profile-symlinks.list</code> 记录了 Windows 上无法可靠保存的 Linux 符号链接，构建包装脚本会在调用 <code>mkarchiso</code> 前于临时 Linux profile 中重建它们。</div>
 
 <h2>2. 获取已签名包</h2>
-<p>从官方签名仓库 <code>https://linxira-os.github.io/linxira-packages/x86_64</code> 可复现地获取完整自研包闭包（16 个包），下载到本地产物目录：</p>
+<p>从官方签名仓库 <code>https://linxira.github.io/linxira-packages/x86_64</code> 可复现地获取完整自研包闭包（16 个包），下载到本地产物目录：</p>
 
 ```
 ./scripts/fetch-linxira-packages.sh --output ./.linxira-packages
@@ -73,7 +73,7 @@ cd linxira-iso-direct
 <li>Discover 刻意排除；Linxira Package Center 是目录式应用安装器，Shelly 保留用于审核推荐与包浏览。</li>
 <li>全新 Shelly profile 默认关闭 AUR、Flatpak、AppImage 与后台托盘检查；开启后台检查不会启用或查询其他源。</li>
 <li>当前 Calamares 分片支持无加密、GPT、Btrfs（含文档化的子卷）安装，含 GRUB、<code>linux</code> + <code>linux-lts</code>、Plasma 与 Shelly。</li>
-<li>安装程序使用固定离线 Plasma baseline 与独立的已审核离线候选清单；安装时在线事务仅针对 core/extra/multilib，官方 <code>[linxira]</code> 仓库在在线事务后才追加进目标系统，安装不依赖 linxira-os.github.io 可用性。</li>
+<li>安装程序使用固定离线 Plasma baseline 与独立的已审核离线候选清单；安装时在线事务仅针对 core/extra/multilib，官方 <code>[linxira]</code> 仓库在在线事务后才追加进目标系统，安装不依赖 linxira.github.io 可用性。</li>
 <li>镜像目标尺寸 2.5–5.6 GB（当前已发布镜像为 5.54 GB；Live 系统、双内核与内嵌离线包源共同构成体积），离线安装能力不可删减。</li>
 </ul>
 

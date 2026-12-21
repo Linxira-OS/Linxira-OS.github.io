@@ -94,5 +94,5 @@ starship config
 <ul>
 <li><a href="/en/docs/quick-start/">Quick Start</a>: the first commands after installation</li>
 <li><a href="https://github.com/Linxira-OS/linxira-shell" target="_blank">linxira-shell</a>: profiles, themes and validation</li>
-<li><a href="https://linxira-os.github.io/linxira-wiki/software/shell/" target="_blank">Wiki: shell design boundaries</a></li>
+<li><a href="https://linxira.github.io/linxira-wiki/software/shell/" target="_blank">Wiki: shell design boundaries</a></li>
 </ul>

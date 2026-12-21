@@ -20,7 +20,7 @@ import PageLayout from "../../../../components/PageLayout.astro";
     <h2>pacman 签名体系</h2>
     <p>[linxira] 仓库的配置是：</p>
 <pre><code>[linxira]
-Server = https://linxira-os.github.io/linxira-packages/x86_64
+Server = https://linxira.github.io/linxira-packages/x86_64
 SigLevel = Required DatabaseOptional</code></pre>
     <p><code>SigLevel = Required DatabaseOptional</code> 的含义是：<strong>数据库签名必选、包签名可选但默认验证</strong>——数据库（<code>linxira.db</code>）必须通过签名校验，软件包默认也必须验证签名。这两层校验都在 pacman 侧强制执行，不依赖用户记得去「验证」，也不依赖下载工具做了什么。哪怕镜像或 CDN 被劫持，只要签名校验不过，pacman 就拒绝安装。</p>
     <p>用户侧唯一需要做的，是确保配置了正确的 <code>Server</code> 地址——而系统安装时已经自动配置好，安装后无需手动添加。</p>

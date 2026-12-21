@@ -1,6 +1,6 @@
 import { getAllPosts } from "../data/allPosts";
 
-const SITE = "https://linxira-os.github.io";
+const SITE = "https://linxira.github.io";
 
 function xmlEscape(value: string): string {
   return value

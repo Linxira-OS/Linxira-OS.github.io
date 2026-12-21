@@ -13,7 +13,7 @@ order: 3
 
 ```
 [linxira]
-Server = https://linxira-os.github.io/linxira-packages/x86_64
+Server = https://linxira.github.io/linxira-packages/x86_64
 SigLevel = Required DatabaseOptional
 ```
 
