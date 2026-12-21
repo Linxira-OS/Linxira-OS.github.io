@@ -44,7 +44,7 @@ order: 1
 <tbody>
 <tr><td>装软件</td><td>Pacman</td></tr>
 <tr><td>桌面</td><td>KDE</td></tr>
-<tr><td>输入法</td><td>Fcitx5（按需安装）</td></tr>
+<tr><td>输入法</td><td>Fcitx5</td></tr>
 <tr><td>中文环境</td><td>Localization / 简体中文</td></tr>
 <tr><td>显卡</td><td>NVIDIA / AMDGPU</td></tr>
 <tr><td>声音</td><td>PipeWire</td></tr>
@@ -56,17 +56,24 @@ order: 1
 <p>官网其他入口：主页导航「下载 / 文档 / 生态 / 路线图 / 博客」；Linxira 源码与仓库在 <a href="https://github.com/Linxira-OS" target="_blank">https://github.com/Linxira-OS</a>。</p>
 
 <h2>中文环境</h2>
-<p>安装时选了中文 → 语言与区域（<code>zh_CN.UTF-8</code>）已配置好；中文输入法不预装，需要时再自行安装。</p>
+<p>安装时选了中文 → 语言、区域（<code>zh_CN.UTF-8</code>）与 Fcitx5 输入法已自动配好，无需任何操作。</p>
 <p>装完是英文、想换中文：KDE 系统设置 → 区域与语言（Language）→ 添加「简体中文」→ 拖到列表顶部 → 登出再登录。个别应用仍显示英文时，可补装语言包：</p>
 
 ```
 sudo pacman -S firefox-i18n-zh-cn libreoffice-still-zh-cn
 ```
 
-<p>需要中文输入法时（系统默认不预装）：</p>
-<p class="term-item"><strong>1) 安装 Fcitx5 + Rime</strong> — 执行 <code>sudo pacman -S fcitx5 fcitx5-configtool fcitx5-gtk fcitx5-qt fcitx5-rime rime-luna-pinyin</code>。</p>
-<p class="term-item"><strong>2) KDE Wayland 配置</strong> — 系统设置 → 虚拟键盘 → 选择「Fcitx 5」，然后重新登录。不要在 <code>/etc/environment</code> 中写死 <code>GTK_IM_MODULE</code> / <code>QT_IM_MODULE</code>，否则 Fcitx 会弹出 Wayland 诊断提示。</p>
-<p class="term-item"><strong>3) 切换与诊断</strong> — 切换快捷键 <code>Ctrl+Space</code>；仍不行时执行 <code>fcitx5-diagnose | head -n 100</code>。不要同时装 ibus 等其他输入法框架，以免冲突。</p>
+<p>中文输入法没弄好？按三步排查：</p>
+<p class="term-item"><strong>1) 确认已安装</strong> — 执行 <code>sudo pacman -S fcitx5 fcitx5-chinese-addons fcitx5-configtool</code>。</p>
+<p class="term-item"><strong>2) 启用拼音</strong> — 系统设置 → 输入法（Input Method）→ 添加输入法 → 选「拼音（Pinyin）」。切换输入法快捷键 <code>Ctrl+Space</code>。</p>
+<p class="term-item"><strong>3) 仍不行 → 看诊断报告</strong> — 执行 <code>fcitx5-diagnose | head -n 100</code>，把输出贴给社区或搜索。Linxira 系统统一使用 Fcitx5，不要同时装 ibus 等其他输入法框架，以免冲突。</p>
+<p>自行装了 GNOME 等非 KDE 桌面、输入法不生效时，把下面三行写入 <code>~/.xprofile</code> 后重启会话：</p>
+
+```
+export GTK_IM_MODULE=fcitx
+export QT_IM_MODULE=fcitx
+export XMODIFIERS=@im=fcitx
+```
 
 <p>locale 未生效（<code>locale</code> 命令输出异常）时：<code>sudo nano /etc/locale.gen</code> 取消 <code>zh_CN.UTF-8 UTF-8</code> 行的注释，然后执行 <code>sudo locale-gen</code>。</p>
 
