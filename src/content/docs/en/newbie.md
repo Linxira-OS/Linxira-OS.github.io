@@ -44,7 +44,7 @@ order: 1
 <tbody>
 <tr><td>Installing software</td><td>Pacman</td></tr>
 <tr><td>Desktop</td><td>KDE</td></tr>
-<tr><td>Input methods</td><td>Fcitx5</td></tr>
+<tr><td>Input methods</td><td>Fcitx5 (optional)</td></tr>
 <tr><td>Chinese environment</td><td>Localization / 简体中文</td></tr>
 <tr><td>Graphics</td><td>NVIDIA / AMDGPU</td></tr>
 <tr><td>Audio</td><td>PipeWire</td></tr>
@@ -56,24 +56,17 @@ order: 1
 <p>Other official entry points: the site navigation on the home page — Download / Docs / Ecosystem / Roadmap / Blog — and the GitHub organization at <a href="https://github.com/Linxira-OS" target="_blank">https://github.com/Linxira-OS</a>.</p>
 
 <h2>Chinese Environment</h2>
-<p>Chose Chinese during installation → language, locale (<code>zh_CN.UTF-8</code>) and the Fcitx5 input method are already configured. Nothing to do.</p>
+<p>Chose Chinese during installation → language and locale (<code>zh_CN.UTF-8</code>) are configured. Chinese input methods are not preinstalled; install one only if you need it.</p>
 <p>Installed in English and want Chinese: KDE System Settings → Regional Settings / Language → Add 「简体中文」→ drag it to the top of the list → log out and back in. If some apps stay in English, install their language packs:</p>
 
 ```
 sudo pacman -S firefox-i18n-zh-cn libreoffice-still-zh-cn
 ```
 
-<p>Chinese input method not working? Troubleshoot in three steps:</p>
-<p class="term-item"><strong>1) Make sure it is installed</strong> — run <code>sudo pacman -S fcitx5 fcitx5-chinese-addons fcitx5-configtool</code>.</p>
-<p class="term-item"><strong>2) Enable Pinyin</strong> — System Settings → Input Method → Add Input Method → choose「拼音（Pinyin）」. The input method switch shortcut is <code>Ctrl+Space</code>.</p>
-<p class="term-item"><strong>3) Still broken? Check the diagnostic report</strong> — run <code>fcitx5-diagnose | head -n 100</code> and paste the output to a community or search engine. Linxira uses Fcitx5 system-wide — do not install other frameworks such as ibus alongside it, to avoid conflicts.</p>
-<p>If you installed a non-KDE desktop yourself (e.g. GNOME) and the input method does not take effect, write these three lines to <code>~/.xprofile</code> and restart your session:</p>
-
-```
-export GTK_IM_MODULE=fcitx
-export QT_IM_MODULE=fcitx
-export XMODIFIERS=@im=fcitx
-```
+<p>If you need a Chinese input method (not preinstalled):</p>
+<p class="term-item"><strong>1) Install Fcitx5 + Rime</strong> — run <code>sudo pacman -S fcitx5 fcitx5-configtool fcitx5-gtk fcitx5-qt fcitx5-rime rime-luna-pinyin</code>.</p>
+<p class="term-item"><strong>2) Configure KDE Wayland</strong> — System Settings → Virtual Keyboard → choose “Fcitx 5”, then log in again. Do not hard-code <code>GTK_IM_MODULE</code> / <code>QT_IM_MODULE</code> in <code>/etc/environment</code>, or Fcitx will show its Wayland diagnostic notification.</p>
+<p class="term-item"><strong>3) Switch and diagnose</strong> — the switch shortcut is <code>Ctrl+Space</code>; if it still fails, run <code>fcitx5-diagnose | head -n 100</code>. Do not install another framework such as ibus alongside it.</p>
 
 <p>If the locale is not taking effect (the <code>locale</code> command output looks wrong): run <code>sudo nano /etc/locale.gen</code>, uncomment the <code>zh_CN.UTF-8 UTF-8</code> line, then run <code>sudo locale-gen</code>.</p>
 
