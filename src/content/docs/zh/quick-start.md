@@ -90,6 +90,7 @@ sudo linxira-config ssh harden
 <p>详见 <a href="/zh/docs/remote-access/">远程访问（SSH）</a>。</p>
 
 <h2>7. AI 工具一键安装（可选）</h2>
+<p>Linxira OS 的标准目标基线与 WSL 清单已加入 Node.js、npm 和 Bun（下一次镜像构建起生效；旧镜像可先执行 <code>sudo pacman -S nodejs npm bun</code>），下面的 npm 命令可直接运行。</p>
 <p>先切换 npm 源再安装会快很多：</p>
 
 ```

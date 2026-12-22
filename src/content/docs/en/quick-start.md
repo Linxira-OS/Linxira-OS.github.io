@@ -90,6 +90,7 @@ sudo linxira-config ssh harden
 <p>See <a href="/en/docs/remote-access/">Remote Access (SSH)</a>.</p>
 
 <h2>7. One-click AI CLI tools (optional)</h2>
+<p>Linxira OS's standard target baseline and WSL manifest now include Node.js, npm and Bun (effective from the next image build; older images can run <code>sudo pacman -S nodejs npm bun</code> first), so the npm commands below are ready to use.</p>
 <p>Switch the npm mirror first for faster installs:</p>
 
 ```
