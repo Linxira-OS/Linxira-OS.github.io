@@ -34,7 +34,7 @@ src/
   data/blog.ts               旧手写文章注册表（2026-09 前；新文章不要加条目）
   posts/                     新博客 Markdown 唯一来源：<slug>.zh.md + <slug>.en.md
   content/                   Astro 内容集合：仅 docs/（文档页内容）；_legacy/ 为已迁移旧稿，不生成路由
-public/                      静态资源（`public/bio-sdk/`、`public/packages/` 为独立产物，不经 Astro 编译）
+public/                      静态资源（`public/bio-sdk/`、`public/packages/` 为独立产物，不经 Astro 编译；`public/assets/characters/linxira/` 存放角色档案页图像，当前为 Nano Banana 3 初稿）
 .github/workflows/deploy.yml 推送 master 自动构建部署
 ```
 

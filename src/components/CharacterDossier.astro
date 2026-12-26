@@ -11,20 +11,21 @@ const zh = lang === "zh";
 const base = zh ? "/zh" : "/en";
 const briefUrl = "https://github.com/Linxira-OS/linxira-artwork/blob/master/characters/linxira.md";
 const trademarksUrl = "https://github.com/Linxira-OS/linxira-artwork/blob/master/TRADEMARKS.md";
+const artBase = "/assets/characters/linxira";
 
 const copy = zh
   ? {
       title: "林曦冉（Linxira）— 角色档案",
-      description: "林曦冉（Linxira）是 Linxira OS、Zeta 与 Linxira 模型家族共用的唯一官方拟人角色。本页为角色档案、视觉规范与图像资料占位。",
+      description: "林曦冉（Linxira）是 Linxira OS、Zeta 与 Linxira 模型家族共用的唯一官方拟人角色。本页为角色档案、视觉规范与 Nano Banana 3 生成初稿图像。",
       navLabel: "角色档案分区",
       navId: "01 / 标准证件页",
-      navConcept: "02 / 概念图",
+      navConcept: "02 / 概念与场景",
       navTurnaround: "03 / 三视图",
       kicker: "CHARACTER FILE · ACTIVE",
       name: "林曦冉",
       alias: "LINXIRA",
       role: "Linxira OS 的拟人形体 · Zeta 的 Agent 形态 · Linxira 模型家族代表",
-      lede: "同一个角色，三种形态；Zeta 是同一角色的 Agent 形态，不另设第二个人物。形象图尚未发布，外观与性格待后续定稿；本页严格以角色人设文件为文字来源。",
+      lede: "同一个角色，三种形态；Zeta 是同一角色的 Agent 形态，不另设第二个人物。本页影像为当前视觉初稿，由 Nano Banana 3 生成；细节仍会在后续的 AI 重绘以及数位屏手绘描改中解决；性格仍待模型定义。",
       statusKey: "状态",
       statusValue: "Active · 生效中",
       roleKey: "归属",
@@ -34,39 +35,68 @@ const copy = zh
       nameKey: "规范名",
       nameValue: "林曦冉（Linxira）",
       appearanceKey: "外观",
-      appearanceValue: "未锁定，以正式形象图为准",
+      appearanceValue: "初稿已公开；Nano Banana 3 生成，细节待 AI 重绘与数位屏手绘描改",
       brandPolicy: "品牌资产政策",
       sourceBrief: "文字设定源文件",
-      pending: "待发布 / PENDING",
-      pendingShort: "待发布",
+      draftStatus: "AI 初稿 · 待重绘与描改",
+      aiTag: "AI 初稿",
+      aiNotice: "本页角色图由 Nano Banana 3 生成，属于当前初稿；细节仍会在后续的 AI 重绘以及数位屏手绘描改中解决。发卡与胸牌上的标识为生成占位，最终将替换为官方 Origin Frame / Zeta LZ 资产。",
       frameCode: "LINXIRA // FRAME 001",
-      frameFoot: "ORIGIN FRAME · ACTIVE",
+      frameFoot: "NANO BANANA 3 · AI DRAFT",
+      heroImage: `${artBase}/linxira-fullbody-v1.jpeg`,
+      heroAlt: "林曦冉全身立绘，青绿双马尾、奶白青绿机能外套与百褶短裙，Nano Banana 3 生成初稿",
       idTitle: "标准证件页",
-      idDesc: "预留的正面标准证件构图。正式形象与比例确认后填入，当前为空页占位。",
-      idAlt: "林曦冉标准证件页占位，形象图待发布",
+      idDesc: "正面标准证件照初稿。图片由 Nano Banana 3 生成；细节仍会在后续的 AI 重绘以及数位屏手绘描改中解决。",
+      idAlt: "林曦冉标准证件照，正面微笑，青绿双马尾与机能外套，Nano Banana 3 生成初稿",
+      idImage: `${artBase}/linxira-id-photo-v1.jpeg`,
       idPlateCode: "ID SHEET // PORTRAIT",
+      idNote: "NANO BANANA 3 · AI DRAFT",
       idNoteTitle: "档案要点",
       idNotes: [
         ["规范名", "林曦冉（Linxira）"],
         ["状态", "Active（生效中）"],
         ["唯一角色", "Linxira OS、Zeta 与 Linxira 模型家族共用"],
-        ["外观", "发型、服装与配饰未锁定"],
+        ["外观方向", "青绿双马尾、珊瑚粉发尾、奶白/青绿/深墨机能外套与透明平板（初稿）"],
+        ["图像生成", "Nano Banana 3（初稿）；细节待 AI 重绘与数位屏手绘描改"],
         ["来源", "linxira-artwork/characters/linxira.md"],
       ],
-      conceptTitle: "概念图",
-      conceptDesc: "预留几张概念图位置，用于后续呈现不同姿态、服装与氛围；当前均为空页。",
-      conceptAlt: "概念图占位，形象图待发布",
-      conceptLabel: "概念图",
+      conceptTitle: "概念图与场景图",
+      conceptDesc: "两张场景概念图与 30° 全身展示，均为 Nano Banana 3 生成的初稿；细节仍会在后续的 AI 重绘以及数位屏手绘描改中解决。",
+      concepts: [
+        {
+          code: "SCENE 01",
+          title: "Zeta 编码工作站",
+          src: `${artBase}/linxira-scene-zeta-workstation-v1.jpeg`,
+          alt: "林曦冉坐在明亮未来感工作台前操作空白全息界面，Nano Banana 3 生成初稿",
+          note: "Nano Banana 3 生成 · 待 AI 重绘与手绘描改",
+          width: 1344,
+          height: 756,
+        },
+        {
+          code: "SCENE 02",
+          title: "Origin Field 原点观测台",
+          src: `${artBase}/linxira-scene-origin-field-v1.jpeg`,
+          alt: "林曦冉站在玻璃观测台与巨大 Origin Frame 方框前，Nano Banana 3 生成初稿",
+          note: "Nano Banana 3 生成 · 待 AI 重绘与手绘描改",
+          width: 1344,
+          height: 756,
+        },
+        {
+          code: "VIEW 03",
+          title: "30° 全身展示",
+          src: `${artBase}/linxira-fullbody-30deg-v1.jpeg`,
+          alt: "林曦冉 30 度侧身全身展示，手持透明平板，Nano Banana 3 生成初稿",
+          note: "Nano Banana 3 生成 · 待 AI 重绘与手绘描改",
+          width: 864,
+          height: 1152,
+        },
+      ],
       turnaroundTitle: "三视图",
-      turnaroundDesc: "预留正面、侧面、背面三视图板，用于后续设定核对与一致性检查；当前为空页。",
-      turnaroundAlt: "三视图占位，形象图待发布",
-      turnaroundCode: "ORTHOGRAPHIC // TURNAROUND",
-      front: "正面",
-      side: "侧面",
-      back: "背面",
-      frontSub: "FRONT",
-      sideSub: "SIDE",
-      backSub: "BACK",
+      turnaroundDesc: "正面、侧面、背面三视图与 Q版比例参考，由 Nano Banana 3 生成初稿；细节仍会在后续的 AI 重绘以及数位屏手绘描改中解决。",
+      turnaroundAlt: "林曦冉正面、侧面、背面三视图与 Q版设定图，Nano Banana 3 生成初稿",
+      turnaroundImage: `${artBase}/linxira-turnaround-chibi-v1.jpeg`,
+      turnaroundCode: "ORTHOGRAPHIC // TURNAROUND + CHIBI",
+      turnaroundNote: "NANO BANANA 3 · AI DRAFT",
       formsTitle: "同一角色的三种形态",
       formsDesc: "系统、Agent 与模型共享林曦冉这一个角色设定。",
       forms: [
@@ -75,7 +105,7 @@ const copy = zh
         { tag: "模型形态", name: "Linxira model family", desc: "Linxira 微调模型家族的代表；具体模型以各自仓库与发布说明为准。" },
       ],
       visualTitle: "视觉与形体",
-      visualDesc: "品牌色与两种体型形态已经确立；发型、服装与配饰留待正式设定。",
+      visualDesc: "当前视觉初稿已公开；品牌色与两种体型形态已经确立，细节仍会在后续的 AI 重绘以及数位屏手绘描改中解决。",
       paletteTitle: "品牌色",
       palette: [
         { name: "青绿", en: "Primary", hex: "#20B8B0" },
@@ -90,8 +120,8 @@ const copy = zh
       ],
       bodyTitle: "两种体型形态",
       bodyForms: [
-        { name: "Q版（Chibi）", desc: "小体型、比例夸张的可爱化形态；具体比例与外观待定。" },
-        { name: "完全体（Full form）", desc: "成女体型；具体比例与外观待定。" },
+        { name: "Q版（Chibi）", desc: "小体型、比例夸张的可爱化形态；已出现在三视图附带的 Q版参考中。" },
+        { name: "完全体（Full form）", desc: "年轻纤细的少女/青年体型，年龄感不锁死，不做幼童化，也不强制成女体型；具体比例以定稿为准。" },
       ],
       limits: "不使用已退役角色的专有元素或名称，也不使用第三方角色、第三方 IP 或第三方模型品牌的梗与形象。",
       personaTitle: "性格与角色定位",
@@ -106,23 +136,23 @@ const copy = zh
       usageLinks: "完整政策与文字设定",
       trademarksLink: "TRADEMARKS.md",
       briefLink: "characters/linxira.md",
-      footerNote: "视觉资料待发布；角色文字设定以 linxira-artwork/characters/linxira.md 为准。",
+      footerNote: "角色文字设定以 linxira-artwork/characters/linxira.md 为准；页面图像由 Nano Banana 3 生成初稿，细节仍会在后续的 AI 重绘以及数位屏手绘描改中解决。",
       backBrand: "品牌资产",
       backZeta: "Zeta",
       backHome: "返回首页",
     }
   : {
       title: "Linxira (林曦冉) — Character Dossier",
-      description: "Linxira (林曦冉) is the single official personified character shared by Linxira OS, Zeta and the Linxira model family. This page is the character dossier, visual brief and placeholder gallery.",
+      description: "Linxira (林曦冉) is the single official personified character shared by Linxira OS, Zeta and the Linxira model family. This page is the character dossier, visual brief and Nano Banana 3 draft gallery.",
       navLabel: "Character dossier sections",
       navId: "01 / ID Sheet",
-      navConcept: "02 / Concept Art",
+      navConcept: "02 / Concept & Scenes",
       navTurnaround: "03 / Turnaround",
       kicker: "CHARACTER FILE · ACTIVE",
       name: "Linxira",
       alias: "林曦冉",
       role: "Personification of Linxira OS · Agent form of Zeta · Representative of the Linxira model family",
-      lede: "One character, three forms. Zeta is the same character in coding-agent form, not a second persona. Official artwork is not published yet; appearance and personality remain open, and this page follows the written character brief as its source of truth.",
+      lede: "One character, three forms. Zeta is the same character in coding-agent form, not a second persona. The artwork here is a first-pass draft generated with Nano Banana 3; details will be resolved through the later AI redraw and manual pen-display retouching. Personality remains pending the model definition.",
       statusKey: "Status",
       statusValue: "Active",
       roleKey: "Shared by",
@@ -132,39 +162,68 @@ const copy = zh
       nameKey: "Canonical name",
       nameValue: "Linxira (林曦冉)",
       appearanceKey: "Appearance",
-      appearanceValue: "Unlocked; pending official artwork",
+      appearanceValue: "First-pass art published; generated with Nano Banana 3, details pending AI redraw and pen-display retouching",
       brandPolicy: "Brand Asset Policy",
       sourceBrief: "Written brief",
-      pending: "Pending / 待发布",
-      pendingShort: "Pending",
+      draftStatus: "AI draft · redraw & retouch pending",
+      aiTag: "AI DRAFT",
+      aiNotice: "Character artwork on this page was generated with Nano Banana 3 as a first-pass draft. Details will be resolved through the later AI redraw and manual pen-display retouching. The marks on the hair clip and chest badge are generated placeholders; official Origin Frame / Zeta LZ assets will replace them.",
       frameCode: "LINXIRA // FRAME 001",
-      frameFoot: "ORIGIN FRAME · ACTIVE",
+      frameFoot: "NANO BANANA 3 · AI DRAFT",
+      heroImage: `${artBase}/linxira-fullbody-v1.jpeg`,
+      heroAlt: "Linxira full-body illustration with teal twin tails, cream-teal tech jacket and pleated skirt, generated with Nano Banana 3 as a draft",
       idTitle: "ID Sheet",
-      idDesc: "Reserved for a frontal standard ID composition once the official artwork and proportions are confirmed. Currently an empty placeholder.",
-      idAlt: "Linxira ID sheet placeholder; artwork pending",
+      idDesc: "Frontal standard ID portrait draft. The image was generated with Nano Banana 3; details will be resolved through the later AI redraw and manual pen-display retouching.",
+      idAlt: "Linxira frontal ID portrait smiling, teal twin tails and tech jacket, generated with Nano Banana 3 as a draft",
+      idImage: `${artBase}/linxira-id-photo-v1.jpeg`,
       idPlateCode: "ID SHEET // PORTRAIT",
+      idNote: "NANO BANANA 3 · AI DRAFT",
       idNoteTitle: "Dossier facts",
       idNotes: [
         ["Canonical name", "Linxira (林曦冉)"],
         ["Status", "Active"],
         ["Single character", "Shared by Linxira OS, Zeta and the Linxira model family"],
-        ["Appearance", "Hairstyle, outfit and accessories remain unlocked"],
+        ["Appearance direction", "Teal twin tails, coral-tinted tips, cream/teal/deep-ink tech jacket and transparent tablet (draft)"],
+        ["Image generation", "Nano Banana 3 (draft); details pending AI redraw and pen-display retouching"],
         ["Source", "linxira-artwork/characters/linxira.md"],
       ],
-      conceptTitle: "Concept Art",
-      conceptDesc: "Reserved slots for a few concept images exploring poses, outfits and atmosphere later. All slots are empty placeholders for now.",
-      conceptAlt: "Concept art placeholder; artwork pending",
-      conceptLabel: "Concept",
+      conceptTitle: "Concept & Scene Art",
+      conceptDesc: "Two scene concepts and a 30° full-body view, all first-pass drafts generated with Nano Banana 3; details will be resolved through the later AI redraw and manual pen-display retouching.",
+      concepts: [
+        {
+          code: "SCENE 01",
+          title: "Zeta Coding Workstation",
+          src: `${artBase}/linxira-scene-zeta-workstation-v1.jpeg`,
+          alt: "Linxira seated at a bright futuristic workstation interacting with blank holographic panels, generated with Nano Banana 3 as a draft",
+          note: "Generated with Nano Banana 3 · redraw & retouch pending",
+          width: 1344,
+          height: 756,
+        },
+        {
+          code: "SCENE 02",
+          title: "Origin Field Observation Deck",
+          src: `${artBase}/linxira-scene-origin-field-v1.jpeg`,
+          alt: "Linxira standing on a glass observation deck in front of a giant Origin Frame, generated with Nano Banana 3 as a draft",
+          note: "Generated with Nano Banana 3 · redraw & retouch pending",
+          width: 1344,
+          height: 756,
+        },
+        {
+          code: "VIEW 03",
+          title: "30° Full-Body View",
+          src: `${artBase}/linxira-fullbody-30deg-v1.jpeg`,
+          alt: "Linxira 30-degree three-quarter full-body view holding a transparent tablet, generated with Nano Banana 3 as a draft",
+          note: "Generated with Nano Banana 3 · redraw & retouch pending",
+          width: 864,
+          height: 1152,
+        },
+      ],
       turnaroundTitle: "Turnaround",
-      turnaroundDesc: "Reserved front, side and back orthographic board for future reference-sheet checks and consistency review. Currently an empty placeholder.",
-      turnaroundAlt: "Turnaround sheet placeholder; artwork pending",
-      turnaroundCode: "ORTHOGRAPHIC // TURNAROUND",
-      front: "Front",
-      side: "Side",
-      back: "Back",
-      frontSub: "FRONT",
-      sideSub: "SIDE",
-      backSub: "BACK",
+      turnaroundDesc: "Front, side and back orthographic views with a chibi proportion reference, generated with Nano Banana 3 as a draft; details will be resolved through the later AI redraw and manual pen-display retouching.",
+      turnaroundAlt: "Linxira front, side and back turnaround sheet with chibi reference, generated with Nano Banana 3 as a draft",
+      turnaroundImage: `${artBase}/linxira-turnaround-chibi-v1.jpeg`,
+      turnaroundCode: "ORTHOGRAPHIC // TURNAROUND + CHIBI",
+      turnaroundNote: "NANO BANANA 3 · AI DRAFT",
       formsTitle: "One character, three forms",
       formsDesc: "The system, the agent and the model family share the single Linxira persona.",
       forms: [
@@ -173,7 +232,7 @@ const copy = zh
         { tag: "Model form", name: "Linxira model family", desc: "Representative of the Linxira fine-tuned model family; actual models follow their own repositories and release notes." },
       ],
       visualTitle: "Visual & Body Forms",
-      visualDesc: "Brand colours and two body forms are set; hairstyle, outfit and accessories remain open for the official design.",
+      visualDesc: "The first-pass artwork is now public; brand colours and two body forms are set, while details will be resolved through the later AI redraw and manual pen-display retouching.",
       paletteTitle: "Brand palette",
       palette: [
         { name: "Teal", en: "Primary", hex: "#20B8B0" },
@@ -188,8 +247,8 @@ const copy = zh
       ],
       bodyTitle: "Two body forms",
       bodyForms: [
-        { name: "Q-version (Chibi)", desc: "Small, exaggerated proportions in a cute style; exact proportions and look pending." },
-        { name: "Full form", desc: "Adult female proportions; exact proportions and look pending." },
+        { name: "Q-version (Chibi)", desc: "Small, exaggerated cute proportions; now included as a reference alongside the turnaround." },
+        { name: "Full form", desc: "Young, slim female build — age impression open, not childlike, not forced to a mature-adult figure; exact proportions follow the final artwork." },
       ],
       limits: "Do not reuse proprietary elements or names from retired characters, third-party characters, third-party IP, or third-party model-brand memes or likenesses.",
       personaTitle: "Personality & Role",
@@ -204,7 +263,7 @@ const copy = zh
       usageLinks: "Full policy and written brief",
       trademarksLink: "TRADEMARKS.md",
       briefLink: "characters/linxira.md",
-      footerNote: "Visual assets pending; the written character brief lives in linxira-artwork/characters/linxira.md.",
+      footerNote: "The written character brief lives in linxira-artwork/characters/linxira.md; page artwork is a first-pass draft generated with Nano Banana 3, and details will be resolved through the later AI redraw and manual pen-display retouching.",
       backBrand: "Brand assets",
       backZeta: "Zeta",
       backHome: "Home",
@@ -236,17 +295,13 @@ const copy = zh
             <a class="chr-btn" href={briefUrl} target="_blank" rel="noopener">{copy.sourceBrief} ↗</a>
           </div>
         </div>
-        <div class="chr-hero__plate">
-          <div class="chr-frame" role="img" aria-label={copy.idAlt}>
-            <span class="chr-frame__code">{copy.frameCode}</span>
-            <div class="chr-frame__center">
-              <img class="chr-logo chr-logo--dark" src="/assets/linxira-l-on-dark.svg" alt="" width="88" height="88" />
-              <img class="chr-logo chr-logo--light" src="/assets/linxira-l.svg" alt="" width="88" height="88" />
-              <span class="chr-pending-tag">{copy.pending}</span>
-            </div>
-            <span class="chr-frame__foot">{copy.frameFoot}</span>
-          </div>
-        </div>
+        <figure class="chr-hero__plate chr-art-card">
+          <img class="chr-art-img" src={copy.heroImage} alt={copy.heroAlt} width="864" height="1152" decoding="async" fetchpriority="high" />
+          <figcaption class="chr-art-caption">
+            <span>{copy.frameCode}</span>
+            <span>{copy.frameFoot}</span>
+          </figcaption>
+        </figure>
       </header>
 
       <nav class="chr-index" aria-label={copy.navLabel}>
@@ -255,6 +310,11 @@ const copy = zh
         <a href="#turnaround">{copy.navTurnaround}</a>
       </nav>
 
+      <aside class="chr-ai-note" aria-label={copy.aiTag}>
+        <span class="chr-ai-note__tag">{copy.aiTag}</span>
+        <p>{copy.aiNotice}</p>
+      </aside>
+
       <section id="id-sheet" class="chr-section">
         <header class="chr-section__head">
           <span class="chr-num">01</span>
@@ -262,18 +322,16 @@ const copy = zh
             <h2>{copy.idTitle}</h2>
             <p>{copy.idDesc}</p>
           </div>
-          <span class="chr-status">{copy.pendingShort}</span>
+          <span class="chr-status">{copy.draftStatus}</span>
         </header>
         <div class="chr-id-layout">
-          <div class="chr-plate chr-plate--portrait" role="img" aria-label={copy.idAlt}>
-            <span class="chr-plate__code">{copy.idPlateCode}</span>
-            <div class="chr-plate__center">
-              <img class="chr-logo chr-logo--dark" src="/assets/linxira-l-on-dark.svg" alt="" width="64" height="64" />
-              <img class="chr-logo chr-logo--light" src="/assets/linxira-l.svg" alt="" width="64" height="64" />
-              <span class="chr-plate__title">{copy.pending}</span>
-            </div>
-            <span class="chr-plate__foot">LINXIRA · 林曦冉</span>
-          </div>
+          <figure class="chr-plate chr-art-card chr-id-card">
+            <img class="chr-art-img" src={copy.idImage} alt={copy.idAlt} width="864" height="1152" loading="lazy" decoding="async" />
+            <figcaption class="chr-art-caption">
+              <span>{copy.idPlateCode}</span>
+              <span>{copy.idNote}</span>
+            </figcaption>
+          </figure>
           <aside class="chr-notes">
             <h3>{copy.idNoteTitle}</h3>
             <dl>
@@ -292,19 +350,19 @@ const copy = zh
             <h2>{copy.conceptTitle}</h2>
             <p>{copy.conceptDesc}</p>
           </div>
-          <span class="chr-status">{copy.pendingShort}</span>
+          <span class="chr-status">{copy.draftStatus}</span>
         </header>
         <div class="chr-concept-grid">
-          {[1, 2, 3].map((n) => (
-            <figure class="chr-plate chr-plate--concept">
-              <span class="chr-plate__code">CONCEPT 0{n}</span>
-              <div class="chr-plate__center" role="img" aria-label={copy.conceptAlt}>
-                <img class="chr-logo chr-logo--dark" src="/assets/linxira-l-on-dark.svg" alt="" width="48" height="48" />
-                <img class="chr-logo chr-logo--light" src="/assets/linxira-l.svg" alt="" width="48" height="48" />
-                <span class="chr-plate__title">{copy.conceptLabel} 0{n}</span>
-                <span class="chr-plate__sub">{copy.pending}</span>
+          {copy.concepts.map((item) => (
+            <figure class="chr-plate chr-concept-card">
+              <div class="chr-concept-media">
+                <img src={item.src} alt={item.alt} width={item.width} height={item.height} loading="lazy" decoding="async" />
               </div>
-              <figcaption>{copy.conceptLabel} 0{n} · {copy.pendingShort}</figcaption>
+              <figcaption class="chr-concept-caption">
+                <span class="chr-concept-code">{item.code}</span>
+                <strong>{item.title}</strong>
+                <span class="chr-concept-note">{item.note}</span>
+              </figcaption>
             </figure>
           ))}
         </div>
@@ -317,27 +375,15 @@ const copy = zh
             <h2>{copy.turnaroundTitle}</h2>
             <p>{copy.turnaroundDesc}</p>
           </div>
-          <span class="chr-status">{copy.pendingShort}</span>
+          <span class="chr-status">{copy.draftStatus}</span>
         </header>
-        <div class="chr-plate chr-plate--turnaround" role="img" aria-label={copy.turnaroundAlt}>
-          <span class="chr-plate__code">{copy.turnaroundCode}</span>
-          <div class="chr-turn-grid">
-            {[
-              [copy.front, copy.frontSub],
-              [copy.side, copy.sideSub],
-              [copy.back, copy.backSub],
-            ].map(([label, sub]) => (
-              <div class="chr-turn-cell">
-                <span class="chr-turn-cell__sub">{sub}</span>
-                <img class="chr-logo chr-logo--dark" src="/assets/linxira-l-on-dark.svg" alt="" width="40" height="40" />
-                <img class="chr-logo chr-logo--light" src="/assets/linxira-l.svg" alt="" width="40" height="40" />
-                <span class="chr-turn-cell__label">{label}</span>
-                <span class="chr-turn-cell__pending">{copy.pendingShort}</span>
-              </div>
-            ))}
-          </div>
-          <span class="chr-plate__foot">{copy.pending}</span>
-        </div>
+        <figure class="chr-plate chr-turnaround-card">
+          <img src={copy.turnaroundImage} alt={copy.turnaroundAlt} width="1344" height="756" loading="lazy" decoding="async" />
+          <figcaption class="chr-art-caption">
+            <span>{copy.turnaroundCode}</span>
+            <span>{copy.turnaroundNote}</span>
+          </figcaption>
+        </figure>
       </section>
 
       <section class="chr-section">
@@ -557,70 +603,49 @@ const copy = zh
     .chr-btn--primary { background: var(--sr-blue); border-color: var(--sr-blue); color: var(--sr-bone); }
     .chr-btn--primary:hover { background: var(--sr-blue-bright); border-color: var(--sr-blue-bright); color: var(--sr-bone); }
 
-    .chr-hero__plate { min-width: 0; }
-    .chr-frame, .chr-plate {
+    .chr-hero__plate { margin: 0; min-width: 0; }
+    .chr-plate, .chr-art-card {
       position: relative;
       overflow: hidden;
       border: 1px solid var(--sr-line);
       background: var(--t-surface);
     }
-    .chr-frame::before, .chr-plate::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background-image:
-        linear-gradient(to right, var(--sr-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--sr-line) 1px, transparent 1px);
-      background-size: 32px 32px;
-      opacity: .45;
-    }
-    .chr-frame {
-      aspect-ratio: 4 / 5;
+    .chr-art-card { margin: 0; display: flex; flex-direction: column; }
+    .chr-art-img { display: block; width: 100%; height: auto; background: #f4f7f6; }
+    .chr-art-caption {
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
       justify-content: space-between;
-      padding: 1rem;
-      background: linear-gradient(145deg, var(--t-surface), var(--t-bg-deep));
-    }
-    .chr-frame__code, .chr-plate__code {
-      position: relative;
-      z-index: 1;
+      gap: .35rem .9rem;
+      padding: .7rem .85rem;
+      border-top: 1px solid var(--sr-line);
+      background: var(--t-surface);
       font-family: var(--t-font-mono);
-      font-size: .64rem;
-      letter-spacing: .08em;
-      color: var(--t-text-muted);
-    }
-    .chr-frame__center, .chr-plate__center {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: .75rem;
-      text-align: center;
-    }
-    .chr-logo--light { display: none; }
-    html[data-theme="light"] .chr-logo--dark { display: none; }
-    html[data-theme="light"] .chr-logo--light { display: block; }
-    .chr-pending-tag {
-      border: 1px solid var(--sr-line-strong);
-      padding: .28rem .55rem;
-      font-family: var(--t-font-mono);
-      font-size: .66rem;
+      font-size: .62rem;
       letter-spacing: .06em;
-      color: var(--t-text-secondary);
-    }
-    .chr-frame__foot, .chr-plate__foot {
-      position: relative;
-      z-index: 1;
-      font-family: var(--t-font-mono);
-      font-size: .63rem;
-      letter-spacing: .08em;
       color: var(--t-text-muted);
     }
-    .chr-frame__foot { text-align: right; }
+    .chr-ai-note {
+      display: flex;
+      align-items: flex-start;
+      gap: .85rem;
+      margin-top: 1.25rem;
+      padding: .9rem 1rem;
+      border: 1px solid var(--sr-line);
+      border-left: 3px solid var(--chr-teal);
+      background: var(--t-surface);
+    }
+    .chr-ai-note__tag {
+      flex: none;
+      padding: .18rem .45rem;
+      border: 1px solid var(--chr-teal);
+      color: var(--chr-teal);
+      font-family: var(--t-font-mono);
+      font-size: .62rem;
+      letter-spacing: .06em;
+      line-height: 1.5;
+    }
+    .chr-ai-note p { margin: 0; color: var(--t-text-secondary); font-size: .82rem; line-height: 1.75; }
 
     .chr-index {
       display: flex;
@@ -682,25 +707,8 @@ const copy = zh
       gap: clamp(1.25rem, 3vw, 2rem);
       align-items: stretch;
     }
-    .chr-plate--portrait {
-      aspect-ratio: 3 / 4;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 1rem;
-      background: var(--t-surface);
-    }
-    .chr-plate__title {
-      font-family: var(--t-font-mono);
-      font-size: .76rem;
-      letter-spacing: .05em;
-      color: var(--t-text-secondary);
-    }
-    .chr-plate__sub {
-      font-family: var(--t-font-mono);
-      font-size: .68rem;
-      color: var(--t-text-muted);
-    }
+    .chr-id-card { min-width: 0; }
+    .chr-id-card .chr-art-img { aspect-ratio: 3 / 4; object-fit: cover; }
     .chr-notes, .chr-card, .chr-usage {
       border: 1px solid var(--sr-line);
       background: var(--t-surface);
@@ -728,58 +736,41 @@ const copy = zh
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1rem;
+      align-items: stretch;
     }
-    .chr-plate--concept {
+    .chr-concept-card {
       margin: 0;
       display: flex;
       flex-direction: column;
-      min-height: 240px;
-      padding: 1rem;
     }
-    .chr-plate--concept .chr-plate__code { margin-bottom: 1rem; }
-    .chr-plate--concept .chr-plate__center { flex: 1; }
-    .chr-plate--concept figcaption {
-      position: relative;
-      z-index: 1;
-      margin-top: 1rem;
-      padding-top: .7rem;
-      border-top: 1px solid var(--sr-line);
-      font-family: var(--t-font-mono);
-      font-size: .67rem;
-      color: var(--t-text-muted);
-    }
-    .chr-plate--turnaround {
-      padding: 1rem;
-      background: var(--t-surface);
-    }
-    .chr-plate--turnaround > .chr-plate__code { display: block; margin-bottom: 1rem; }
-    .chr-plate--turnaround > .chr-plate__foot { display: block; margin-top: 1rem; text-align: right; }
-    .chr-turn-grid {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      border: 1px solid var(--sr-line);
-    }
-    .chr-turn-cell {
+    .chr-concept-media {
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: .6rem;
-      min-height: 220px;
-      padding: 1rem;
-      text-align: center;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border-bottom: 1px solid var(--sr-line);
+      background: #f4f7f6;
     }
-    .chr-turn-cell + .chr-turn-cell { border-left: 1px solid var(--sr-line); }
-    .chr-turn-cell__sub {
+    .chr-concept-media img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; }
+    .chr-concept-caption {
+      display: flex;
+      flex-direction: column;
+      gap: .28rem;
+      padding: .85rem .9rem;
+      background: var(--t-surface);
+    }
+    .chr-concept-code {
       font-family: var(--t-font-mono);
       font-size: .62rem;
-      letter-spacing: .1em;
-      color: var(--t-text-muted);
+      letter-spacing: .08em;
+      color: var(--sr-blue-bright);
     }
-    .chr-turn-cell__label { color: var(--t-text); font-size: .9rem; }
-    .chr-turn-cell__pending { font-family: var(--t-font-mono); font-size: .64rem; color: var(--t-text-muted); }
+    .chr-concept-caption strong { color: var(--t-text); font-size: .92rem; line-height: 1.5; }
+    .chr-concept-note { color: var(--t-text-muted); font-family: var(--t-font-mono); font-size: .63rem; line-height: 1.5; }
+    .chr-turnaround-card { margin: 0; background: #fff; }
+    .chr-turnaround-card > img { display: block; width: 100%; height: auto; }
+    .chr-turnaround-card .chr-art-caption { background: var(--t-surface); }
 
     .chr-forms {
       display: grid;
@@ -845,15 +836,13 @@ const copy = zh
       .chr-hero { grid-template-columns: 1fr; }
       .chr-hero__plate { max-width: 420px; width: 100%; margin: 0 auto; }
       .chr-id-layout, .chr-visual { grid-template-columns: 1fr; }
+      .chr-id-card { max-width: 420px; width: 100%; margin: 0 auto; }
       .chr-forms { grid-template-columns: 1fr; }
     }
     @media (max-width: 680px) {
       .chr-meta { grid-template-columns: 1fr; }
       .chr-concept-grid { grid-template-columns: 1fr; }
-      .chr-plate--concept { min-height: 200px; }
-      .chr-turn-grid { grid-template-columns: 1fr; }
-      .chr-turn-cell { min-height: 160px; }
-      .chr-turn-cell + .chr-turn-cell { border-left: 0; border-top: 1px solid var(--sr-line); }
+      .chr-ai-note { flex-direction: column; gap: .5rem; }
       .chr-section__head { flex-wrap: wrap; }
       .chr-status { margin-left: 0; }
       .chr-notes dl > div, .chr-usage dl > div { grid-template-columns: 1fr; gap: .2rem; }
