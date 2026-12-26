@@ -1,0 +1,26 @@
+# V1 deprecated draft artwork — license notice
+
+Copyright (c) 2026 Linxira OS Project.
+
+The six character artwork files in this directory are licensed under the
+**Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International**
+license (CC BY-NC-SA 4.0):
+
+https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+## Attribution
+
+"Linxira (林曦冉) — V1 deprecated draft artwork" by Linxira OS Project.
+Generated with Nano Banana 3 and subsequently adjusted; archived as deprecated
+V1 drafts and superseded by the V2 artwork.
+
+## Scope
+
+This license applies only to the artwork files in this directory and the
+copyright the Linxira OS Project can claim in them. It does **not** license the
+Linxira, Linxira OS, Origin Frame, Zeta, Zeta LZ or 林曦冉 names, logos, or
+trademarks, which remain governed by `TRADEMARKS.md`. Use of the artwork must
+not imply official endorsement by the Linxira OS Project.
+
+Commercial use, merchandise, official endorsement, or use of the Linxira marks
+requires written permission from the Linxira OS Project.

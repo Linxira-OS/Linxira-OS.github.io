@@ -1,0 +1,172 @@
+---
+import SiteShared from "./SiteShared.astro";
+import Navbar from "./Navbar.astro";
+
+interface Props {
+  lang: "zh" | "en";
+}
+const { lang } = Astro.props;
+const zh = lang === "zh";
+const base = zh ? "/zh" : "/en";
+const artBase = "/assets/characters/linxira/archive/v1-deprecated";
+
+const copy = zh
+  ? {
+      title: "林曦冉 V1 废稿存档 — 已弃用",
+      description: "林曦冉（Linxira）V1 废稿存档：旧版青绿双马尾设计已弃用，按 CC BY-NC-SA 4.0 授权。",
+      kicker: "DEPRECATED ARCHIVE · V1",
+      heading: "V1 废稿存档",
+      intro: "这 6 张图是林曦冉 V1 废稿，已被 V2 当前稿取代，不再作为正式形象使用。本组废稿统一按 CC BY-NC-SA 4.0 授权，仅保留为历史存档。",
+      badge: "V1 废稿 · CC BY-NC-SA 4.0",
+      licenseTitle: "许可与归属",
+      licenseLead: "本页 V1 废稿图像采用 Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International（CC BY-NC-SA 4.0）许可：",
+      licenseList: [
+        "署名：Linxira OS Project · V1 deprecated draft artwork",
+        "非商业：不得将作品用于商业目的；商业使用、周边或官方合作需另行取得书面许可。",
+        "相同方式共享：改编作品必须以相同许可（CC BY-NC-SA 4.0）分发。",
+        "排除范围：本许可仅覆盖项目可主张的插画著作权，不包含 Linxira、Linxira OS、Origin Frame、Zeta、Zeta LZ 或林曦冉名称、Logo 与商标；不得暗示官方背书。",
+        "来源：由 Nano Banana 3 生成并整理，作为 V1 废稿归档。",
+      ],
+      licenseLink: "查看 CC BY-NC-SA 4.0 许可全文 ↗",
+      licenseFile: "下载本组许可说明 LICENSE.txt",
+      currentCta: "返回当前 V2 角色档案 →",
+      home: "返回首页",
+      brand: "品牌资产",
+      v1: "V1 废稿",
+      captions: [
+        ["全身主视觉", "V1 废稿 · 旧版双马尾造型"],
+        ["30° 全身展示", "V1 废稿"],
+        ["标准证件照", "V1 废稿"],
+        ["三视图与 Q版", "V1 废稿"],
+        ["Zeta 编码工作站", "V1 废稿场景图"],
+        ["Origin Field 原点观测台", "V1 废稿场景图"],
+      ],
+      altPrefix: "林曦冉 V1 废稿",
+    }
+  : {
+      title: "Linxira V1 Deprecated Draft Archive",
+      description: "Linxira V1 deprecated draft archive: the old teal twin-tail design is retired and archived under CC BY-NC-SA 4.0.",
+      kicker: "DEPRECATED ARCHIVE · V1",
+      heading: "V1 Deprecated Draft Archive",
+      intro: "These six images are the deprecated V1 Linxira drafts, superseded by the current V2 artwork and no longer used as the official design. The archived V1 drafts are licensed under CC BY-NC-SA 4.0.",
+      badge: "V1 DEPRECATED · CC BY-NC-SA 4.0",
+      licenseTitle: "Licence & attribution",
+      licenseLead: "The V1 draft artwork on this page is licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0):",
+      licenseList: [
+        "Attribution: Linxira OS Project · V1 deprecated draft artwork.",
+        "Non-commercial: no commercial use; commercial use, merchandise or official collaborations require separate written permission.",
+        "Share-alike: adaptations must be distributed under the same licence (CC BY-NC-SA 4.0).",
+        "Exclusions: this licence covers only the artwork copyright the project can claim. It does not cover the Linxira, Linxira OS, Origin Frame, Zeta, Zeta LZ or 林曦冉 names, logos or trademarks, and must not imply official endorsement.",
+        "Provenance: generated with Nano Banana 3 and edited for the V1 deprecated draft archive.",
+      ],
+      licenseLink: "Read the full CC BY-NC-SA 4.0 licence ↗",
+      licenseFile: "Download the archive licence notice LICENSE.txt",
+      currentCta: "Back to the current V2 character dossier →",
+      home: "Home",
+      brand: "Brand assets",
+      v1: "V1 draft",
+      captions: [
+        ["Full-body key visual", "V1 deprecated draft · old twin-tail look"],
+        ["30° full-body view", "V1 deprecated draft"],
+        ["Standard ID portrait", "V1 deprecated draft"],
+        ["Turnaround & chibi", "V1 deprecated draft"],
+        ["Zeta Coding Workstation", "V1 deprecated draft scene"],
+        ["Origin Field Observation Deck", "V1 deprecated draft scene"],
+      ],
+      altPrefix: "Linxira V1 deprecated draft",
+    };
+
+const items = [
+  { src: `${artBase}/linxira-fullbody-v1.jpeg`, width: 864, height: 1152 },
+  { src: `${artBase}/linxira-fullbody-30deg-v1.jpeg`, width: 864, height: 1152 },
+  { src: `${artBase}/linxira-id-photo-v1.jpeg`, width: 864, height: 1152 },
+  { src: `${artBase}/linxira-turnaround-chibi-v1.jpeg`, width: 1344, height: 756 },
+  { src: `${artBase}/linxira-scene-zeta-workstation-v1.jpeg`, width: 1344, height: 756 },
+  { src: `${artBase}/linxira-scene-origin-field-v1.jpeg`, width: 1344, height: 756 },
+];
+---
+
+<!DOCTYPE html>
+<html lang={zh ? "zh-CN" : "en-US"}>
+<head>
+  <SiteShared title={copy.title} description={copy.description} lang={lang} canonical={`https://linxira.github.io${base}/characters/linxira/archive/v1/`} />
+</head>
+<body>
+  <Navbar lang={lang} active="products" themeToggle />
+  <main class="arc-page">
+    <div class="arc-wrap">
+      <header class="arc-head">
+        <p class="arc-kicker">{copy.kicker}</p>
+        <h1>{copy.heading}</h1>
+        <p class="arc-intro">{copy.intro}</p>
+        <div class="arc-actions">
+          <span class="arc-badge">{copy.badge}</span>
+          <a class="arc-btn" href={`${base}/characters/linxira/`}>{copy.currentCta}</a>
+        </div>
+      </header>
+
+      <section class="arc-license" aria-labelledby="licence-title">
+        <h2 id="licence-title">{copy.licenseTitle}</h2>
+        <p>{copy.licenseLead} <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">{copy.licenseLink}</a></p>
+        <ul>
+          {copy.licenseList.map((item) => <li>{item}</li>)}
+        </ul>
+        <a href={`${artBase}/LICENSE.txt`} target="_blank" rel="noopener">{copy.licenseFile} ↗</a>
+      </section>
+
+      <section class="arc-grid" aria-label={copy.heading}>
+        {items.map((item, i) => (
+          <figure class="arc-card">
+            <div class="arc-media">
+              <img src={item.src} alt={`${copy.altPrefix} · ${copy.captions[i][0]}`} width={item.width} height={item.height} loading="lazy" decoding="async" />
+            </div>
+            <figcaption>
+              <span>0{i + 1} · {copy.captions[i][0]}</span>
+              <small>{copy.captions[i][1]}</small>
+            </figcaption>
+          </figure>
+        ))}
+      </section>
+    </div>
+  </main>
+  <footer class="arc-footer">
+    <div class="arc-footer__links">
+      <a href={`${base}/`}>{copy.home}</a>
+      <a href={`${base}/characters/linxira/`}>{copy.currentCta}</a>
+      <a href={`${base}/docs/brand-assets/`}>{copy.brand}</a>
+    </div>
+    <p>Linxira OS™ · V1 deprecated draft artwork is archived under CC BY-NC-SA 4.0; Linxira names and marks remain reserved.</p>
+  </footer>
+
+  <style>
+    .arc-page { padding: clamp(6.5rem, 9vw, 8.5rem) 0 0; }
+    .arc-wrap { max-width: 1180px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 24px); }
+    .arc-head { padding-bottom: clamp(1.8rem, 4vw, 2.8rem); border-bottom: 1px solid var(--sr-line); }
+    .arc-kicker { display: inline-block; margin-bottom: 1rem; padding: .36rem .65rem; border: 1px solid var(--sr-line); color: var(--sr-blue-bright); font-family: var(--t-font-mono); font-size: .7rem; letter-spacing: .08em; }
+    .arc-head h1 { margin: 0 0 .9rem; color: var(--t-text); font-size: clamp(2rem, 4.5vw, 3.4rem); line-height: 1.08; letter-spacing: -.04em; }
+    .arc-intro { max-width: 72ch; margin: 0 0 1.3rem; color: var(--t-text-secondary); line-height: 1.85; }
+    .arc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+    .arc-badge { padding: .35rem .65rem; border: 1px solid #F36F5D; color: #F36F5D; font-family: var(--t-font-mono); font-size: .68rem; letter-spacing: .05em; }
+    .arc-btn { display: inline-flex; align-items: center; min-height: 40px; padding: 0 1rem; border: 1px solid var(--sr-line-strong); color: var(--t-text); font-family: var(--t-font-mono); font-size: .72rem; text-decoration: none; }
+    .arc-btn:hover { border-color: var(--sr-blue); color: var(--sr-blue-bright); }
+    .arc-license { margin: 1.5rem 0; padding: 1.15rem 1.25rem; border: 1px solid var(--sr-line); border-left: 3px solid #F36F5D; background: var(--t-surface); color: var(--t-text-secondary); font-size: .86rem; line-height: 1.8; }
+    .arc-license h2 { margin: 0 0 .5rem; color: var(--t-text); font-size: 1rem; }
+    .arc-license p { margin: 0 0 .5rem; }
+    .arc-license ul { margin: .4rem 0 .8rem; padding-left: 1.2rem; }
+    .arc-license a { color: var(--sr-blue-bright); }
+    .arc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; padding-top: 1rem; }
+    .arc-card { margin: 0; display: flex; flex-direction: column; border: 1px solid var(--sr-line); background: var(--t-surface); overflow: hidden; }
+    .arc-media { aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; background: #f4f7f6; border-bottom: 1px solid var(--sr-line); }
+    .arc-media img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; }
+    .arc-card figcaption { display: flex; flex-direction: column; gap: .2rem; padding: .8rem .9rem; color: var(--t-text); font-size: .86rem; }
+    .arc-card figcaption span { font-family: var(--t-font-mono); font-size: .66rem; letter-spacing: .04em; }
+    .arc-card figcaption small { color: var(--t-text-muted); font-size: .72rem; }
+    .arc-footer { margin-top: clamp(3rem, 6vw, 4.5rem); padding: 2rem 1rem 2.3rem; border-top: 1px solid var(--sr-line); background: var(--t-bg-deep); color: var(--t-text-muted); text-align: center; font-size: .76rem; line-height: 1.8; }
+    .arc-footer__links { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.2rem; margin-bottom: .5rem; font-family: var(--t-font-mono); font-size: .68rem; }
+    .arc-footer__links a { color: var(--t-brand); text-decoration: none; }
+    .arc-footer__links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 900px) { .arc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 680px) { .arc-grid { grid-template-columns: 1fr; } }
+  </style>
+</body>
+</html>

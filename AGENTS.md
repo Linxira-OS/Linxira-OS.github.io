@@ -30,11 +30,11 @@ src/
   sites/
     bio-sdk/                 bio-sdk 子站：BioSDKLayout.astro + components/
     zeta/                    zeta 子站：ZetaLayoutV2.astro（终端优先产品线）
-  components/                主站共享组件：Navbar / PageLayout / DocsLayout / SiteShared / CharacterDossier
+  components/                主站共享组件：Navbar / PageLayout / DocsLayout / SiteShared / CharacterDossier / CharacterArchiveV1
   data/blog.ts               旧手写文章注册表（2026-09 前；新文章不要加条目）
   posts/                     新博客 Markdown 唯一来源：<slug>.zh.md + <slug>.en.md
   content/                   Astro 内容集合：仅 docs/（文档页内容）；_legacy/ 为已迁移旧稿，不生成路由
-public/                      静态资源（`public/bio-sdk/`、`public/packages/` 为独立产物，不经 Astro 编译；`public/assets/characters/linxira/` 存放角色档案页图像，当前为 Nano Banana 3 初稿）
+public/                      静态资源（`public/bio-sdk/`、`public/packages/` 为独立产物，不经 Astro 编译；`public/assets/characters/linxira/` 存放角色档案页 V2 当前图像，`archive/v1-deprecated/` 存放 CC BY-NC-SA 4.0 的 V1 废稿存档）
 .github/workflows/deploy.yml 推送 master 自动构建部署
 ```
 
