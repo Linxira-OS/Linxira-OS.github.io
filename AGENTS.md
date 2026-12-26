@@ -30,7 +30,7 @@ src/
   sites/
     bio-sdk/                 bio-sdk 子站：BioSDKLayout.astro + components/
     zeta/                    zeta 子站：ZetaLayoutV2.astro（终端优先产品线）
-  components/                主站共享组件：Navbar / PageLayout / DocsLayout / SiteShared
+  components/                主站共享组件：Navbar / PageLayout / DocsLayout / SiteShared / CharacterDossier
   data/blog.ts               旧手写文章注册表（2026-09 前；新文章不要加条目）
   posts/                     新博客 Markdown 唯一来源：<slug>.zh.md + <slug>.en.md
   content/                   Astro 内容集合：仅 docs/（文档页内容）；_legacy/ 为已迁移旧稿，不生成路由

@@ -37,7 +37,7 @@ order: 2
 <tr><td style="padding:0.6rem 0.8rem; border:1px solid var(--t-border-subtle); color:#94a3b8;">Zeta LZ 16px 简化标</td><td style="padding:0.6rem 0.8rem; border:1px solid var(--t-border-subtle);"><a href="/assets/zeta-logo-16.svg">zeta-logo-16.svg</a></td><td style="padding:0.6rem 0.8rem; border:1px solid var(--t-border-subtle);">用于 favicon 与 24px 以下场景</td></tr>
 </table>
 <h2>角色人设</h2>
-<p>林曦冉（Linxira）是 Linxira OS、Zeta 编码代理与 Linxira 模型家族共用的唯一官方拟人角色；Zeta 是同一角色的 agent 形态，不另设第二个角色。她是 Linxira OS 项目通过使用主张的未注册商标与品牌资产。形象图尚未发布，文字设定见 <a href="https://github.com/Linxira-OS/linxira-artwork/blob/master/characters/linxira.md">characters/linxira.md</a>，完整政策见 <a href="https://github.com/Linxira-OS/linxira-artwork/blob/master/TRADEMARKS.md">TRADEMARKS.md</a>。</p>
+<p>林曦冉（Linxira）是 Linxira OS、Zeta 编码代理与 Linxira 模型家族共用的唯一官方拟人角色；Zeta 是同一角色的 agent 形态，不另设第二个角色。她是 Linxira OS 项目通过使用主张的未注册商标与品牌资产。完整档案见 <a href="/zh/characters/linxira/">林曦冉角色档案</a>；形象图尚未发布，文字设定见 <a href="https://github.com/Linxira-OS/linxira-artwork/blob/master/characters/linxira.md">characters/linxira.md</a>，完整政策见 <a href="https://github.com/Linxira-OS/linxira-artwork/blob/master/TRADEMARKS.md">TRADEMARKS.md</a>。</p>
 <h2>终端字符画</h2>
 <p>官方终端字符画为基于 Origin Frame（原点框）标识生成的<strong>盲文点阵 60×16</strong> 版本(Chafa 生成)。随 <code>linxira-artwork</code> 软件包以 <code>/usr/share/linxira/linxira-logo-braille60.ansi</code> 安装,安装后的系统由 fastfetch 在终端显示。</p>
 <pre data-art="dark" style="background:#0A0E11; border:1px solid var(--t-border-subtle); border-radius:10px; padding:1rem 1.2rem; overflow-x:auto; font-family:Consolas,'Noto Sans Mono',ui-monospace,monospace; font-size:13px; line-height:1.4; color:#20B8B0;">
