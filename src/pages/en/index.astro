@@ -4,6 +4,7 @@ import Navbar from "../../components/Navbar.astro";
 import "../../styles/linxira-theme.css";
 import "../../styles/linxira-fonts.css";
 import "../../styles/linxira-components.css";
+import "../../styles/signal-room.css";
 import { getAllPosts } from "../../data/allPosts";
 import { releases } from "../../data/releases";
 import { ecosystem } from "../../data/ecosystem";
@@ -39,8 +40,13 @@ const blogPosts = await getAllPosts();
   <meta name="theme-color" content="#0E1417" media="(prefers-color-scheme: dark)">
   <link rel="preload" href="/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <style is:global>
+    /* Low-specificity reset: page-scoped [data-astro-cid] rules used to
+       override .lx-* component padding (e.g. .lx-notice's left rule). */
+    *, *::before, *::after { box-sizing: border-box; }
+    * { margin: 0; padding: 0; }
+  </style>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
     :root {
       --bg: var(--t-bg); --bg-deep: var(--t-bg-deep); --bg-alt: var(--t-surface);
       --ink: var(--t-text); --ink-strong: var(--t-text);
@@ -271,7 +277,11 @@ const blogPosts = await getAllPosts();
     .release-status-line { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1.2rem; }
     .release-item { font-size: 0.82rem; color: var(--muted); display: flex; align-items: center; gap: 0.4rem; }
 
-    footer { text-align: center; padding: 3rem 2rem; color: var(--faint); font-size: 0.85rem; border-top: 1px solid var(--line); background: var(--bg-deep); }
+    .site-footer { display: flex; flex-direction: column; align-items: center; gap: 0.55rem; padding: 3rem 2rem 2.7rem; border-top: 1px solid var(--sr-line); background: var(--t-bg-deep); color: var(--t-text-muted); font-size: 0.8rem; line-height: 1.8; text-align: center; }
+    .site-footer__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.35rem; margin-bottom: 0.35rem; font-family: var(--t-font-mono); font-size: 0.72rem; letter-spacing: 0.04em; }
+    .site-footer__links a { color: var(--t-brand); text-decoration: none; }
+    .site-footer__links a:hover { color: var(--t-brand-hover); text-decoration: underline; text-underline-offset: 3px; }
+    .site-footer__legal { margin: 0; max-width: 78ch; text-wrap: pretty; }
 
     @media (max-width: 768px) {
       .hero h1 { font-size: 2.5rem; }
@@ -283,15 +293,17 @@ const blogPosts = await getAllPosts();
       .product-showcase { grid-template-columns: 1fr; }
     }
 
-    /* ---------- Static status rail: moving text goes soft at 1080p ---------- */
-    .ticker-wrap { border-top: 1px solid var(--t-border-subtle); border-bottom: 1px solid var(--t-border-subtle); background: var(--t-surface-2); }
-    .ticker { display: flex; flex-wrap: wrap; justify-content: center; width: 100%; }
-    .ticker-item { display: flex; align-items: center; gap: 0.55rem; padding: 0.7rem 1.2rem; white-space: normal; font-size: 0.94rem; line-height: 1.6; color: var(--t-text-secondary); }
-    .ticker-item b { color: var(--t-brand); font-weight: 600; }
-    .ticker-item .tdot { width: 6px; height: 6px; border-radius: 50%; background: var(--t-brand); box-shadow: 0 0 10px color-mix(in oklab, var(--t-brand) 80%, transparent); flex: none; }
-    @media (max-width: 760px) {
-      .ticker { flex-direction: column; align-items: stretch; }
-      .ticker-item { padding: 0.55rem 1.1rem; }
+    /* ---------- Data rail (horizontal scroll · pause on hover) ---------- */
+    .ticker-wrap { overflow: hidden; border-top: 1px solid var(--t-border-subtle); border-bottom: 1px solid var(--t-border-subtle); background: var(--t-bg-deep); }
+    .ticker { display: flex; width: max-content; animation: ticker-scroll 44s linear infinite; }
+    .ticker-wrap:hover .ticker { animation-play-state: paused; }
+    .ticker-item { display: flex; align-items: center; gap: 0.55rem; padding: 0.72rem 2rem; white-space: nowrap; font-family: var(--t-font-mono); font-size: 0.82rem; line-height: 1.6; color: var(--t-text-secondary); }
+    .ticker-item b { color: var(--t-text); font-weight: 600; }
+    .ticker-item .tdot { width: 6px; height: 6px; border-radius: 50%; background: var(--t-brand); box-shadow: none; flex: none; }
+    @keyframes ticker-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-wrap { overflow-x: auto; }
+      .ticker { animation: none; }
     }
 
     /* ---------- Highlight slideshow (auto-play) ---------- */
@@ -469,15 +481,19 @@ const blogPosts = await getAllPosts();
     </div>
   </section>
 
-  <!-- Data rail (static wrap, keeps small text legible) -->
+  <!-- Data rail (horizontal scroll · pause on hover) -->
   <div class="ticker-wrap">
     <div class="ticker">
-      <span class="ticker-item"><span class="tdot"></span><b>Latest image batch</b> {releases.iso.label} · {releases.iso.sizeHuman}</span>
-      <span class="ticker-item"><span class="tdot"></span>Catalog <b>{ecosystem.catalogTotal}</b> entries · <b>{ecosystem.catalogReviewed}</b> reviewed · <b>{ecosystem.catalogCategories}</b> categories</span>
-      <span class="ticker-item"><span class="tdot"></span>First-party packages <b>{ecosystem.packageTotal}</b>, of which <b>{ecosystem.groupTotal}</b> join the pacman group <b>linxira</b></span>
-      <span class="ticker-item"><span class="tdot"></span>Signed repo <b>[linxira]</b> · SigLevel = Required DatabaseOptional</span>
-      <span class="ticker-item"><span class="tdot"></span>Dual kernel + Timeshift snapshot rollback</span>
-      <span class="ticker-item"><span class="tdot"></span>Docs in EN / 中文 / 繁體</span>
+      {[0, 1].map(() => (
+        <>
+          <span class="ticker-item"><span class="tdot"></span><b>Latest image batch</b> {releases.iso.label} · {releases.iso.sizeHuman}</span>
+          <span class="ticker-item"><span class="tdot"></span>Catalog <b>{ecosystem.catalogTotal}</b> entries · <b>{ecosystem.catalogReviewed}</b> reviewed · <b>{ecosystem.catalogCategories}</b> categories</span>
+          <span class="ticker-item"><span class="tdot"></span>First-party packages <b>{ecosystem.packageTotal}</b>, of which <b>{ecosystem.groupTotal}</b> join the pacman group <b>linxira</b></span>
+          <span class="ticker-item"><span class="tdot"></span>Signed repo <b>[linxira]</b> · SigLevel = Required DatabaseOptional</span>
+          <span class="ticker-item"><span class="tdot"></span>Dual kernel + Timeshift snapshot rollback</span>
+          <span class="ticker-item"><span class="tdot"></span>Docs in EN / 中文 / 繁體</span>
+        </>
+      ))}
     </div>
   </div>
 
@@ -843,9 +859,14 @@ wsl -d linxira</code></pre>
     </div>
   </section>
 
-  <footer>
-    <p>Linxira OS™ · Linxira, Linxira OS, Origin Frame and Zeta are claimed trademarks of the Linxira OS project. Linxira OS is built directly on Arch Linux; an independent project with no affiliation to or endorsement by Arch Linux or Arch Linux ARM. Linux is a registered trademark of Linus Torvalds; all other third-party names, marks, and logos belong to their respective owners. Brand assets: <a href="/en/docs/brand-assets/" style="color:var(--t-text-muted);">Brand Asset Policy</a>.</p>
-    <p style="margin-top:0.6rem;">Community: <a href="https://github.com/Linxira-OS/.github/discussions" target="_blank" rel="noopener" style="color:var(--t-text-muted);">GitHub Discussions</a> — only on the organization hub.</p>
+  <footer class="site-footer">
+    <nav class="site-footer__links" aria-label="Footer links">
+      <a href="/en/docs/brand-assets/">Brand Asset Policy</a>
+      <a href="https://github.com/Linxira-OS/.github/discussions" target="_blank" rel="noopener">GitHub Discussions (organization hub only)</a>
+    </nav>
+    <p class="site-footer__legal">Linxira OS™ · Linxira, Linxira OS, Origin Frame and Zeta are claimed trademarks of the Linxira OS project.</p>
+    <p class="site-footer__legal">Linxira OS is built directly on Arch Linux; an independent project with no affiliation to or endorsement by Arch Linux or Arch Linux ARM. Linux is a registered trademark of Linus Torvalds.</p>
+    <p class="site-footer__legal">All other third-party names, marks and logos belong to their respective owners.</p>
   </footer>
 
   <button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
@@ -1076,6 +1097,5 @@ wsl -d linxira</code></pre>
       heroEl.addEventListener('mouseleave', () => { heroContent.style.transform = ''; });
     }
   </script>
-  <style is:inline>@import "/styles/signal-room.css";</style>
 </body>
 </html>

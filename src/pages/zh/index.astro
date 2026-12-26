@@ -4,6 +4,7 @@ import Navbar from "../../components/Navbar.astro";
 import "../../styles/linxira-theme.css";
 import "../../styles/linxira-fonts.css";
 import "../../styles/linxira-components.css";
+import "../../styles/signal-room.css";
 import { getAllPosts } from "../../data/allPosts";
 import { releases } from "../../data/releases";
 import { ecosystem } from "../../data/ecosystem";
@@ -39,13 +40,18 @@ const blogPosts = await getAllPosts();
   <meta name="theme-color" content="#0E1417" media="(prefers-color-scheme: dark)">
   <link rel="preload" href="/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <style is:global>
+    /* 低特异性复位：避免页面 scoped 的 [data-astro-cid] 规则覆盖 .lx-* 组件的 padding
+       （例如 .lx-notice 的左竖条压到正文）。 */
+    *, *::before, *::after { box-sizing: border-box; }
+    * { margin: 0; padding: 0; }
+  </style>
   <style>
     /* ==========================================================================
        Linxira 官网首页 — 科技感 + 苹果液态玻璃
        配色沿用品牌色系（teal var(--t-brand) / coral var(--t-signal) / 深底 var(--t-bg-deep)）保持不变。
        新增：粒子网络背景、产品平级双卡、滚动揭示、统计数字动画、液态玻璃卡片。
        ========================================================================== */
-    * { margin: 0; padding: 0; box-sizing: border-box; }
     :root {
       --bg: var(--t-bg); --bg-deep: var(--t-bg-deep); --bg-alt: var(--t-surface);
       --ink: var(--t-text); --ink-strong: var(--t-text);
@@ -289,7 +295,11 @@ const blogPosts = await getAllPosts();
     .release-status-line { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1.2rem; }
     .release-item { font-size: 0.82rem; color: var(--muted); display: flex; align-items: center; gap: 0.4rem; }
 
-    footer { text-align: center; padding: 3rem 2rem; color: var(--faint); font-size: 0.85rem; border-top: 1px solid var(--line); background: var(--bg-deep); }
+    .site-footer { display: flex; flex-direction: column; align-items: center; gap: 0.55rem; padding: 3rem 2rem 2.7rem; border-top: 1px solid var(--sr-line); background: var(--t-bg-deep); color: var(--t-text-muted); font-size: 0.8rem; line-height: 1.8; text-align: center; }
+    .site-footer__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.35rem; margin-bottom: 0.35rem; font-family: var(--t-font-mono); font-size: 0.72rem; letter-spacing: 0.04em; }
+    .site-footer__links a { color: var(--t-brand); text-decoration: none; }
+    .site-footer__links a:hover { color: var(--t-brand-hover); text-decoration: underline; text-underline-offset: 3px; }
+    .site-footer__legal { margin: 0; max-width: 78ch; text-wrap: pretty; }
 
     @media (max-width: 768px) {
       .hero h1 { font-size: 2.5rem; }
@@ -301,15 +311,17 @@ const blogPosts = await getAllPosts();
       .product-showcase { grid-template-columns: 1fr; }
     }
 
-    /* ---------- 数据状态条（静态换行，避免移动文字在 1080p 下发虚） ---------- */
-    .ticker-wrap { border-top: 1px solid var(--t-border-subtle); border-bottom: 1px solid var(--t-border-subtle); background: var(--t-surface-2); }
-    .ticker { display: flex; flex-wrap: wrap; justify-content: center; width: 100%; }
-    .ticker-item { display: flex; align-items: center; gap: 0.55rem; padding: 0.7rem 1.2rem; white-space: normal; font-size: 0.94rem; line-height: 1.6; color: var(--t-text-secondary); }
-    .ticker-item b { color: var(--t-brand); font-weight: 600; }
-    .ticker-item .tdot { width: 6px; height: 6px; border-radius: 50%; background: var(--t-brand); box-shadow: 0 0 10px color-mix(in oklab, var(--t-brand) 80%, transparent); flex: none; }
-    @media (max-width: 760px) {
-      .ticker { flex-direction: column; align-items: stretch; }
-      .ticker-item { padding: 0.55rem 1.1rem; }
+    /* ---------- 数据状态条（水平滚动 · hover 暂停） ---------- */
+    .ticker-wrap { overflow: hidden; border-top: 1px solid var(--t-border-subtle); border-bottom: 1px solid var(--t-border-subtle); background: var(--t-bg-deep); }
+    .ticker { display: flex; width: max-content; animation: ticker-scroll 44s linear infinite; }
+    .ticker-wrap:hover .ticker { animation-play-state: paused; }
+    .ticker-item { display: flex; align-items: center; gap: 0.55rem; padding: 0.72rem 2rem; white-space: nowrap; font-family: var(--t-font-mono); font-size: 0.82rem; line-height: 1.6; color: var(--t-text-secondary); }
+    .ticker-item b { color: var(--t-text); font-weight: 600; }
+    .ticker-item .tdot { width: 6px; height: 6px; border-radius: 50%; background: var(--t-brand); box-shadow: none; flex: none; }
+    @keyframes ticker-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-wrap { overflow-x: auto; }
+      .ticker { animation: none; }
     }
 
     /* ---------- 实机亮点轮播（模拟界面 · 自动播放） ---------- */
@@ -481,15 +493,19 @@ const blogPosts = await getAllPosts();
     </div>
   </section>
 
-  <!-- 数据状态条（静态换行，保证小字号清晰） -->
+  <!-- 数据状态条（水平滚动 · hover 暂停） -->
   <div class="ticker-wrap">
     <div class="ticker">
-      <span class="ticker-item"><span class="tdot"></span><b>最新镜像批次</b> {releases.iso.label} · {releases.iso.sizeHuman}</span>
-      <span class="ticker-item"><span class="tdot"></span>软件目录 <b>{ecosystem.catalogTotal}</b> 条 · 已审核 <b>{ecosystem.catalogReviewed}</b> 条 · <b>{ecosystem.catalogCategories}</b> 个分类</span>
-      <span class="ticker-item"><span class="tdot"></span>自研包 <b>{ecosystem.packageTotal}</b> 个，其中 <b>{ecosystem.groupTotal}</b> 个并入 pacman 组 <b>linxira</b></span>
-      <span class="ticker-item"><span class="tdot"></span>签名仓库 <b>[linxira]</b> · SigLevel = Required DatabaseOptional</span>
-      <span class="ticker-item"><span class="tdot"></span>双内核 + Timeshift 快照回滚</span>
-      <span class="ticker-item"><span class="tdot"></span>中 / 英 / 繁三语文档与社区</span>
+      {[0, 1].map(() => (
+        <>
+          <span class="ticker-item"><span class="tdot"></span><b>最新镜像批次</b> {releases.iso.label} · {releases.iso.sizeHuman}</span>
+          <span class="ticker-item"><span class="tdot"></span>软件目录 <b>{ecosystem.catalogTotal}</b> 条 · 已审核 <b>{ecosystem.catalogReviewed}</b> 条 · <b>{ecosystem.catalogCategories}</b> 个分类</span>
+          <span class="ticker-item"><span class="tdot"></span>自研包 <b>{ecosystem.packageTotal}</b> 个，其中 <b>{ecosystem.groupTotal}</b> 个并入 pacman 组 <b>linxira</b></span>
+          <span class="ticker-item"><span class="tdot"></span>签名仓库 <b>[linxira]</b> · SigLevel = Required DatabaseOptional</span>
+          <span class="ticker-item"><span class="tdot"></span>双内核 + Timeshift 快照回滚</span>
+          <span class="ticker-item"><span class="tdot"></span>中 / 英 / 繁三语文档与社区</span>
+        </>
+      ))}
     </div>
   </div>
 
@@ -858,9 +874,14 @@ wsl -d linxira</code></pre>
     </div>
   </section>
 
-  <footer>
-    <p>Linxira OS™ · Linxira、Linxira OS、Origin Frame 与 Zeta 是 Linxira OS 项目主张的商标。Linxira OS 直接基于 Arch Linux 构建，是与 Arch Linux、Arch Linux ARM 无隶属关系且未经其官方认可的独立项目。Linux 是 Linus Torvalds 的注册商标；其他第三方名称、商标与标识归各自所有者。品牌资产见 <a href="/zh/docs/brand-assets/" style="color:var(--t-text-muted);">品牌资产政策</a>。</p>
-    <p style="margin-top:0.6rem;">社区：<a href="https://github.com/Linxira-OS/.github/discussions" target="_blank" rel="noopener" style="color:var(--t-text-muted);">GitHub Discussions</a>（仅组织主页仓）</p>
+  <footer class="site-footer">
+    <nav class="site-footer__links" aria-label="页脚链接">
+      <a href="/zh/docs/brand-assets/">品牌资产政策</a>
+      <a href="https://github.com/Linxira-OS/.github/discussions" target="_blank" rel="noopener">GitHub Discussions（仅组织主页仓）</a>
+    </nav>
+    <p class="site-footer__legal">Linxira OS™ · Linxira、Linxira OS、Origin Frame 与 Zeta 是 Linxira OS 项目主张的商标。</p>
+    <p class="site-footer__legal">Linxira OS 直接基于 Arch Linux 构建，与 Arch Linux、Arch Linux ARM 无隶属关系，也未经其官方认可。Linux 是 Linus Torvalds 的注册商标。</p>
+    <p class="site-footer__legal">其他第三方名称、商标与标识归各自所有者。</p>
   </footer>
 
   <button class="back-top" id="backTop" type="button" aria-label="返回顶部">↑</button>
@@ -1104,6 +1125,5 @@ wsl -d linxira</code></pre>
       heroEl.addEventListener('mouseleave', () => { heroContent.style.transform = ''; });
     }
   </script>
-  <style is:inline>@import "/styles/signal-room.css";</style>
 </body>
 </html>
