@@ -239,6 +239,14 @@ const blogPosts = await getAllPosts();
     .show-cta { font-weight: 600; font-size: 0.95rem; margin-top: 0.4rem; }
     .show-card.zeta .show-cta { color: var(--t-signal); }
     .show-card.sdk .show-cta { color: var(--t-brand); }
+    .show-card.linxira { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(190px, 260px); align-items: center; gap: clamp(1.2rem, 3vw, 2.5rem); }
+    .show-linxira-copy { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+    .show-card.linxira .show-mark { color: var(--t-brand); background: transparent; overflow: hidden; }
+    .show-card.linxira .show-chips span { background: color-mix(in oklab, var(--t-brand) 10%, transparent); border-color: color-mix(in oklab, var(--t-brand) 22%, transparent); }
+    .show-card.linxira .show-cta { color: var(--t-brand); }
+    .show-card.linxira::after { background: radial-gradient(620px circle at var(--mx,50%), color-mix(in oklab, var(--t-brand) 14%, transparent), transparent 45%); }
+    .show-linxira-art { display: flex; align-items: center; justify-content: center; height: 100%; max-height: 380px; min-height: 280px; overflow: hidden; border-radius: 18px; border: 1px solid var(--sr-line); background: #f4f7f6; }
+    .show-linxira-art img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
     .show-card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(620px circle at var(--mx,50%) var(--my,50%), color-mix(in oklab, var(--t-brand) 12%, transparent), transparent 45%); opacity: 0; transition: opacity 0.3s; pointer-events: none; }
     .show-card.zeta::after { background: radial-gradient(620px circle at var(--mx,50%) var(--my,50%), color-mix(in oklab, var(--t-signal) 14%, transparent), transparent 45%); }
     .show-card:hover::after { opacity: 1; }
@@ -309,6 +317,9 @@ const blogPosts = await getAllPosts();
       .features { grid-template-columns: 1fr; }
       .product-duo { grid-template-columns: 1fr; }
       .product-showcase { grid-template-columns: 1fr; }
+      .show-card.linxira { grid-template-columns: 1fr; }
+      .show-linxira-art { max-width: 240px; width: 100%; min-height: 0; max-height: none; margin: 0 auto; }
+      .show-linxira-art img { width: 100%; height: auto; }
     }
 
     /* ---------- 数据状态条（水平滚动 · hover 暂停） ---------- */
@@ -539,7 +550,7 @@ const blogPosts = await getAllPosts();
     <div class="section">
       <div class="section-header reveal">
         <h2 class="section-title">自研产品</h2>
-        <p class="section-subtitle">我们独立构建、随系统发布的两大核心产品</p>
+        <p class="section-subtitle">我们独立构建的核心产品与已立项的 Personal Agent 扮演模式</p>
         <div class="section-divider"></div>
       </div>
       <div class="product-showcase">
@@ -566,6 +577,23 @@ const blogPosts = await getAllPosts();
             <span>Bioconda {bioSdk.bioconda?.version ?? "—"}</span><span>PyPI SDK {bioSdk.pypi?.version ?? "—"}</span><span>本地优先</span><span>流程复现</span>
           </div>
           <span class="show-cta">进入 Bio SDK →</span>
+        </a>
+        <a href="/zh/characters/linxira/" class="show-card linxira glass reveal">
+          <div class="show-linxira-copy">
+            <div class="show-top">
+              <span class="show-mark"><img src="/assets/favicon.svg" alt="" width="51" height="51" loading="lazy" /></span>
+              <span class="show-tag">Personal Agent · 扮演模式已立项</span>
+            </div>
+            <h3>Linxira 林曦冉</h3>
+            <p class="show-desc">Zeta 已立项 Personal Agent 扮演模式，支持与林曦冉进行长久互动。林曦冉是 Linxira OS、Zeta 与 Linxira 模型家族共用的唯一官方拟人角色；角色档案收录视觉设定、使用政策与当前角色图像。页面图像由 Nano Banana 3 生成初稿，细节仍会在后续的 AI 重绘以及数位屏手绘描改中解决。</p>
+            <div class="show-chips">
+              <span>Personal Agent</span><span>扮演模式 · 已立项</span><span>长久互动</span><span>Nano Banana 3 初稿</span>
+            </div>
+            <span class="show-cta">进入角色档案 →</span>
+          </div>
+          <div class="show-linxira-art" aria-hidden="true">
+            <img src="/assets/characters/linxira/linxira-fullbody-v1.jpeg" alt="" width="864" height="1152" loading="lazy" />
+          </div>
         </a>
       </div>
     </div>
