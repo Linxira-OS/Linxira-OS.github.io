@@ -97,7 +97,7 @@ Linxira OS 面向三类主要用户：
 2. **工作流模板** — 为科研、开发和 AI 预配置的环境
 3. **配置中心** — 管理源和服务的 GUI + CLI 工具
 
-在 [GitHub](https://github.com/Linxira-OS) 关注我们的进展。
+在 [GitHub](https://github.com/Linxira) 关注我们的进展。
 
 ---
 

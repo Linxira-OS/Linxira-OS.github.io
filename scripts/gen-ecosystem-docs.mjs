@@ -21,7 +21,7 @@ import { fileURLToPath } from 'node:url';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
 const CATALOG_URL =
-  'https://raw.githubusercontent.com/Linxira-OS/linxira-catalog/main/catalog/catalog-v3.json';
+  'https://raw.githubusercontent.com/Linxira/linxira-catalog/main/catalog/catalog-v3.json';
 const CHECK = process.argv.includes('--check');
 
 async function getJson(url) {

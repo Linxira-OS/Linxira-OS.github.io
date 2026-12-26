@@ -53,7 +53,7 @@ order: 1
 <tr><td>系统备份</td><td>Timeshift</td></tr>
 </tbody>
 </table>
-<p>官网其他入口：主页导航「下载 / 文档 / 生态 / 路线图 / 博客」；Linxira 源码与仓库在 <a href="https://github.com/Linxira-OS" target="_blank">https://github.com/Linxira-OS</a>。</p>
+<p>官网其他入口：主页导航「下载 / 文档 / 生态 / 路线图 / 博客」；Linxira 源码与仓库在 <a href="https://github.com/Linxira" target="_blank">https://github.com/Linxira</a>。</p>
 
 <h2>中文环境</h2>
 <p>安装时选了中文 → 语言、区域（<code>zh_CN.UTF-8</code>）与 Fcitx5 输入法已自动配好，无需任何操作。</p>

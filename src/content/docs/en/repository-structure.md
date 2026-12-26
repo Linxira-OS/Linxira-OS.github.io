@@ -5,7 +5,7 @@ order: 2
 ---
 
 <h1>Repository Structure</h1>
-<p>All source code and artifacts of Linxira OS live under the <code>Linxira-OS</code> GitHub organization, organized into four groups: core repositories, first-party system tools, adopted upstream projects, and documentation. This page lists the responsibility of each repository and how they relate, from source to ISO delivery.</p>
+<p>All source code and artifacts of Linxira OS live under the <code>Linxira</code> GitHub organization, organized into four groups: core repositories, first-party system tools, adopted upstream projects, and documentation. This page lists the responsibility of each repository and how they relate, from source to ISO delivery.</p>
 
 <h2>Core Repositories</h2>
 <p>Repositories that carry the distribution's overall architecture, package supply chain, and ISO artifacts:</p>
@@ -73,7 +73,7 @@ order: 2
 <thead><tr><th>Repository</th><th>Purpose</th></tr></thead>
 <tbody>
 <tr><td><code>linxira-wiki</code></td><td>Official wiki (MkDocs Material): documents only Linxira-specific features</td></tr>
-<tr><td><code>Linxira-OS.github.io</code></td><td>Official website repository (this site)</td></tr>
+<tr><td><code>Linxira.github.io</code></td><td>Official website repository (this site)</td></tr>
 </tbody>
 </table>
 

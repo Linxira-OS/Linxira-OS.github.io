@@ -9,7 +9,7 @@ order: 3
 <p>First steps after installation: enable the signed repository, install software, and start working.</p>
 
 <h2>1. Enable the official signed repository [linxira]</h2>
-<p>First-party software is hosted on the signed repository <a href="https://github.com/Linxira-OS/linxira-packages/tree/main/x86_64" target="_blank">[linxira]</a>. It is configured automatically on install; to add it manually, append to <code>/etc/pacman.conf</code>:</p>
+<p>First-party software is hosted on the signed repository <a href="https://github.com/Linxira/linxira-packages/tree/main/x86_64" target="_blank">[linxira]</a>. It is configured automatically on install; to add it manually, append to <code>/etc/pacman.conf</code>:</p>
 
 ```
 [linxira]
@@ -59,7 +59,7 @@ linxira-config mirror npm auto
 
 
 <h2>5. Terminal and shell</h2>
-<p>bash is the default login shell; fish ships in the default offline image, while zsh / nushell are optional. All four profiles and the Starship dark/light themes come from the reviewed <a href="https://github.com/Linxira-OS/linxira-shell" target="_blank">linxira-shell</a> repository.</p>
+<p>bash is the default login shell; fish ships in the default offline image, while zsh / nushell are optional. All four profiles and the Starship dark/light themes come from the reviewed <a href="https://github.com/Linxira/linxira-shell" target="_blank">linxira-shell</a> repository.</p>
 
 ```
 # Install optional shells (or use Welcome's Terminal page)
@@ -69,7 +69,7 @@ sudo pacman -S fish zsh nushell
 chsh -s /usr/bin/fish
 
 # Apply the reviewed profiles manually (existing files are backed up as *.linxira-backup)
-git clone https://github.com/Linxira-OS/linxira-shell.git
+git clone https://github.com/Linxira/linxira-shell.git
 cd linxira-shell
 ./apply.sh fish linxira-dark
 ```

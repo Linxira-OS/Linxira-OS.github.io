@@ -24,7 +24,7 @@ import { fileURLToPath } from 'node:url';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT = join(HERE, '..', 'src', 'data', 'bio-sdk.json');
 
-const REPO = 'Linxira-OS/linxira-bio-sdk';
+const REPO = 'Linxira/linxira-bio-sdk';
 const BRANCH = 'main';
 const STRICT = process.argv.includes('--strict');
 const TOKEN = process.env.GITHUB_TOKEN || '';

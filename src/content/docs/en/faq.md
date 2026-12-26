@@ -38,7 +38,7 @@ order: 1
 
 <h2 onclick="this.classList.toggle('open'); this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'none' ? 'block' : 'none';">How can I contribute?</h2>
 <div class="answer" style="display:none;">
-<p>All first-party repositories are open source on <a href="https://github.com/Linxira-OS" target="_blank">GitHub</a>. Everything is rebuildable from source (PKGBUILDs pin commit + sha256); see <a href="/en/docs/building/">Build ISO</a> and <a href="/en/docs/contributing/">Contributing</a>.</p>
+<p>All first-party repositories are open source on <a href="https://github.com/Linxira" target="_blank">GitHub</a>. Everything is rebuildable from source (PKGBUILDs pin commit + sha256); see <a href="/en/docs/building/">Build ISO</a> and <a href="/en/docs/contributing/">Contributing</a>.</p>
 </div>
 
 <h2 onclick="this.classList.toggle('open'); this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'none' ? 'block' : 'none';">Are AUR packages safe?</h2>

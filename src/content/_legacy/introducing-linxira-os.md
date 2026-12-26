@@ -99,7 +99,7 @@ We are currently working on:
 2. **Workflow templates** — Pre-configured environments for science, development, and AI
 3. **Config Hub** — GUI + CLI tool for managing sources and services
 
-Follow our progress on [GitHub](https://github.com/Linxira-OS).
+Follow our progress on [GitHub](https://github.com/Linxira).
 
 ---
 

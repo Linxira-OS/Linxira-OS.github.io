@@ -206,7 +206,7 @@ coding around on MUSA (bucketed reductions instead of atomic counters).
 > So "one Rust source, two vendors" did not hold then; what held was **"one kernel source, two native
 > compilers"**. The per-vendor layers (who can call a GPU from Rust, who can write kernels in Rust, and
 > what still requires C++) are recorded in the repository ledger:
-> <https://github.com/Linxira-OS/linxira-bio-sdk/blob/main/docs/engine-evals/vendor-rust-status-2026-10-12.md>
+> <https://github.com/Linxira/linxira-bio-sdk/blob/main/docs/engine-evals/vendor-rust-status-2026-10-12.md>
 
 ## 6 Two driver-layer facts found along the way
 
@@ -221,7 +221,7 @@ through each vendor's native compiler.
 ## 7 How to reproduce
 
 ```bash
-git clone https://github.com/Linxira-OS/linxira-bio-sdk.git
+git clone https://github.com/Linxira/linxira-bio-sdk.git
 cd linxira-bio-sdk && cargo build --release -p linxira-bio-cli
 
 bash scripts/benchmark/rental/dock-study.sh                          # docking study + RMSD
@@ -289,9 +289,9 @@ biology. *Nat. Genet.* 25(1), 25–29 (2000). doi:10.1038/75556
   Third-party replication is planned follow-up.
 - **License**: code AGPL-3.0-or-later; this article CC-BY-4.0.
 - **Author & provenance**: Linxira-OS project maintainer · Repository:
-  <https://github.com/Linxira-OS/linxira-bio-sdk>
+  <https://github.com/Linxira/linxira-bio-sdk>
 
 ---
 
 *Linxira-OS · AGPL-3.0-or-later (code) · this article CC-BY-4.0 ·
-<https://github.com/Linxira-OS/linxira-bio-sdk>*
+<https://github.com/Linxira/linxira-bio-sdk>*

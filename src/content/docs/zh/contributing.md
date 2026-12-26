@@ -5,7 +5,7 @@ order: 0
 ---
 
 <h1>参与贡献</h1>
-<p><a href="https://github.com/Linxira-OS/packages" target="_blank">Linxira-OS/packages</a> 仓库集中管理 Linxira OS 所有自研包的 PKGBUILD。CI 在干净的 Arch Linux 容器里构建每个包，签名后发布到 GitHub Pages 上的 <code>[linxira]</code> 仓库。本文说明仓库结构、四种包来源模式，以及如何更新或添加一个包。</p>
+<p><a href="https://github.com/Linxira/packages" target="_blank">Linxira/packages</a> 仓库集中管理 Linxira OS 所有自研包的 PKGBUILD。CI 在干净的 Arch Linux 容器里构建每个包，签名后发布到 GitHub Pages 上的 <code>[linxira]</code> 仓库。本文说明仓库结构、四种包来源模式，以及如何更新或添加一个包。</p>
 
 <h2>仓库结构</h2>
 
@@ -36,7 +36,7 @@ packages/
 
 ```
 _commit=<40位SHA>
-source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/Linxira-OS/$pkgname/tar.gz/$_commit")
+source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/Linxira/$pkgname/tar.gz/$_commit")
 sha256sums=('<tarball的sha256>')
 ```
 
@@ -88,7 +88,7 @@ updpkgsums
 cd packages/linxira-catalog
 makepkg -g
 
-curl -L "https://codeload.github.com/Linxira-OS/linxira-catalog/tar.gz/<commit>" -o /tmp/tarball.tar.gz
+curl -L "https://codeload.github.com/Linxira/linxira-catalog/tar.gz/<commit>" -o /tmp/tarball.tar.gz
 sha256sum /tmp/tarball.tar.gz
 ```
 
@@ -96,7 +96,7 @@ sha256sum /tmp/tarball.tar.gz
 
 <h3>第 3 步：同步 check-boundaries.sh</h3>
 <div class="note"><strong>这一步最容易遗漏。</strong></div>
-<p><a href="https://github.com/Linxira-OS/packages/blob/main/scripts/check-boundaries.sh" target="_blank">scripts/check-boundaries.sh</a> 把每个包的 <code>_commit</code> 和 <code>sha256sums</code> 硬编码了，改了 PKGBUILD 必须同步改这个脚本里的对应行，否则 CI 的 boundaries job 会失败。</p>
+<p><a href="https://github.com/Linxira/packages/blob/main/scripts/check-boundaries.sh" target="_blank">scripts/check-boundaries.sh</a> 把每个包的 <code>_commit</code> 和 <code>sha256sums</code> 硬编码了，改了 PKGBUILD 必须同步改这个脚本里的对应行，否则 CI 的 boundaries job 会失败。</p>
 
 ```
 grep linxira-catalog scripts/check-boundaries.sh
@@ -160,7 +160,7 @@ push/PR
 </ol>
 
 <h2>密钥与签名</h2>
-<p>详见 <a href="https://github.com/Linxira-OS/packages/blob/main/RELEASE.md" target="_blank">RELEASE.md</a>。要点：</p>
+<p>详见 <a href="https://github.com/Linxira/packages/blob/main/RELEASE.md" target="_blank">RELEASE.md</a>。要点：</p>
 <ul>
 <li>包签名用签名子密钥（2026-08-04 轮换后生效），GitHub Actions secret <code>LINXIRA_GPG_PRIVATE_KEY</code> + <code>LINXIRA_GPG_FINGERPRINT</code>；具体指纹不在网站上公布</li>
 <li>主密钥离线保管，签名子密钥仅在 CI 使用</li>

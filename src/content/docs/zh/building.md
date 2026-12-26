@@ -5,7 +5,7 @@ order: 1
 ---
 
 <h1>构建 ISO</h1>
-<p>Linxira OS 的安装镜像由 <a href="https://github.com/Linxira-OS/linxira-iso-direct" target="_blank">linxira-iso-direct</a>（Direct-Arch ISO Profile）构建：以 Arch 软件包加固定版本的本地产物（Calamares、Shelly、artwork、Linxira 系统软件）产出可离线安装的开发安装镜像。本页说明获取已签名包、执行构建并校验产物。</p>
+<p>Linxira OS 的安装镜像由 <a href="https://github.com/Linxira/linxira-iso-direct" target="_blank">linxira-iso-direct</a>（Direct-Arch ISO Profile）构建：以 Arch 软件包加固定版本的本地产物（Calamares、Shelly、artwork、Linxira 系统软件）产出可离线安装的开发安装镜像。本页说明获取已签名包、执行构建并校验产物。</p>
 
 <h2 id="prerequisites">1. 前置准备</h2>
 <h3>安装依赖包</h3>
@@ -19,7 +19,7 @@ sudo pacman -S archiso mkinitcpio-archiso git squashfs-tools grub --needed
 <h3>克隆仓库</h3>
 
 ```
-git clone https://github.com/Linxira-OS/linxira-iso-direct.git
+git clone https://github.com/Linxira/linxira-iso-direct.git
 cd linxira-iso-direct
 ```
 
@@ -129,7 +129,7 @@ sha256sum -c linxira-2026.12.05-x86_64.iso.sha256
 
 ```
 sudo pacman -S archiso mkinitcpio-archiso git squashfs-tools grub --needed
-git clone https://github.com/Linxira-OS/linxira-iso.git
+git clone https://github.com/Linxira/linxira-iso.git
 cd linxira-iso
 sudo ./buildiso.sh -p desktop -v -w
 ```

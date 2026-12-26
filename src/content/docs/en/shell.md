@@ -5,7 +5,7 @@ order: 4
 ---
 
 <h1>Terminal &amp; Shell</h1>
-<p>Linxira does not replace your login shell or force one shell on everyone. The system baseline is <code>bash</code>; <code>fish</code> ships in the default offline image; <code>nushell</code> and <code>zsh</code> are optional. All four profiles and the Starship themes come from the reviewed <a href="https://github.com/Linxira-OS/linxira-shell" target="_blank">linxira-shell</a> repository.</p>
+<p>Linxira does not replace your login shell or force one shell on everyone. The system baseline is <code>bash</code>; <code>fish</code> ships in the default offline image; <code>nushell</code> and <code>zsh</code> are optional. All four profiles and the Starship themes come from the reviewed <a href="https://github.com/Linxira/linxira-shell" target="_blank">linxira-shell</a> repository.</p>
 
 <h2>Defaults</h2>
 <table>
@@ -44,7 +44,7 @@ getent passwd "$USER" | cut -d: -f7
 <p>The ISO places the profiles in <code>/etc/skel</code>; new users get the bash / fish / zsh / nushell defaults and <code>/etc/linxira/shell/starship.toml</code> on first login. Existing users can apply the same source manually:</p>
 
 ```
-git clone https://github.com/Linxira-OS/linxira-shell.git
+git clone https://github.com/Linxira/linxira-shell.git
 cd linxira-shell
 ./apply.sh fish linxira-dark
 ```
@@ -93,6 +93,6 @@ starship config
 <h2>Related</h2>
 <ul>
 <li><a href="/en/docs/quick-start/">Quick Start</a>: the first commands after installation</li>
-<li><a href="https://github.com/Linxira-OS/linxira-shell" target="_blank">linxira-shell</a>: profiles, themes and validation</li>
+<li><a href="https://github.com/Linxira/linxira-shell" target="_blank">linxira-shell</a>: profiles, themes and validation</li>
 <li><a href="https://linxira.github.io/linxira-wiki/software/shell/" target="_blank">Wiki: shell design boundaries</a></li>
 </ul>

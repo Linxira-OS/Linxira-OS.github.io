@@ -5,7 +5,7 @@ order: 0
 ---
 
 <h1>Contributing</h1>
-<p>The <a href="https://github.com/Linxira-OS/packages" target="_blank">Linxira-OS/packages</a> repository centrally manages the PKGBUILDs of every first-party Linxira OS package. CI builds each package in a clean Arch Linux container, signs it, and publishes it to the <code>[linxira]</code> repository on GitHub Pages. This page explains the repository layout, the four package source modes, and how to update or add a package.</p>
+<p>The <a href="https://github.com/Linxira/packages" target="_blank">Linxira/packages</a> repository centrally manages the PKGBUILDs of every first-party Linxira OS package. CI builds each package in a clean Arch Linux container, signs it, and publishes it to the <code>[linxira]</code> repository on GitHub Pages. This page explains the repository layout, the four package source modes, and how to update or add a package.</p>
 
 <h2>Repository structure</h2>
 
@@ -36,7 +36,7 @@ packages/
 
 ```
 _commit=<40-hex SHA>
-source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/Linxira-OS/$pkgname/tar.gz/$_commit")
+source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/Linxira/$pkgname/tar.gz/$_commit")
 sha256sums=('<sha256 of the tarball>')
 ```
 
@@ -88,7 +88,7 @@ updpkgsums
 cd packages/linxira-catalog
 makepkg -g
 
-curl -L "https://codeload.github.com/Linxira-OS/linxira-catalog/tar.gz/<commit>" -o /tmp/tarball.tar.gz
+curl -L "https://codeload.github.com/Linxira/linxira-catalog/tar.gz/<commit>" -o /tmp/tarball.tar.gz
 sha256sum /tmp/tarball.tar.gz
 ```
 
@@ -96,7 +96,7 @@ sha256sum /tmp/tarball.tar.gz
 
 <h3>Step 3: sync check-boundaries.sh</h3>
 <div class="note"><strong>This step is the easiest to forget.</strong></div>
-<p><a href="https://github.com/Linxira-OS/packages/blob/main/scripts/check-boundaries.sh" target="_blank">scripts/check-boundaries.sh</a> hardcodes each package's <code>_commit</code> and <code>sha256sums</code>. After changing the PKGBUILD you must update the matching lines in this script, otherwise the CI boundaries job fails.</p>
+<p><a href="https://github.com/Linxira/packages/blob/main/scripts/check-boundaries.sh" target="_blank">scripts/check-boundaries.sh</a> hardcodes each package's <code>_commit</code> and <code>sha256sums</code>. After changing the PKGBUILD you must update the matching lines in this script, otherwise the CI boundaries job fails.</p>
 
 ```
 grep linxira-catalog scripts/check-boundaries.sh
@@ -160,7 +160,7 @@ push/PR
 </ol>
 
 <h2>Keys and signing</h2>
-<p>See <a href="https://github.com/Linxira-OS/packages/blob/main/RELEASE.md" target="_blank">RELEASE.md</a> for details. Key points:</p>
+<p>See <a href="https://github.com/Linxira/packages/blob/main/RELEASE.md" target="_blank">RELEASE.md</a> for details. Key points:</p>
 <ul>
 <li>Packages are signed with the signing subkey (rotated 2026-08-04); GitHub Actions secrets <code>LINXIRA_GPG_PRIVATE_KEY</code> + <code>LINXIRA_GPG_FINGERPRINT</code>; exact fingerprints are not published on this site</li>
 <li>The master key is kept offline; the signing subkey is used only in CI</li>

@@ -2,7 +2,7 @@
   "generatedAt": "2026-12-06T04:22:35.912Z",
   "sources": {
     "iso": "https://gitcode.com/BOHUYESHAN-APB/Linxira-os.git",
-    "wsl": "https://api.github.com/repos/Linxira-OS/linxira-wsl/releases/latest"
+    "wsl": "https://api.github.com/repos/Linxira/linxira-wsl/releases/latest"
   },
   "iso": {
     "filename": "linxira-2026.12.05-x86_64.iso",
@@ -21,6 +21,6 @@
     "sizeHuman": "599 MB",
     "sha256": "fb8a25c491d9fcf6154407c149371c3c82be479a6d23120825ff9249c8d0e348",
     "sha256Short": "fb8a25c4…",
-    "downloadUrl": "https://github.com/Linxira-OS/linxira-wsl/releases/download/v2026.12.04/linxira-wsl-2026.12.04-x86_64.tar.gz"
+    "downloadUrl": "https://github.com/Linxira/linxira-wsl/releases/download/v2026.12.04/linxira-wsl-2026.12.04-x86_64.tar.gz"
   }
 }

@@ -1478,7 +1478,7 @@ function renderDocCats() {
   const host = document.getElementById('doc-cats'); if (!host) return;
   const isZh = currentLang === 'zh';
   host.innerHTML = docCats.map(c => `
-    <a class="doc-cat animate-in" href="https://github.com/Linxira-OS/linxira-bio-sdk/tree/main/docs/capabilities" target="_blank">
+    <a class="doc-cat animate-in" href="https://github.com/Linxira/linxira-bio-sdk/tree/main/docs/capabilities" target="_blank">
       <span class="dc-ico">${c[0]}</span>
       <div><div class="dc-name">${isZh ? c[1] : c[2]}</div><div class="dc-count">${c[3]} ${isZh ? '篇文档' : 'docs'}</div></div>
     </a>`).join('');

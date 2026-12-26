@@ -370,7 +370,7 @@ scripts/tier23-bench.sh --cli <linxira-bio> --index <salmon_idx> \
 4. **全部基准记录索引**：`benchmark-results/RECORDS.md`
 
 仓库路径（已并入 `main`，开发分支已删除）：
-<https://github.com/Linxira-OS/linxira-bio-sdk/tree/main/benchmark-results>
+<https://github.com/Linxira/linxira-bio-sdk/tree/main/benchmark-results>
 
 ## 8. 附录：工程记录（2026-09-17/18）
 
@@ -420,10 +420,10 @@ R 驱动的方式绕行，修复将在开发轨道完成。
   交叉复现为后续计划。
 - **许可**：代码 AGPL-3.0-or-later；本文 CC-BY-4.0。
 - **作者与出处**：Linxira-OS 项目维护者 · 仓库：
-  <https://github.com/Linxira-OS/linxira-bio-sdk> ·
+  <https://github.com/Linxira/linxira-bio-sdk> ·
   产品页：[Linxira Bio SDK](/bio-sdk/)
 
 ---
 
 *Linxira-OS · AGPL-3.0-or-later（代码）· 本文 CC-BY-4.0 ·
-<https://github.com/Linxira-OS/linxira-bio-sdk>*
+<https://github.com/Linxira/linxira-bio-sdk>*

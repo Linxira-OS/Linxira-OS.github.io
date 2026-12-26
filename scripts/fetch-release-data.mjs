@@ -23,7 +23,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT = join(HERE, '..', 'src', 'data', 'releases.json');
 
 const ISO_REPO = 'https://gitcode.com/BOHUYESHAN-APB/Linxira-os.git';
-const WSL_API = 'https://api.github.com/repos/Linxira-OS/linxira-wsl/releases/latest';
+const WSL_API = 'https://api.github.com/repos/Linxira/linxira-wsl/releases/latest';
 const STRICT = process.argv.includes('--strict');
 
 const warnings = [];

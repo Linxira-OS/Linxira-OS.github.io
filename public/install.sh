@@ -7,7 +7,7 @@
 
 set -e
 
-REPO="Linxira-OS/linxira-zeta"
+REPO="Linxira/linxira-zeta"
 API="https://api.github.com/repos/${REPO}/releases/latest"
 
 # 命令名是 `zetacode`，不是 `zeta` —— `zeta` 是产品名，不是 CLI 的 bin。

@@ -25,5 +25,5 @@
     "install": "python -m pip install linxira-bio-sdk"
   },
   "fetchedAt": "2026-12-03T15:51:00.558Z",
-  "source": "github.com/Linxira-OS/linxira-bio-sdk@main"
+  "source": "github.com/Linxira/linxira-bio-sdk@main"
 }

@@ -101,7 +101,7 @@ WSL 根文件系统单独发布，不在 ISO 内：
 - 文件：`linxira-wsl-2026.12.04-x86_64.tar.gz`
 - 大小：599,142,158 字节（约 599 MB）
 - SHA-256：`fb8a25c491d9fcf6154407c149371c3c82be479a6d23120825ff9249c8d0e348`
-- Release：`https://github.com/Linxira-OS/linxira-wsl/releases/tag/v2026.12.04`
+- Release：`https://github.com/Linxira/linxira-wsl/releases/tag/v2026.12.04`
 - 导入：`wsl --import linxira C:\wsldata linxira-wsl-2026.12.04-x86_64.tar.gz --version 2`
 
 WSL 镜像是 CLI 优先的产品 rootfs：systemd 已启用，包含 Linxira Config、组件管理、更新、Wiki、catalog、补全代理与崩溃监视；不包含桌面会话、Zeta 或 Bio SDK。它随滚动仓库更新，不要求与 ISO 同日构建。

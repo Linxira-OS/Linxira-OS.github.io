@@ -113,7 +113,7 @@ desc: "在一台低端 x86 机器上，把同一个 Rust 引擎与 Biopython、B
 | `fastq.qc.v1` | FASTQ | 200 MB / 646k reads | `5697241ba2c6da89e89bd860eee8b18ba370e2725e63a2b4ccda9339fed13fb9` |
 | `sequence.ssr.v1` | FASTA | ~100 MB | 同 `sequence.stats`（同一 `big.fa`；sha256 `9f8a4cb4…44e78`） |
 
-生成器脚本随仓库提供（[`generate-inputs.py`](https://github.com/Linxira-OS/linxira-bio-sdk/blob/main/scripts/benchmark/inputs/generate-inputs.py)）。**跨机、跨版本核对**：在 Windows（Python 3.13.15）
+生成器脚本随仓库提供（[`generate-inputs.py`](https://github.com/Linxira/linxira-bio-sdk/blob/main/scripts/benchmark/inputs/generate-inputs.py)）。**跨机、跨版本核对**：在 Windows（Python 3.13.15）
 与本次测量机（Linux，Python 3.14.7）上分别生成上表六个合成输入，**六个 sha256 全部逐字节一致**——
 说明这批输入不依赖生成机器，任何人都能重建。
 
@@ -379,7 +379,7 @@ sha256 逐字节一致（如 `ref.fa`、`cell.tsv`、`cell.json`）。
 `../statistics-comparison.tsv`）。`enrichment.overrepresentation`、`variant.stats`、`fastq.qc`、
 `sequence.ssr` 在九月归档里**没有三端行**，因此不列——把不同口径的数字并排放进来才是失实。
 其中 `variant.stats` 目前唯一的早期数字是一次 Windows 端到端单重复（rust 42 ms / python 301 ms，
-2026-09-19，**无 r 行**），与本轮 200k 变异的大输入不可比，仅作记录：见[`仓库基准记录`](https://github.com/Linxira-OS/linxira-bio-sdk/blob/main/benchmark-results/RECORDS.md)的 2026-09-19 条目。
+2026-09-19，**无 r 行**），与本轮 200k 变异的大输入不可比，仅作记录：见[`仓库基准记录`](https://github.com/Linxira/linxira-bio-sdk/blob/main/benchmark-results/RECORDS.md)的 2026-09-19 条目。
 
 <img src="/assets/blog/three-language-benchmark-2026-10-11/fig-series-two-windows-zh.svg" alt="同能力、两个窗口：小夹具与大输入的比值对比" style="width:100%;max-width:940px;height:auto;display:block;margin:1.4rem auto" />
 
@@ -437,8 +437,8 @@ sha256 逐字节一致（如 `ref.fa`、`cell.tsv`、`cell.json`）。
 ## 12. 复现
 
 本轮窗口的**整链**（暂存报告 → 输入摘要 → summary → 统计表 → 图 → 图校验）是一键脚本，
-随仓库发布：[`archive.sh`](https://github.com/Linxira-OS/linxira-bio-sdk/blob/main/scripts/benchmark/windows/2026-10-11/archive.sh)（同目录另有窗口 descriptor 与逐步脚本）。
-脚本与归档位于 <https://github.com/Linxira-OS/linxira-bio-sdk>，下列命令均以仓库根目录为工作目录：
+随仓库发布：[`archive.sh`](https://github.com/Linxira/linxira-bio-sdk/blob/main/scripts/benchmark/windows/2026-10-11/archive.sh)（同目录另有窗口 descriptor 与逐步脚本）。
+脚本与归档位于 <https://github.com/Linxira/linxira-bio-sdk>，下列命令均以仓库根目录为工作目录：
 
 ```bash
 # 1) 生成输入（固定种子，只写 /tmp）
@@ -471,23 +471,23 @@ python scripts/benchmark/figures/render-svgs.py --summary benchmark-results/2026
 
 | 编号 | 文件 | 内容 |
 | --- | --- | --- |
-| 附表 S1 | [`statistics.tsv`](https://github.com/Linxira-OS/linxira-bio-sdk/blob/main/benchmark-results/2026-10-11/statistics.tsv) | 每能力 × 后端的 N、中位数、IQR、CV、min/max、峰值 RSS、比值、95% CI、判定 |
-| 附表 S2 | [`statistics-trimmed-medians.tsv`](https://github.com/Linxira-OS/linxira-bio-sdk/blob/main/benchmark-results/2026-10-11/statistics-trimmed-medians.tsv) | 三种裁剪口径下的中位数与 CV |
-| 附表 S3 | [`statistics-trimmed-verdicts.tsv`](https://github.com/Linxira-OS/linxira-bio-sdk/blob/main/benchmark-results/2026-10-11/statistics-trimmed-verdicts.tsv) | 三种裁剪口径下的比值、CI 与判定 |
-| 附表 S4 | [`statistics-comparison.tsv`](https://github.com/Linxira-OS/linxira-bio-sdk/blob/main/benchmark-results/2026-10-11/statistics-comparison.tsv) | 与 2026-09-13 归档的跨窗口对照 |
-| 附表 S5 | [`statistics-consistency.tsv`](https://github.com/Linxira-OS/linxira-bio-sdk/blob/main/benchmark-results/2026-10-11/statistics-consistency.tsv) | 跨后端一致性、容差、精度档 |
-| 附图 F1–F12 | [`blog-mirror/figures/<lang>/`](https://github.com/Linxira-OS/linxira-bio-sdk/blob/main/benchmark-results/2026-10-11/blog-mirror/figures) | 方法与判定、绝对时间、内存（绝对值与倍率）、比值 CI、重复稳定性、离散度（CV）、粒度、分层速览、判定阶梯、双窗口对比、条件对照信噪比 |
+| 附表 S1 | [`statistics.tsv`](https://github.com/Linxira/linxira-bio-sdk/blob/main/benchmark-results/2026-10-11/statistics.tsv) | 每能力 × 后端的 N、中位数、IQR、CV、min/max、峰值 RSS、比值、95% CI、判定 |
+| 附表 S2 | [`statistics-trimmed-medians.tsv`](https://github.com/Linxira/linxira-bio-sdk/blob/main/benchmark-results/2026-10-11/statistics-trimmed-medians.tsv) | 三种裁剪口径下的中位数与 CV |
+| 附表 S3 | [`statistics-trimmed-verdicts.tsv`](https://github.com/Linxira/linxira-bio-sdk/blob/main/benchmark-results/2026-10-11/statistics-trimmed-verdicts.tsv) | 三种裁剪口径下的比值、CI 与判定 |
+| 附表 S4 | [`statistics-comparison.tsv`](https://github.com/Linxira/linxira-bio-sdk/blob/main/benchmark-results/2026-10-11/statistics-comparison.tsv) | 与 2026-09-13 归档的跨窗口对照 |
+| 附表 S5 | [`statistics-consistency.tsv`](https://github.com/Linxira/linxira-bio-sdk/blob/main/benchmark-results/2026-10-11/statistics-consistency.tsv) | 跨后端一致性、容差、精度档 |
+| 附图 F1–F12 | [`blog-mirror/figures/<lang>/`](https://github.com/Linxira/linxira-bio-sdk/blob/main/benchmark-results/2026-10-11/blog-mirror/figures) | 方法与判定、绝对时间、内存（绝对值与倍率）、比值 CI、重复稳定性、离散度（CV）、粒度、分层速览、判定阶梯、双窗口对比、条件对照信噪比 |
 
 **第三方可核查方式（全部在仓库内）**
 
 | 你想核查什么 | 怎么做 |
 | --- | --- |
-| 输入是否可复现 | 运行 [`generate-inputs.py`](https://github.com/Linxira-OS/linxira-bio-sdk/blob/main/scripts/benchmark/inputs/generate-inputs.py) 重新生成，与归档的 `inputs.sha256` 逐字节比对 |
-| 统计量是否由图与表一致 | 运行 [`verify-figures.py`](https://github.com/Linxira-OS/linxira-bio-sdk/blob/main/scripts/benchmark/figures/verify-figures.py)：它把图上每个数字（含原始重复图的 210 个点）反解回报告里的原始 `wall_ms`，不一致即非零退出 |
+| 输入是否可复现 | 运行 [`generate-inputs.py`](https://github.com/Linxira/linxira-bio-sdk/blob/main/scripts/benchmark/inputs/generate-inputs.py) 重新生成，与归档的 `inputs.sha256` 逐字节比对 |
+| 统计量是否由图与表一致 | 运行 [`verify-figures.py`](https://github.com/Linxira/linxira-bio-sdk/blob/main/scripts/benchmark/figures/verify-figures.py)：它把图上每个数字（含原始重复图的 210 个点）反解回报告里的原始 `wall_ms`，不一致即非零退出 |
 | 图是否经过平滑/截断加工 | 每张图注都印有"无平滑、无坐标轴截断、无统计变换"的声明；校验脚本同时检查该声明存在、且图注不超出画布 |
 | 引擎当前是否用到并行 | `grep -rn "rayon\|thread::spawn\|par_iter" engine/crates/` 无命中即为无并行设施（本窗口的核查结果） |
 | 重跑与条件对照是否可查 | 归档内的 `condition-comparison.tsv`（30 行逐能力/后端）与 `window-log.txt`（逐阶段 CI 作业计数与 loadavg） |
-| 整窗如何一键复现 | [`archive.sh`](https://github.com/Linxira-OS/linxira-bio-sdk/blob/main/scripts/benchmark/windows/2026-10-11/archive.sh)（暂存报告 → 输入摘要 → 归档 → 统计表 → 双语图 → 图校验） |
+| 整窗如何一键复现 | [`archive.sh`](https://github.com/Linxira/linxira-bio-sdk/blob/main/scripts/benchmark/windows/2026-10-11/archive.sh)（暂存报告 → 输入摘要 → 归档 → 统计表 → 双语图 → 图校验） |
 
 ## 14. 讨论与展望
 
@@ -656,9 +656,9 @@ Biopython 1.88 / numpy 2.5.4 —— 锁没有约束住实际运行的环境，�
    <https://github.com/MooreThreads/cudarc-musa>；*sppark-musa*（crate `sppark` 的 `musa` feature）：
    <https://github.com/MooreThreads/sppark-musa>
 5. 本仓库的双厂内核实测（同一份 C/C++ 内核，`nvcc` 与 `mcc` 两条原生工具链，RTX 4080S 与 MTT S4000）：
-   <https://github.com/Linxira-OS/linxira-bio-sdk/blob/main/docs/engine-evals/gpu-rental-round3-dual-vendor-2026-10-02.md>
+   <https://github.com/Linxira/linxira-bio-sdk/blob/main/docs/engine-evals/gpu-rental-round3-dual-vendor-2026-10-02.md>
 6. 本文对厂商 Rust 支持状态的复核台账（2026-10-12；含四家三层矩阵、检索方法学与开发方向 §8）：
-   <https://github.com/Linxira-OS/linxira-bio-sdk/blob/main/docs/engine-evals/vendor-rust-status-2026-10-12.md>
+   <https://github.com/Linxira/linxira-bio-sdk/blob/main/docs/engine-evals/vendor-rust-status-2026-10-12.md>
 7. 本文引用的全部软件版本见 §7 环境披露；Biopython、Biostrings、numpy、R 与 CPython 均为各自项目发布版本。
 
 ## 18. 版本与声明
@@ -673,8 +673,8 @@ Biopython 1.88 / numpy 2.5.4 —— 锁没有约束住实际运行的环境，�
   所有比值只在本机、本输入、本协议下成立。
 - **许可**：代码 AGPL-3.0-or-later；本文 CC-BY-4.0。
 - **作者与出处**：Linxira-OS 项目维护者 · 仓库：
-  <https://github.com/Linxira-OS/linxira-bio-sdk> · 产品页：[Linxira Bio SDK](/bio-sdk/)
+  <https://github.com/Linxira/linxira-bio-sdk> · 产品页：[Linxira Bio SDK](/bio-sdk/)
 
 ---
 
-*Linxira-OS · AGPL-3.0-or-later（代码）· 本文 CC-BY-4.0 · <https://github.com/Linxira-OS/linxira-bio-sdk>*
+*Linxira-OS · AGPL-3.0-or-later（代码）· 本文 CC-BY-4.0 · <https://github.com/Linxira/linxira-bio-sdk>*

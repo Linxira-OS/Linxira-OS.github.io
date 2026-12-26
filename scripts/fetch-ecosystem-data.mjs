@@ -24,11 +24,11 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT = join(HERE, '..', 'src', 'data', 'ecosystem.json');
 const STRICT = process.argv.includes('--strict');
 
-const PKGBUILD_RAW = 'https://raw.githubusercontent.com/Linxira-OS/packages/main/packages';
+const PKGBUILD_RAW = 'https://raw.githubusercontent.com/Linxira/packages/main/packages';
 const CATALOG_URL =
-  'https://raw.githubusercontent.com/Linxira-OS/linxira-catalog/main/catalog/catalog-v3.json';
-const PACKAGES_API = 'https://api.github.com/repos/Linxira-OS/packages/contents/packages';
-const packagesRepoUrl = 'https://github.com/Linxira-OS/packages';
+  'https://raw.githubusercontent.com/Linxira/linxira-catalog/main/catalog/catalog-v3.json';
+const PACKAGES_API = 'https://api.github.com/repos/Linxira/packages/contents/packages';
+const packagesRepoUrl = 'https://github.com/Linxira/packages';
 
 const warnings = [];
 

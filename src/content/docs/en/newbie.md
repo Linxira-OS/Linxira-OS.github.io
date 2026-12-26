@@ -53,7 +53,7 @@ order: 1
 <tr><td>System backup</td><td>Timeshift</td></tr>
 </tbody>
 </table>
-<p>Other official entry points: the site navigation on the home page — Download / Docs / Ecosystem / Roadmap / Blog — and the GitHub organization at <a href="https://github.com/Linxira-OS" target="_blank">https://github.com/Linxira-OS</a>.</p>
+<p>Other official entry points: the site navigation on the home page — Download / Docs / Ecosystem / Roadmap / Blog — and the GitHub organization at <a href="https://github.com/Linxira" target="_blank">https://github.com/Linxira</a>.</p>
 
 <h2>Chinese Environment</h2>
 <p>Chose Chinese during installation → language, locale (<code>zh_CN.UTF-8</code>) and the Fcitx5 input method are already configured. Nothing to do.</p>

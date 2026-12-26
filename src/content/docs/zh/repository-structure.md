@@ -5,7 +5,7 @@ order: 2
 ---
 
 <h1>仓库结构</h1>
-<p>Linxira OS 的源码与制品统一托管在 <code>Linxira-OS</code> GitHub 组织下，分为核心仓库、自研系统工具、采用的上游项目与文档四类。本文列出各仓库的职责，以及它们从源码构建到 ISO 交付之间的关系。</p>
+<p>Linxira OS 的源码与制品统一托管在 <code>Linxira</code> GitHub 组织下，分为核心仓库、自研系统工具、采用的上游项目与文档四类。本文列出各仓库的职责，以及它们从源码构建到 ISO 交付之间的关系。</p>
 
 <h2>核心仓库</h2>
 <p>承载发行版整体架构、软件包供应链与 ISO 产物的仓库：</p>
@@ -73,7 +73,7 @@ order: 2
 <thead><tr><th>仓库</th><th>用途</th></tr></thead>
 <tbody>
 <tr><td><code>linxira-wiki</code></td><td>官方 Wiki（MkDocs Material）：仅记录 Linxira 独有特性</td></tr>
-<tr><td><code>Linxira-OS.github.io</code></td><td>官方网站仓库（即本网站）</td></tr>
+<tr><td><code>Linxira.github.io</code></td><td>官方网站仓库（即本网站）</td></tr>
 </tbody>
 </table>
 

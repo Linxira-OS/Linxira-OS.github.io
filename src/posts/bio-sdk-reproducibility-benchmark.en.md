@@ -282,7 +282,7 @@ All verification data, raw reports, and hash manifests behind this article are a
 3. **Full three-backend sweep (6 capabilities × rust/python/r × 3 repeats, 54/54 passed)**: `benchmark-results/2026-09-17/full-three-way/summary.csv`, `benchmark-results/2026-09-17/full-three-way/runs_raw.csv`
 4. **Index of all benchmark records**: `benchmark-results/RECORDS.md`
 
-Repository path (now on `main`; the development branch has been removed): <https://github.com/Linxira-OS/linxira-bio-sdk/tree/main/benchmark-results>
+Repository path (now on `main`; the development branch has been removed): <https://github.com/Linxira/linxira-bio-sdk/tree/main/benchmark-results>
 
 ## 8. Appendix: Engineering Records (2026-09-17/18)
 
@@ -309,9 +309,9 @@ To be honest: this batch of numbers reads somewhat "abstract". r = 1.000000, SHA
 - **Version**: initial release 2026-09-14; deep-library backfill batch added 2026-09-15 (§5.4); 2026-09-18 added the derivation and control experiment, byte-level evidence, determinism boundary, follow-up independent validation, and engineering records, and completed the full restructuring (§6 as its own chapter, commands consolidated in §7, engineering records moved to §8). See the changelog at the top for itemized changes.
 - **Self-assessment**: this is an author-reported reproduction report, not independently verified by a third party. Self-assessed against the REFORMS checklist (a 32-item reporting standard for ML-based science, Science Advances 2024): **23 items met, 9 not applicable by study design (no ML modeling task here, so items on model selection, loss functions, data leakage, and statistical tests are naturally waived), 0 unmet**. Third-party replication is planned as follow-up work.
 - **License**: code AGPL-3.0-or-later; this article CC-BY-4.0.
-- **Author & provenance**: Linxira-OS project maintainer · Repository: <https://github.com/Linxira-OS/linxira-bio-sdk> · Product page: [Linxira Bio SDK](/bio-sdk/)
+- **Author & provenance**: Linxira-OS project maintainer · Repository: <https://github.com/Linxira/linxira-bio-sdk> · Product page: [Linxira Bio SDK](/bio-sdk/)
 
 ---
 
 *Linxira-OS · AGPL-3.0-or-later (code) · this article CC-BY-4.0 ·
-<https://github.com/Linxira-OS/linxira-bio-sdk>*
+<https://github.com/Linxira/linxira-bio-sdk>*

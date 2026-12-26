@@ -178,7 +178,7 @@ SSR（微卫星）挖掘是"同一算法、两种实现"的直接对照：我们
 > 摩尔线程的官方 Rust 工件（`cudarc-musa`，2026-09-23）是 **host 层**绑定，内核仍需 MUSA C++
 > 编译。所以"一份 Rust 源码、两家厂商"当时并不成立，成立的是**"一份内核源码、两家原生编译器"**。
 > 各家 Rust 支持的分层矩阵（谁能用 Rust 调 GPU、谁能用 Rust 写内核、什么仍必须 C++）记录在仓库
-> 台账：<https://github.com/Linxira-OS/linxira-bio-sdk/blob/main/docs/engine-evals/vendor-rust-status-2026-10-12.md>
+> 台账：<https://github.com/Linxira/linxira-bio-sdk/blob/main/docs/engine-evals/vendor-rust-status-2026-10-12.md>
 
 ## 六、期间发现的两个驱动层事实
 
@@ -190,7 +190,7 @@ Vulkan 入口（三个独立实例同一报错）；摩尔线程的 Vulkan 驱�
 ## 七、怎么复现
 
 ```bash
-git clone https://github.com/Linxira-OS/linxira-bio-sdk.git
+git clone https://github.com/Linxira/linxira-bio-sdk.git
 cd linxira-bio-sdk && cargo build --release -p linxira-bio-cli
 
 bash scripts/benchmark/rental/dock-study.sh                          # 对接研究 + RMSD 分析
@@ -251,9 +251,9 @@ biology. *Nat. Genet.* 25(1), 25–29 (2000). doi:10.1038/75556
   边界见第八节。第三方复现为后续工作。
 - **许可**：代码 AGPL-3.0-or-later；本文 CC-BY-4.0。
 - **作者与溯源**：Linxira-OS 项目维护者 · 仓库：
-  <https://github.com/Linxira-OS/linxira-bio-sdk>
+  <https://github.com/Linxira/linxira-bio-sdk>
 
 ---
 
 *Linxira-OS · AGPL-3.0-or-later（代码）· 本文 CC-BY-4.0 ·
-<https://github.com/Linxira-OS/linxira-bio-sdk>*
+<https://github.com/Linxira/linxira-bio-sdk>*

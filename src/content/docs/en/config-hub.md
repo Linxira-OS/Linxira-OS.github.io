@@ -172,4 +172,4 @@ linxira-config tui
 
 <p>Write operations for <code>rdp</code>, <code>virt kvm-on/docker-on</code>, <code>security harden</code> and <code>power</code> currently <b>wait for the transactional backend</b> (queries work). That is deliberate: every mutating action must go through the rollback-capable channel.</p>
 
-<p>Bugs and feature requests: <a href="https://github.com/Linxira-OS/linxira-config-hub" target="_blank">linxira-config-hub</a>.</p>
+<p>Bugs and feature requests: <a href="https://github.com/Linxira/linxira-config-hub" target="_blank">linxira-config-hub</a>.</p>

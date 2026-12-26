@@ -101,7 +101,7 @@ The WSL root filesystem is published separately, not inside the ISO:
 - File: `linxira-wsl-2026.12.04-x86_64.tar.gz`
 - Size: 599,142,158 bytes (~599 MB)
 - SHA-256: `fb8a25c491d9fcf6154407c149371c3c82be479a6d23120825ff9249c8d0e348`
-- Release: `https://github.com/Linxira-OS/linxira-wsl/releases/tag/v2026.12.04`
+- Release: `https://github.com/Linxira/linxira-wsl/releases/tag/v2026.12.04`
 - Import: `wsl --import linxira C:\wsldata linxira-wsl-2026.12.04-x86_64.tar.gz --version 2`
 
 The WSL image is a CLI-first product rootfs: systemd is enabled and it includes Linxira Config, component management, updates, Wiki, catalog, the completion agent and crash watch. It does not include a desktop session, Zeta or Bio SDK. It is updated from the rolling repositories and does not have to be built on the same day as the ISO.

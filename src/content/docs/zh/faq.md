@@ -38,7 +38,7 @@ order: 1
 
 <h2 onclick="this.classList.toggle('open'); this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'none' ? 'block' : 'none';">如何参与贡献？</h2>
 <div class="answer" style="display:none;">
-<p>所有自研仓库开源托管在 <a href="https://github.com/Linxira-OS" target="_blank">GitHub</a>。源码可复现构建（PKGBUILD 固定 commit + sha256），见 <a href="/zh/docs/building/">构建 ISO</a> 与 <a href="/zh/docs/contributing/">参与贡献</a>。</p>
+<p>所有自研仓库开源托管在 <a href="https://github.com/Linxira" target="_blank">GitHub</a>。源码可复现构建（PKGBUILD 固定 commit + sha256），见 <a href="/zh/docs/building/">构建 ISO</a> 与 <a href="/zh/docs/contributing/">参与贡献</a>。</p>
 </div>
 
 <h2 onclick="this.classList.toggle('open'); this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'none' ? 'block' : 'none';">AUR 包安全吗？</h2>

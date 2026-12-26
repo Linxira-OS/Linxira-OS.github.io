@@ -8,7 +8,7 @@
 $ErrorActionPreference = "Stop"
 # GitHub API/downloads require TLS 1.2+ (older Windows PowerShell may default lower)
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
-$Repo = "Linxira-OS/linxira-zeta"
+$Repo = "Linxira/linxira-zeta"
 $Api = "https://api.github.com/repos/$Repo/releases/latest"
 # The command is `zetacode`, not `zeta` -- `zeta` is the product name, not the
 # CLI bin. Only the CLI is installed; `zetacode serve` starts the machine-wide

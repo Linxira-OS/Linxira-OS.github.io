@@ -9,7 +9,7 @@ order: 3
 <p>安装完成后的第一步：启用签名仓库、安装常用软件、开始使用。</p>
 
 <h2>1. 启用官方签名仓库 [linxira]</h2>
-<p>Linxira 官方自研软件托管在签名仓库 <a href="https://github.com/Linxira-OS/linxira-packages/tree/main/x86_64" target="_blank">[linxira]</a>。安装系统后会自动配置；若需手动添加，编辑 <code>/etc/pacman.conf</code> 追加：</p>
+<p>Linxira 官方自研软件托管在签名仓库 <a href="https://github.com/Linxira/linxira-packages/tree/main/x86_64" target="_blank">[linxira]</a>。安装系统后会自动配置；若需手动添加，编辑 <code>/etc/pacman.conf</code> 追加：</p>
 
 ```
 [linxira]
@@ -59,7 +59,7 @@ linxira-config mirror npm auto
 
 
 <h2>5. 终端与 Shell</h2>
-<p>bash 是系统默认登录 shell；fish 随默认离线镜像安装，zsh / nushell 按需安装。四套配置与 Starship 深/浅主题由 <a href="https://github.com/Linxira-OS/linxira-shell" target="_blank">linxira-shell</a> 统一维护。</p>
+<p>bash 是系统默认登录 shell；fish 随默认离线镜像安装，zsh / nushell 按需安装。四套配置与 Starship 深/浅主题由 <a href="https://github.com/Linxira/linxira-shell" target="_blank">linxira-shell</a> 统一维护。</p>
 
 ```
 # 安装可选 shell（也可从欢迎中心「终端」页操作）
@@ -69,7 +69,7 @@ sudo pacman -S fish zsh nushell
 chsh -s /usr/bin/fish
 
 # 已有用户手动套用审查过的配置（会先备份为 *.linxira-backup）
-git clone https://github.com/Linxira-OS/linxira-shell.git
+git clone https://github.com/Linxira/linxira-shell.git
 cd linxira-shell
 ./apply.sh fish linxira-dark
 ```

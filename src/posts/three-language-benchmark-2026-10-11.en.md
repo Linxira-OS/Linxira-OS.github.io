@@ -119,7 +119,7 @@ We list both as "planned" rather than "done", because **writing something into a
 
 ## 5. Data
 
-Every input is produced by a committed generator script ([`generate-inputs.py`](https://github.com/Linxira-OS/linxira-bio-sdk/blob/main/scripts/benchmark/inputs/generate-inputs.py)):
+Every input is produced by a committed generator script ([`generate-inputs.py`](https://github.com/Linxira/linxira-bio-sdk/blob/main/scripts/benchmark/inputs/generate-inputs.py)):
 synthetic tables from `random.seed(42)`, sequence inputs from the engine's own seeded simulator
 (`--seed 42`). Anyone can rebuild the exact same bytes.
 
@@ -427,7 +427,7 @@ generated from the 2026-09-13 archive; Table S4):
 they are not listed — putting differently-scoped numbers side by side is what makes a comparison
 untrue. For `variant.stats` the only earlier number on record is a single-repeat Windows end-to-end
 run (rust 42 ms / python 301 ms, 2026-09-19, **no r row**), not comparable with this window's 200k
-variant input; it is recorded in the [`repository benchmark records`](https://github.com/Linxira-OS/linxira-bio-sdk/blob/main/benchmark-results/RECORDS.md) (2026-09-19 entry).
+variant input; it is recorded in the [`repository benchmark records`](https://github.com/Linxira/linxira-bio-sdk/blob/main/benchmark-results/RECORDS.md) (2026-09-19 entry).
 
 <img src="/assets/blog/three-language-benchmark-2026-10-11/fig-series-two-windows-en.svg" alt="Same capability, two windows: ratios on small fixtures and on large inputs" style="width:100%;max-width:940px;height:auto;display:block;margin:1.4rem auto" />
 
@@ -497,8 +497,8 @@ One lesson: **a test that exists but never runs in CI does not exist.**
 ## 12. Reproducing
 
 The whole chain for this window — staging the reports, input digests, summary, statistics tables,
-figures and the figure check — is one committed script, [`archive.sh`](https://github.com/Linxira-OS/linxira-bio-sdk/blob/main/scripts/benchmark/windows/2026-10-11/archive.sh),
-with the window descriptor and the step scripts beside it. Scripts and archive live at <https://github.com/Linxira-OS/linxira-bio-sdk>;
+figures and the figure check — is one committed script, [`archive.sh`](https://github.com/Linxira/linxira-bio-sdk/blob/main/scripts/benchmark/windows/2026-10-11/archive.sh),
+with the window descriptor and the step scripts beside it. Scripts and archive live at <https://github.com/Linxira/linxira-bio-sdk>;
 the commands below assume the repository root as the working directory. Step by step:
 
 ```bash
@@ -539,23 +539,23 @@ python scripts/benchmark/figures/render-svgs.py --summary benchmark-results/2026
 
 | Label | File | Contents |
 | --- | --- | --- |
-| Table S1 | [`statistics.tsv`](https://github.com/Linxira-OS/linxira-bio-sdk/blob/main/benchmark-results/2026-10-11/statistics.tsv) | per capability × backend: N, median, IQR, CV, min/max, peak RSS, ratio, 95% CI, verdict |
-| Table S2 | [`statistics-trimmed-medians.tsv`](https://github.com/Linxira-OS/linxira-bio-sdk/blob/main/benchmark-results/2026-10-11/statistics-trimmed-medians.tsv) | medians and CVs under the three trimming bases |
-| Table S3 | [`statistics-trimmed-verdicts.tsv`](https://github.com/Linxira-OS/linxira-bio-sdk/blob/main/benchmark-results/2026-10-11/statistics-trimmed-verdicts.tsv) | ratios, CIs and verdicts under the three trimming bases |
-| Table S4 | [`statistics-comparison.tsv`](https://github.com/Linxira-OS/linxira-bio-sdk/blob/main/benchmark-results/2026-10-11/statistics-comparison.tsv) | cross-window comparison against the 2026-09-13 archive |
-| Table S5 | [`statistics-consistency.tsv`](https://github.com/Linxira-OS/linxira-bio-sdk/blob/main/benchmark-results/2026-10-11/statistics-consistency.tsv) | cross-backend consistency, tolerance, precision class |
-| Figures F1–F12 | [`blog-mirror/figures/<lang>/`](https://github.com/Linxira-OS/linxira-bio-sdk/blob/main/benchmark-results/2026-10-11/blog-mirror/figures) | method and decision rule, absolute time, memory (absolute and multiplier), ratio CI, raw repeats, dispersion, record shapes, layering, decision ladder, two-window comparison, condition signal-to-noise |
+| Table S1 | [`statistics.tsv`](https://github.com/Linxira/linxira-bio-sdk/blob/main/benchmark-results/2026-10-11/statistics.tsv) | per capability × backend: N, median, IQR, CV, min/max, peak RSS, ratio, 95% CI, verdict |
+| Table S2 | [`statistics-trimmed-medians.tsv`](https://github.com/Linxira/linxira-bio-sdk/blob/main/benchmark-results/2026-10-11/statistics-trimmed-medians.tsv) | medians and CVs under the three trimming bases |
+| Table S3 | [`statistics-trimmed-verdicts.tsv`](https://github.com/Linxira/linxira-bio-sdk/blob/main/benchmark-results/2026-10-11/statistics-trimmed-verdicts.tsv) | ratios, CIs and verdicts under the three trimming bases |
+| Table S4 | [`statistics-comparison.tsv`](https://github.com/Linxira/linxira-bio-sdk/blob/main/benchmark-results/2026-10-11/statistics-comparison.tsv) | cross-window comparison against the 2026-09-13 archive |
+| Table S5 | [`statistics-consistency.tsv`](https://github.com/Linxira/linxira-bio-sdk/blob/main/benchmark-results/2026-10-11/statistics-consistency.tsv) | cross-backend consistency, tolerance, precision class |
+| Figures F1–F12 | [`blog-mirror/figures/<lang>/`](https://github.com/Linxira/linxira-bio-sdk/blob/main/benchmark-results/2026-10-11/blog-mirror/figures) | method and decision rule, absolute time, memory (absolute and multiplier), ratio CI, raw repeats, dispersion, record shapes, layering, decision ladder, two-window comparison, condition signal-to-noise |
 
 **How a third party can re-check this (everything is in the repository)**
 
 | What you want to check | How |
 | --- | --- |
-| Inputs are reproducible | Run [`generate-inputs.py`](https://github.com/Linxira-OS/linxira-bio-sdk/blob/main/scripts/benchmark/inputs/generate-inputs.py) and compare byte-for-byte with the archived `inputs.sha256` |
-| Figures agree with the tables | Run [`verify-figures.py`](https://github.com/Linxira-OS/linxira-bio-sdk/blob/main/scripts/benchmark/figures/verify-figures.py): it maps every plotted number (including all 210 dots of the raw-repeat figure) back to the archived `wall_ms` values and exits non-zero on any mismatch |
+| Inputs are reproducible | Run [`generate-inputs.py`](https://github.com/Linxira/linxira-bio-sdk/blob/main/scripts/benchmark/inputs/generate-inputs.py) and compare byte-for-byte with the archived `inputs.sha256` |
+| Figures agree with the tables | Run [`verify-figures.py`](https://github.com/Linxira/linxira-bio-sdk/blob/main/scripts/benchmark/figures/verify-figures.py): it maps every plotted number (including all 210 dots of the raw-repeat figure) back to the archived `wall_ms` values and exits non-zero on any mismatch |
 | Figures were not smoothed or axis-truncated for effect | Every caption carries the "no smoothing, no axis truncation, no statistical transformation" disclosure, and the checker also asserts that disclosure is present and that no caption line overflows the canvas |
 | The engine uses no parallelism today | `grep -rn "rayon\|thread::spawn\|par_iter" engine/crates/` returns nothing (this window's check) |
 | Can the rerun and the condition comparison be checked? | `condition-comparison.tsv` (30 per-capability, per-backend rows) plus `window-log.txt` (CI job count and loadavg at each stage boundary), both in the archive |
-| The whole window in one command | [`archive.sh`](https://github.com/Linxira-OS/linxira-bio-sdk/blob/main/scripts/benchmark/windows/2026-10-11/archive.sh) (stage reports → input digests → archive → statistics → bilingual figures → figure check) |
+| The whole window in one command | [`archive.sh`](https://github.com/Linxira/linxira-bio-sdk/blob/main/scripts/benchmark/windows/2026-10-11/archive.sh) (stage reports → input digests → archive → statistics → bilingual figures → figure check) |
 
 ## 14. Discussion and outlook
 
@@ -771,10 +771,10 @@ shipped — now a two-class rule in §7.1.
    <https://github.com/MooreThreads/sppark-musa>
 5. Our own dual-vendor kernel measurements (one C/C++ kernel source through two native toolchains, `nvcc`
    and `mcc`, on an RTX 4080S and an MTT S4000):
-   <https://github.com/Linxira-OS/linxira-bio-sdk/blob/main/docs/engine-evals/gpu-rental-round3-dual-vendor-2026-10-02.md>
+   <https://github.com/Linxira/linxira-bio-sdk/blob/main/docs/engine-evals/gpu-rental-round3-dual-vendor-2026-10-02.md>
 6. Our re-check ledger for vendor Rust support (2026-10-12; includes the four-vendor three-layer matrix, the
    search method and the development direction in §8):
-   <https://github.com/Linxira-OS/linxira-bio-sdk/blob/main/docs/engine-evals/vendor-rust-status-2026-10-12.md>
+   <https://github.com/Linxira/linxira-bio-sdk/blob/main/docs/engine-evals/vendor-rust-status-2026-10-12.md>
 7. Software versions used throughout are disclosed in §7; Biopython, Biostrings, numpy, R and CPython are
    cited there as their own project releases.
 
@@ -797,8 +797,8 @@ shipped — now a two-class rule in §7.1.
   and this protocol.
 - **Licence**: code AGPL-3.0-or-later; this article CC-BY-4.0.
 - **Author and source**: Linxira-OS maintainers · repository:
-  <https://github.com/Linxira-OS/linxira-bio-sdk> · product page: [Linxira Bio SDK](/bio-sdk/)
+  <https://github.com/Linxira/linxira-bio-sdk> · product page: [Linxira Bio SDK](/bio-sdk/)
 
 ---
 
-*Linxira-OS · AGPL-3.0-or-later (code) · this article CC-BY-4.0 · <https://github.com/Linxira-OS/linxira-bio-sdk>*
+*Linxira-OS · AGPL-3.0-or-later (code) · this article CC-BY-4.0 · <https://github.com/Linxira/linxira-bio-sdk>*

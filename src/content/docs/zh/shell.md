@@ -5,7 +5,7 @@ order: 4
 ---
 
 <h1>终端与 Shell</h1>
-<p>Linxira 不替换你的登录 shell，也不把某一种 shell 强加给所有人。系统基线是 <code>bash</code>；<code>fish</code> 随默认离线镜像安装；<code>nushell</code> 与 <code>zsh</code> 按需安装。四套配置和 Starship 主题由 <a href="https://github.com/Linxira-OS/linxira-shell" target="_blank">linxira-shell</a> 统一审查。</p>
+<p>Linxira 不替换你的登录 shell，也不把某一种 shell 强加给所有人。系统基线是 <code>bash</code>；<code>fish</code> 随默认离线镜像安装；<code>nushell</code> 与 <code>zsh</code> 按需安装。四套配置和 Starship 主题由 <a href="https://github.com/Linxira/linxira-shell" target="_blank">linxira-shell</a> 统一审查。</p>
 
 <h2>默认组合</h2>
 <table>
@@ -44,7 +44,7 @@ getent passwd "$USER" | cut -d: -f7
 <p>ISO 已把配置放到 <code>/etc/skel</code>；新用户首次登录就会得到 bash / fish / zsh / nushell 的默认配置与 <code>/etc/linxira/shell/starship.toml</code>。已有用户想手动套用同一套配置，可从源仓库执行：</p>
 
 ```
-git clone https://github.com/Linxira-OS/linxira-shell.git
+git clone https://github.com/Linxira/linxira-shell.git
 cd linxira-shell
 ./apply.sh fish linxira-dark
 ```
@@ -93,6 +93,6 @@ starship config
 <h2>相关</h2>
 <ul>
 <li><a href="/zh/docs/quick-start/">快速开始</a>：装完系统后的第一组命令</li>
-<li><a href="https://github.com/Linxira-OS/linxira-shell" target="_blank">linxira-shell</a>：profile、主题与校验脚本</li>
+<li><a href="https://github.com/Linxira/linxira-shell" target="_blank">linxira-shell</a>：profile、主题与校验脚本</li>
 <li><a href="https://linxira.github.io/linxira-wiki/software/shell/" target="_blank">Wiki：Shell 设计边界</a></li>
 </ul>

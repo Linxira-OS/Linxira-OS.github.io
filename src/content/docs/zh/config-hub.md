@@ -172,4 +172,4 @@ linxira-config tui
 
 <p><code>rdp</code>、<code>virt kvm-on/docker-on</code>、<code>security harden</code>、<code>power</code> 写操作目前<b>等待事务后端</b>启用（状态查询可用）——这是有意的安全设计：所有变更类操作必须经过可回滚的事务通道。</p>
 
-<p>问题、bug 与功能建议请提交到 <a href="https://github.com/Linxira-OS/linxira-config-hub" target="_blank">linxira-config-hub 仓库</a>。</p>
+<p>问题、bug 与功能建议请提交到 <a href="https://github.com/Linxira/linxira-config-hub" target="_blank">linxira-config-hub 仓库</a>。</p>
